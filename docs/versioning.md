@@ -14,6 +14,7 @@ TotalDrop uses [Semantic Versioning 2.0](https://semver.org/).
   | Core libraries and CLI | `Cargo.toml`, `[workspace.package]` |
   | Linux app | `linux/Cargo.toml` |
   | Android app | `app/pubspec.yaml`; the Rust library `app/rust/Cargo.toml` carries the same version, without the build number |
+  | Wear OS app (`totaldrop-wearos`) | `versions.json`, `ui-wear-os/build.gradle.kts`, and `crates/totaldrop-wear-jni/Cargo.toml` ([decision 0027](decisions/0027-google-wear-os.md)) |
   | Servers (rendezvous and relay) | `server/totaldrop-{rendezvous,relay}/Cargo.toml`, `server/{rendezvous,relay}-worker/package.json`; all four have the same version |
 
 - The servers and `app/rust` do not inherit the workspace's version: when
@@ -61,6 +62,10 @@ the final release:
 - The Android `versionCode` and the iOS/macOS build number are a single
   integer that goes up by one with every published build. It comes after
   the `+` in `app/pubspec.yaml` (for example `0.1.0-beta.2+2`).
+- Wear OS shares the `app.totaldrop` Google Play Store listing on the Wear OS
+  form-factor track with a dedicated non-overlapping `versionCode` range
+  (`30_000_000 + wearBuild` for Play `.aab`; `30_000_000 + abiMultiplier * 100_000 + wearBuild`
+  for split APKs, per [decision 0027](decisions/0027-google-wear-os.md)).
 - A build number is never reused; an old package cannot be installed over
   a newer one.
 
@@ -68,7 +73,7 @@ the final release:
 
 - Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/),
   and the scope names the platform: `feat(linux):`, `fix(android):`,
-  `security(core):`, `docs:`, `ci(linux):`, `build(packaging):`. An
+  `feat(wearos):`, `security(core):`, `docs:`, `ci(linux):`, `build(packaging):`. An
   incompatible change gets a `!` (`feat(core)!:`) or a `BREAKING CHANGE:`
   note.
 - Every release is a signed, annotated tag on `main` that starts with the
@@ -78,6 +83,7 @@ the final release:
   | --- | --- |
   | Linux | `linux-v0.1.0-beta.2` |
   | Android | `android-v0.1.0-beta.2` |
+  | Wear OS | `wearos-v0.1.0-beta.1` |
   | CLI (optional, see above) | `cli-v0.1.0-beta.2` |
   | Servers | `server-v0.1.0-beta.2` |
 
