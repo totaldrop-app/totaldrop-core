@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -136,16 +137,26 @@ MAPPING_RULES: tuple[PathRule, ...] = (
     PathRule("app/pubspec.yaml", "05-android", "ui-m3-expressive/pubspec.yaml", exact=True),
 )
 
-# Files inside mapped prefixes that intentionally carry standalone module adaptations
-# (ADR 0019 English doc comments, standalone directory paths, or rustfmt wrapping).
+# Core cryptography, protocol, l10n, formal verification, and fuzzing paths that
+# MUST NEVER be silently excluded from upstream synchronization.
+CORE_SECURITY_PREFIXES: tuple[str, ...] = (
+    "crates/totaldrop-crypto/",
+    "crates/totaldrop-proto/",
+    "crates/totaldrop-core/",
+    "crates/totaldrop-l10n/",
+    "l10n/",
+    "formal/",
+    "fuzz/fuzz_targets/",
+)
+
+# Non-core UI/packaging files inside mapped prefixes that intentionally carry
+# standalone module adaptations (ADR 0019 English doc comments, standalone
+# directory paths, or platform packaging metadata).
 STANDALONE_PROTECTED_RELPATHS: frozenset[tuple[str, str]] = frozenset(
     {
-        ("01-formal-fuzz", "fuzz/fuzz_targets/message.rs"),
         ("04-linux", "crates/totaldrop-cli/Cargo.toml"),
         ("04-linux", "crates/totaldrop-cli/tests/end_to_end.rs"),
         ("04-linux", "crates/totaldrop-cli/tests/program.rs"),
-        ("04-linux", "crates/totaldrop-core/src/error.rs"),
-        ("04-linux", "crates/totaldrop-l10n/src/lib.rs"),
         ("04-linux", "packaging-common/linux/file-managers/test_totaldrop_nautilus.py"),
         ("04-linux", "packaging-common/linux/file-managers/totaldrop_nautilus.py"),
         ("04-linux", "packaging-common/linux/install.sh"),
@@ -158,20 +169,55 @@ STANDALONE_PROTECTED_RELPATHS: frozenset[tuple[str, str]] = frozenset(
 )
 
 
+def is_core_security_path(rel_path: str) -> bool:
+    """Return True if `rel_path` belongs to a core security, l10n, formal, or fuzzing surface."""
+    return rel_path.startswith(CORE_SECURITY_PREFIXES)
+
+
+def validate_relative_posix_path(rel_path: str) -> tuple[str, ...]:
+    """Validate that `rel_path` is a clean relative POSIX path without traversal."""
+    if not rel_path or "\x00" in rel_path or "\\" in rel_path or rel_path.startswith("/"):
+        raise ValueError(f"invalid relative path: {rel_path!r}")
+    parts = tuple(rel_path.split("/"))
+    if any(part in ("", ".", "..") for part in parts):
+        raise ValueError(f"path traversal or empty component rejected: {rel_path!r}")
+    return parts
+
+
+def validate_path_no_symlinks(root: Path, rel_path: str) -> Path:
+    """Resolve `root / rel_path` while rejecting symlinks and root escapes."""
+    parts = validate_relative_posix_path(rel_path)
+    if root.is_symlink():
+        raise ValueError(f"refusing symlinked root directory: {root}")
+
+    current = root
+    for part in parts:
+        current = current / part
+        if current.is_symlink():
+            raise ValueError(f"refusing symlink path component: {current}")
+
+    resolved_root = root.resolve(strict=False)
+    resolved_target = current.resolve(strict=False)
+    if not resolved_target.is_relative_to(resolved_root):
+        raise ValueError(f"path escapes root {resolved_root}: {current}")
+    return current
+
+
 def resolve_module_dir(modules_root: Path, module_key: str) -> Path:
     """Resolve either `<modules_root>/00-core` or `<modules_root>/totaldrop-core`."""
     direct = modules_root / module_key
-    if direct.exists():
+    if direct.exists() or direct.is_symlink():
         return direct
     repo_name = MODULE_TO_GITHUB_REPO.get(module_key, module_key)
     by_repo = modules_root / repo_name
-    if by_repo.exists():
+    if by_repo.exists() or by_repo.is_symlink():
         return by_repo
     return direct
 
 
 def map_upstream_path(rel_path: str) -> list[tuple[str, str]]:
     """Return list of `(module_key, module_rel_path)` targets for an upstream path."""
+    validate_relative_posix_path(rel_path)
     targets: list[tuple[str, str]] = []
     for rule in MAPPING_RULES:
         if rule.exact:
@@ -180,7 +226,11 @@ def map_upstream_path(rel_path: str) -> list[tuple[str, str]]:
         elif rel_path.startswith(rule.upstream_prefix):
             suffix = rel_path[len(rule.upstream_prefix) :]
             dest = f"{rule.dest_prefix}{suffix}"
-            if (rule.module, dest) not in STANDALONE_PROTECTED_RELPATHS:
+            if (
+                is_core_security_path(rel_path)
+                or is_core_security_path(dest)
+                or (rule.module, dest) not in STANDALONE_PROTECTED_RELPATHS
+            ):
                 targets.append((rule.module, dest))
     return targets
 
@@ -299,18 +349,26 @@ def cmd_verify(upstream: Path, modules_dir: Path) -> int:
     checked = 0
     drifted: list[str] = []
     for rel_path in tracked:
-        src_file = upstream / rel_path
-        if not src_file.is_file():
-            continue
         targets = map_upstream_path(rel_path)
         if not targets:
+            continue
+        try:
+            src_file = validate_path_no_symlinks(upstream, rel_path)
+        except ValueError as exc:
+            drifted.append(f"REJECTED_SOURCE: {rel_path} ({exc})")
+            continue
+        if not src_file.is_file():
             continue
         src_hash = sha256_file(src_file)
         for mod, dest in targets:
             mod_root = resolve_module_dir(modules_dir, mod)
-            dst_file = mod_root / dest
             checked += 1
             label = MODULE_TO_GITHUB_REPO.get(mod, mod)
+            try:
+                dst_file = validate_path_no_symlinks(mod_root, dest)
+            except ValueError as exc:
+                drifted.append(f"REJECTED_DEST: {label}/{dest} ({exc})")
+                continue
             if not dst_file.is_file():
                 drifted.append(f"MISSING: {label}/{dest} (from {rel_path})")
             elif sha256_file(dst_file) != src_hash:
@@ -328,11 +386,34 @@ def cmd_verify(upstream: Path, modules_dir: Path) -> int:
 
 def cmd_sync(upstream: Path, modules_dir: Path, base: str, head: str, apply_changes: bool) -> int:
     changes = git_changed_files(upstream, base, head)
-    ops: list[tuple[str, str, Path, Path, Path]] = []
+    ops: list[tuple[str, str, Path, Path, Path, str, str]] = []
+    validation_errors: list[str] = []
+
     for status, rel_path in changes:
-        for mod, dest in map_upstream_path(rel_path):
+        try:
+            targets = map_upstream_path(rel_path)
+        except ValueError as exc:
+            validation_errors.append(str(exc))
+            continue
+        for mod, dest in targets:
             mod_root = resolve_module_dir(modules_dir, mod)
-            ops.append((status, mod, mod_root, upstream / rel_path, mod_root / dest))
+            try:
+                src = validate_path_no_symlinks(upstream, rel_path)
+                dst = validate_path_no_symlinks(mod_root, dest)
+                if status != "D":
+                    if src.is_symlink() or not src.is_file():
+                        raise ValueError(f"source is not a regular non-symlink file: {src}")
+                if dst.is_symlink():
+                    raise ValueError(f"refusing symlink destination: {dst}")
+            except ValueError as exc:
+                validation_errors.append(str(exc))
+                continue
+            ops.append((status, mod, mod_root, src, dst, rel_path, dest))
+
+    if validation_errors:
+        for err in validation_errors:
+            print(f"error: {err}", file=sys.stderr)
+        return 1
 
     if not ops:
         print("Nothing to synchronize.")
@@ -340,23 +421,58 @@ def cmd_sync(upstream: Path, modules_dir: Path, base: str, head: str, apply_chan
 
     mode_label = "APPLY" if apply_changes else "DRY-RUN"
     print(f"[{mode_label}] {len(ops)} file operation(s) across modular repositories:")
-    for status, mod, mod_root, src, dst in ops:
+    for status, mod, mod_root, src, dst, rel_path, dest in ops:
         label = MODULE_TO_GITHUB_REPO.get(mod, mod)
         print(f"  {status} {label}: {dst.relative_to(mod_root)}")
         if apply_changes:
+            # Re-verify symlink safety immediately prior to mutating the filesystem.
+            src = validate_path_no_symlinks(upstream, rel_path)
+            dst = validate_path_no_symlinks(mod_root, dest)
             if status == "D":
+                if dst.is_symlink():
+                    raise ValueError(f"refusing to unlink symlink: {dst}")
                 if dst.exists():
                     dst.unlink()
             else:
+                if src.is_symlink() or not src.is_file():
+                    raise ValueError(f"source is not a regular non-symlink file: {src}")
+                if dst.is_symlink():
+                    raise ValueError(f"refusing to overwrite symlink: {dst}")
                 dst.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(src, dst)
+                shutil.copy2(src, dst, follow_symlinks=False)
     return 0
+
+
+def default_upstream_dir() -> Path:
+    """Resolve default upstream monorepo directory from env or sibling checkout."""
+    env_val = os.environ.get("TOTALDROP_UPSTREAM_DIR", "").strip()
+    if env_val:
+        return Path(env_val)
+    return Path(__file__).resolve().parent.parent.parent / "totaldrop"
+
+
+def default_modules_dir() -> Path:
+    """Resolve default modular repositories parent directory from env or sibling root."""
+    env_val = os.environ.get("TOTALDROP_MODULES_DIR", "").strip()
+    if env_val:
+        return Path(env_val)
+    return Path(__file__).resolve().parent.parent.parent
 
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--upstream", type=Path, default=Path("/home/antigravity/totaldrop-app/totaldrop"))
-    p.add_argument("--modules", type=Path, default=Path("/home/antigravity/totaldrop-modules"))
+    p.add_argument(
+        "--upstream",
+        type=Path,
+        default=default_upstream_dir(),
+        help="Path to the upstream totaldrop monorepo (default: $TOTALDROP_UPSTREAM_DIR or ../totaldrop)",
+    )
+    p.add_argument(
+        "--modules",
+        type=Path,
+        default=default_modules_dir(),
+        help="Parent directory containing modular repos (default: $TOTALDROP_MODULES_DIR or ..)",
+    )
     p.add_argument(
         "--clone-from-github",
         action="store_true",

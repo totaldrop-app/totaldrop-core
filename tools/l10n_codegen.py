@@ -197,27 +197,52 @@ class CatalogBundle:
     def direction(self, tag: str) -> str:
         return "rtl" if tag in RTL_LOCALES else "ltr"
 
-    def effective_app_strings(self, tag: str) -> dict[str, str]:
-        """Return effective `app` strings for `tag` with critical/draft gating."""
-        en_map = self.app_catalogs[TEMPLATE_LOCALE]
+    def is_key_draft(self, tag: str, key: str) -> bool:
+        """Return True when `key` in layer `tag` is unreviewed or marked as draft."""
         if tag == TEMPLATE_LOCALE:
-            return dict(sorted(en_map.items()))
+            return False
+        return not self.is_reviewed(tag) or key in self.draft_keys(tag)
+
+    def resolve_app_entry(self, tag: str, key: str) -> tuple[str, str, bool]:
+        """Resolve `(value, source_tag, is_draft)` for `(tag, key)`.
+
+        Evaluates the reviewed/draft status of the catalog layer (`tag` vs.
+        `base_tag`) that actually supplies the string so an unreviewed or draft
+        base catalog (such as `pt` or `zh`) cannot leak critical security
+        strings into a reviewed regional variant (`pt-BR`, `pt-PT`, `zh-Hans`,
+        `zh-Hant`).
+        """
+        en_val = self.app_catalogs[TEMPLATE_LOCALE][key]
+        if tag == TEMPLATE_LOCALE:
+            return en_val, TEMPLATE_LOCALE, False
         loc_map = self.app_catalogs[tag]
         base_tag = tag.split("-", 1)[0] if "-" in tag else None
         base_map = self.app_catalogs.get(base_tag, {}) if base_tag else {}
-        reviewed = self.is_reviewed(tag)
-        drafts = self.draft_keys(tag)
+
+        if key in loc_map:
+            source_tag = tag
+            source_val = loc_map[key]
+        elif base_tag is not None and key in base_map:
+            source_tag = base_tag
+            source_val = base_map[key]
+        else:
+            return en_val, TEMPLATE_LOCALE, False
+
+        source_is_draft = self.is_key_draft(source_tag, key)
+        if key in self.critical_keys and source_is_draft:
+            return en_val, TEMPLATE_LOCALE, False
+        return source_val, source_tag, source_is_draft
+
+    def effective_app_strings(self, tag: str) -> dict[str, str]:
+        """Return effective `app` strings for `tag` with per-layer critical/draft gating."""
+        en_map = self.app_catalogs[TEMPLATE_LOCALE]
+        if tag == TEMPLATE_LOCALE:
+            return dict(sorted(en_map.items()))
 
         resolved: dict[str, str] = {}
         for key in sorted(en_map):
-            if key in self.critical_keys and (not reviewed or key in drafts):
-                resolved[key] = en_map[key]
-            elif key in loc_map:
-                resolved[key] = loc_map[key]
-            elif key in base_map:
-                resolved[key] = base_map[key]
-            else:
-                resolved[key] = en_map[key]
+            value, _, _ = self.resolve_app_entry(tag, key)
+            resolved[key] = value
         return resolved
 
 
@@ -237,8 +262,10 @@ def load_and_validate(l10n_dir: Path) -> tuple[CatalogBundle | None, list[str]]:
 
     critical_list = status.get("critical")
     languages_meta = status.get("languages")
-    if not isinstance(critical_list, list) or not all(
-        isinstance(k, str) for k in critical_list
+    if (
+        not isinstance(critical_list, list)
+        or not critical_list
+        or not all(isinstance(k, str) and k.strip() for k in critical_list)
     ):
         errors.append("status.json: `critical` must be a non-empty list of strings")
         critical_list = []
@@ -303,8 +330,11 @@ def load_and_validate(l10n_dir: Path) -> tuple[CatalogBundle | None, list[str]]:
         entry = languages_meta[tag]
         if not isinstance(entry.get("reviewed"), bool):
             errors.append(f"status.json `{tag}`: `reviewed` must be a boolean")
-        if not isinstance(entry.get("draft"), list):
-            errors.append(f"status.json `{tag}`: `draft` must be a list")
+        draft_list = entry.get("draft")
+        if not isinstance(draft_list, list) or not all(
+            isinstance(k, str) for k in draft_list
+        ):
+            errors.append(f"status.json `{tag}`: `draft` must be a list of strings")
         no_words_raw = entry.get("noWords", "")
         if not isinstance(no_words_raw, str) or not no_words_raw.strip():
             errors.append(f"status.json `{tag}`: `noWords` must be a non-empty string")
@@ -450,9 +480,6 @@ def emit_winui_resw(bundle: CatalogBundle, out_dir: Path) -> None:
 def build_apple_xcstrings(bundle: CatalogBundle) -> dict[str, Any]:
     """Build deterministic Apple String Catalog (`Localizable.xcstrings`) JSON."""
     en_strings = bundle.app_catalogs[TEMPLATE_LOCALE]
-    effective_by_tag = {
-        tag: bundle.effective_app_strings(tag) for tag in CANONICAL_TAGS
-    }
     strings_obj: dict[str, Any] = {}
     for key in sorted(en_strings):
         entry: dict[str, Any] = {}
@@ -462,20 +489,12 @@ def build_apple_xcstrings(bundle: CatalogBundle) -> dict[str, Any]:
         entry["extractionState"] = "manual"
         localizations: dict[str, Any] = {}
         for tag in CANONICAL_TAGS:
-            reviewed = bundle.is_reviewed(tag)
-            drafts = bundle.draft_keys(tag)
-            is_gated_critical = key in bundle.critical_keys and (
-                not reviewed or key in drafts
-            )
-            state = (
-                "translated"
-                if (reviewed or is_gated_critical)
-                else "needs_review"
-            )
+            value, _, source_is_draft = bundle.resolve_app_entry(tag, key)
+            state = "needs_review" if source_is_draft else "translated"
             localizations[tag] = {
                 "stringUnit": {
                     "state": state,
-                    "value": effective_by_tag[tag][key],
+                    "value": value,
                 }
             }
         entry["localizations"] = localizations
