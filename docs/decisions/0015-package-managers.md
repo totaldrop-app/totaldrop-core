@@ -1,6 +1,6 @@
 # 0015: Package managers rest first on CLI binaries built in CI
 
-- **Status:** Accepted, 8 November 2026 (Ozan, #344)
+- **Status:** Accepted, 8 November 2026 (Ozan, #344); amended, 6 December 2026 (Ozan, totaldrop#726, totaldrop#762, totaldrop#789)
 - **Context:** Today TotalDrop is installed in two ways: the Linux packages
   on the release page (Arch, Debian, Fedora; Flathub is on the way,
   [0014](0014-steam-deck.md)) and `cargo install --git`. The CLI has no
@@ -53,15 +53,24 @@ them:
 | --- | --- | --- |
 | `x86_64-unknown-linux-musl` | `ubuntu-24.04` | `.tar.gz` |
 | `aarch64-unknown-linux-musl` | `ubuntu-24.04-arm` | `.tar.gz` |
+| `i686-unknown-linux-musl` | `ubuntu-24.04` (cross) | `.tar.gz` |
+| `armv7-unknown-linux-musleabihf` | `ubuntu-24.04` (cross) | `.tar.gz` |
+| `riscv64gc-unknown-linux-musl` | `ubuntu-24.04` (cross) | `.tar.gz` |
+| `powerpc64le-unknown-linux-musl` | `ubuntu-24.04` (cross) | `.tar.gz` |
+| `loongarch64-unknown-linux-musl` | `ubuntu-24.04` (cross) | `.tar.gz` |
+| `s390x-unknown-linux-gnu` | `ubuntu-24.04` (cross) | `.tar.gz` |
 | `universal-apple-darwin` (`aarch64` and `x86_64`, one file with `lipo`) | `macos-15` | `.tar.gz` |
 | `x86_64-pc-windows-msvc` | `windows-2025` | `.zip` |
 | `aarch64-pc-windows-msvc` | `windows-11-arm` | `.zip` |
 
-- The Linux binaries are statically linked with musl and run independently
-  of the distribution. The protocol's cryptography is built on RustCrypto
+- Seven of the eight Linux CLI binaries (`x86_64`, `aarch64`, `i686`,
+  `armv7`, `riscv64`, `ppc64le`, `loongarch64`) are statically linked with
+  musl and run independently of the distribution; `s390x` links glibc
+  because Rust has no `s390x-unknown-linux-musl` target (totaldrop#727,
+  totaldrop#726). The protocol's cryptography is built on RustCrypto
   (`chacha20poly1305`, `curve25519-dalek`, `ed25519-dalek`, `ml-kem`),
-  `snow` and `blake3`. `ring` is only for TLS and QUIC (`rustls`,
-  `quinn`). `ring` supports musl, but needs a C compiler.
+  `snow` and `blake3`. `ring` is only for TLS and QUIC (`rustls`, `quinn`).
+  `ring` supports musl, but needs a C compiler.
 - The Windows binaries link the C runtime statically
   (`-C target-feature=+crt-static`). Otherwise the binary needs
   `vcruntime140.dll`, and the zip that winget or Scoop unpacks does not run
@@ -73,9 +82,9 @@ them:
   `totaldrop` binary, the licence files and the README.
 - The release comes out with `SHA256SUMS`, build provenance and a
   `.sigstore.json` file, as the Linux packages do.
-- The tag is `cli-v<version>` (today `0.2.0-beta.5`). The CLI's version is
-  separate from the Linux app's, and package managers must see the CLI's
-  version. The `cli-v…` tag is optional in
+- The tag is `cli-v<version>` (for example `cli-v0.2.0-beta.6`). The CLI's
+  version is separate from the Linux app's, and package managers must see
+  the CLI's version. The `cli-v…` tag is optional in
   [versioning.md](../versioning.md) today; it becomes mandatory for the CLI
   binaries. The CLI is still released together with the Linux release: if
   the CLI's version was raised, a `cli-v…` tag is also put on the same
@@ -108,14 +117,19 @@ hand.
 | 1 | — | The CLI binaries and the `cli-v…` tag (above) |
 | 2 | Homebrew tap | `totaldrop-app/homebrew-tap`, the `totaldrop-cli` formula |
 | 2 | Scoop | `totaldrop-app/scoop-bucket`, `totaldrop-cli` |
-| 3 | AUR | `totaldrop` (from source) and `totaldrop-bin`; with the Linux release |
+| 3 | AUR | `totaldrop` (source) and 4-arch `totaldrop-bin`; with the Linux release |
+| 3 | Omarchy Package Repo | `omacom/omarchy-pkgs` (`pkgs.omarchy.org`, `x86_64` and `aarch64`, `omarchy pkg add totaldrop`) |
 | 4 | winget | `TotalDrop.CLI` |
 | 5 | crates.io and `cargo binstall` | `totaldrop-cli` and the four crates it depends on; once the blockers are gone |
 | 6 | Microsoft Store | The Windows app: [0016](0016-windows-microsoft-store.md) |
 | 6 | Homebrew cask | The macOS app; with an Apple account and notarization (0009, step 5) |
 | 6 | homebrew-core | After 1.0 |
-| — | Flathub | 0014 |
-| — | APT and RPM repositories | A separate decision |
+| — | Linux GitHub Releases | Multi-arch `.deb`, Fedora and openSUSE `.rpm`, Arch `.pkg.tar.zst`, Alpine `.apk`, `.AppImage` and portable `.tar.gz`, Flatpak, and Snap (totaldrop#726) |
+| — | Flathub | `app.totaldrop.TotalDrop` (`x86_64`, `aarch64`, 0014; verified domain `totaldrop.app`) |
+| — | Snap Store | CI-built strict `core24` `.snap`; Snap Store upload only by TotalDrop (0012) |
+| — | Nix Flake & Nixpkgs | Official root `flake.nix` + `pkgs/by-name/to/totaldrop/package.nix` |
+| — | Signed APT & RPM repos | Self-hosted `pkg.totaldrop.app` (Cloudflare R2, GPG-signed `InRelease` / `repomd.xml.asc`) plus optional Fedora COPR / openSUSE OBS staging |
+| — | Alpine `aports` & AppImageHub | Upstream `testing/totaldrop/APKBUILD` and `AppImage/appimage.github.io` + AM/AppMan staging |
 
 Names: the CLI is called `totaldrop-cli` on every channel, and the command
 is `totaldrop`. That way the macOS app's cask can later take the name
@@ -245,54 +259,84 @@ together.
   winget manifest or Scoop package for the Windows app. Scoop and winget
   only have the CLI.
 
-### AUR
+### AUR and Omarchy Package Repository
 
-- **`totaldrop`:** built from source from our `packaging/arch/PKGBUILD`;
+- **`totaldrop` (AUR):** built from source from our `packaging/arch/PKGBUILD`;
   the app and the CLI come together. The PKGBUILD in the repository has
   `sha256sums=('SKIP')`. The AUR accepts `SKIP` only for VCS sources. So
-  when `channels.yml` submits to the AUR, it writes the real SHA-256
+  when `channels.yml` stages or submits to the AUR, it writes the real SHA-256
   checksum of the tag archive.
-- **`totaldrop-bin`:** unpacks and installs the `.pkg.tar.zst` from the
-  release, built by our CI, and checks its checksum. Not a single built CLI
-  binary but the whole package, with the app, is installed. It is only for
-  `x86_64`: we build the Arch package only for this architecture. It
-  carries `provides=(totaldrop)` and `conflicts=(totaldrop)`.
-- Omarchy and Arch users install with AUR helpers (`yay`, `paru`).
-- The user builds the `totaldrop` package on their own machine. It is not
-  a binary we publish; it is a source distribution. It does not break the
-  rule.
+- **`totaldrop-bin` (AUR):** unpacks and installs the CI-built `.pkg.tar.zst`
+  from the GitHub release across `x86_64`, `aarch64`, `armv7h`, and `riscv64`
+  (totaldrop#726, totaldrop#789), checking per-architecture SHA-256 checksums.
+  It carries `provides=(totaldrop)` and `conflicts=(totaldrop)`.
+- **Omarchy Package Repository (`omacom/omarchy-pkgs`):** surfaces TotalDrop
+  directly inside Omarchy's **Install > Package** menu (`omarchy pkg add
+  totaldrop`) on `x86_64` and `aarch64` (`pkgs.omarchy.org/<channel>/<arch>`).
+  `packaging/stores/prepare-omarchy.sh` generates `pkgbuilds/totaldrop/PKGBUILD`
+  and `.omarchy/package.json` (`"source": "local"`, `"min_release_age": "24h"`,
+  `"rebuild_on": ["qt6-base"]`, intentionally off `release_ring: "fast"` so
+  Qt 6 ABI stays aligned across `edge -> rc -> stable`). Because Omarchy
+  builds from our pinned tag source on its own infrastructure and signs with
+  Omarchy's repository key, it is a named build-farm exception (below).
+- Arch, EndeavourOS, CachyOS, Garuda, and Omarchy (`Install > AUR`) users can
+  also install from the AUR with helpers (`yay`, `paru`).
 
-### APT and RPM repositories, others
+### Linux release packages, stores, Snap, Nix Flake, and APT/RPM repositories
 
-- `apt install` and `dnf install` need a signed repository. Options: our
-  own repository on Cloudflare R2 ([0003](0003-cloudflare-infrastructure.md)),
-  Fedora COPR, openSUSE OBS. The repository signing key and the update
-  route are a separate decision.
-- Left to the community: nixpkgs, Chocolatey, MacPorts and the Linux
-  distributions' own repositories. The brand rule allows them (0012).
-- On the Snap Store, only TotalDrop publishes TotalDrop (0012). Snap is not
-  planned for now.
+- **Multi-arch GitHub Releases (`linux-v…`):** Approved by the project lead
+  (`@ozdil`, totaldrop#726): CI builds and verifies Debian `.deb` (`amd64`,
+  `arm64`, `armhf`, `ppc64el`, `riscv64`, `s390x`), Fedora `.rpm` (`x86_64`,
+  `aarch64`, `ppc64le`, `s390x`), openSUSE Tumbleweed `.rpm` (`x86_64`,
+  `aarch64`, `armv7hl`, `ppc64le`, `riscv64`, `s390x`), Arch `.pkg.tar.zst`
+  (`x86_64`, `aarch64`, `armv7h`, `riscv64`), Alpine 3.23 `.apk` (`x86_64`,
+  `aarch64`, `armv7`, `ppc64le`, `riscv64`, `loongarch64`), fallback
+  `.AppImage` (`x86_64`, `aarch64`, `armhf`) and portable `.tar.gz` (6
+  arches), Flatpak (`.flatpak`, `x86_64`, `aarch64`), and Snap (`.snap`).
+  Every cross-built package and standalone CLI archive runs an offline
+  (`--network none`) `qemu-user` loopback smoke test verified byte-for-byte
+  with SHA-256 before release.
+- **Self-hosted signed APT and RPM repositories (`pkg.totaldrop.app`):**
+  `packaging/stores/build-apt-repo.sh` and `build-rpm-repo.sh` generate
+  deterministic, GPG-signed multi-arch repositories (`InRelease`,
+  `Release.gpg`, DEB822 `.sources` with `Signed-By`; `repodata/repomd.xml.asc`,
+  `.repo` with `gpgcheck=1` and `repo_gpgcheck=1`) straight from our CI-built
+  `.deb`/`.rpm` files for Cloudflare R2 ([0003](0003-cloudflare-infrastructure.md)),
+  matching Option 3 with zero third-party build farm. Optional Fedora COPR and
+  openSUSE OBS staging (`prepare-copr-obs.sh`) is also provided as a named
+  build-farm exception.
+- **Snap & Nix Flake:** CI builds a strictly confined `core24` + `kde-neon-6`
+  `.snap` (`packaging/snap/snapcraft.yaml`, Snap Store upload only by
+  TotalDrop per 0012). Official root `flake.nix` + `flake.lock` and Nixpkgs
+  staging (`pkgs/by-name/to/totaldrop/package.nix`) provide source builds.
+- **Alpine `aports` and AppImageHub/AM:** `prepare-community-stores.sh` stages
+  pinned `testing/totaldrop/APKBUILD`, `data/TotalDrop`, and AM/AppMan
+  metadata (see [linux-stores.md](../linux-stores.md)).
 - F-Droid is Android's business; it is dealt with in a separate issue.
 
 ## Exceptions to the "built only in CI" rule
 
 - Channels that install our CI output are not exceptions: the Homebrew
-  tap, Scoop, winget, AUR `totaldrop-bin`, `cargo binstall`.
-- Channels that distribute source are not exceptions: crates.io and AUR
-  `totaldrop`. The user builds on their own machine.
+  tap, Scoop, winget, AUR `totaldrop-bin`, `cargo binstall`, CI-built Snap
+  Store uploads, self-hosted signed APT/RPM repositories (`pkg.totaldrop.app`),
+  and AppImageHub/AM.
+- Channels that distribute source are not exceptions: crates.io, AUR
+  `totaldrop`, the official Nix Flake (`flake.nix`), and Nixpkgs source
+  expressions. The user builds on their own machine.
 - Channels that build on their own infrastructure and distribute binaries
-  are exceptions: Flathub (0014), later homebrew-core, and COPR and OBS if
-  chosen. Each builds only from the tagged source. If the recipe is in our
-  repository (Flathub, COPR, OBS), the same recipe is also built in our CI
-  on every PR. If the recipe is in the channel's repository
-  (homebrew-core), a mirror of it is built on every PR, and the fact that
-  the user trusts the channel is written into the threat model.
-- **Changing the rule needs Ozan's approval.** `CLAUDE.md` and `process.md`
-  say "the only exception is Flathub" today. This decision turns the
-  exceptions into a list. The two files are updated in the PR that first
-  brings in such a channel (homebrew-core, or COPR/OBS). None of the first
-  five steps in the order is an exception; until then the two files do not
-  change.
+  are exceptions: Flathub (0014), Omarchy Package Repository
+  (`omacom/omarchy-pkgs`), Alpine `aports`, later homebrew-core, and Fedora
+  COPR / openSUSE OBS. Each builds only from the tagged source with pinned
+  checksums. Every recipe owned by TotalDrop is also built or linted in our
+  own CI on every PR, and user trust in the channel's signing key is recorded
+  in the threat model (T15).
+- **Changing the rule needs Ozan's approval.** Earlier governance documents
+  listed Flathub as the sole build-farm exception. This decision turns the
+  exceptions into an explicit list (`Flathub`, `omacom/omarchy-pkgs`,
+  `Alpine aports`, later `homebrew-core`, and `COPR`/`OBS`). Governance docs
+  (`CLAUDE.md`, `process.md`) are updated in the PR that first enables each
+  new build-farm channel (starting with Step 3 when `omacom/omarchy-pkgs`
+  joins the rollout).
 
 ## Secrets
 
@@ -324,7 +368,8 @@ together.
 
 1. The CLI binaries, the `cli-v…` tag and the release workflow.
 2. `channels.yml`, the Homebrew tap and the Scoop bucket.
-3. AUR: `totaldrop` and `totaldrop-bin`.
+3. AUR (`totaldrop` and `totaldrop-bin`) and Omarchy Package Repository
+   (`omacom/omarchy-pkgs`).
 4. winget: `TotalDrop.CLI`.
 5. crates.io and `cargo binstall`, once the three blockers are gone.
 6. The Windows app: the Store (0016). The macOS app: a cask (0009).
