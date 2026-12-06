@@ -127,6 +127,105 @@ class L10nCodegenTests(unittest.TestCase):
             self.assertIn("forbidden control/bidi char U+202E", joined)
             self.assertIn("placeholder mismatch", joined)
 
+    def test_rejects_empty_critical_list(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            copied = Path(tmp) / "l10n"
+            shutil.copytree(REAL_L10N_DIR, copied)
+            status_path = copied / "status.json"
+            status_obj = json.loads(status_path.read_text(encoding="utf-8"))
+            status_obj["critical"] = []
+            status_path.write_text(
+                json.dumps(status_obj, ensure_ascii=False, indent=2), encoding="utf-8"
+            )
+            bundle, errors = l10n_codegen.load_and_validate(copied)
+            self.assertIsNone(bundle)
+            self.assertTrue(
+                any("`critical` must be a non-empty list of strings" in err for err in errors),
+                errors,
+            )
+
+    def test_regional_variant_gates_critical_keys_by_supplying_layer(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            copied = Path(tmp) / "l10n"
+            shutil.copytree(REAL_L10N_DIR, copied)
+
+            status_path = copied / "status.json"
+            status_obj = json.loads(status_path.read_text(encoding="utf-8"))
+            pt_br_path = copied / "app" / "app_pt_BR.arb"
+            pt_br_obj = json.loads(pt_br_path.read_text(encoding="utf-8"))
+
+            # Remove verificationTitle and homeSendTitle from pt-BR so both inherit from pt.
+            pt_br_obj.pop("verificationTitle", None)
+            pt_br_obj.pop("homeSendTitle", None)
+            pt_br_path.write_text(
+                json.dumps(pt_br_obj, ensure_ascii=False, indent=2), encoding="utf-8"
+            )
+
+            # Case 1: pt-BR is reviewed, but base layer `pt` is unreviewed.
+            status_obj["languages"]["pt-BR"]["reviewed"] = True
+            status_obj["languages"]["pt-BR"]["draft"] = []
+            status_obj["languages"]["pt"]["reviewed"] = False
+            status_obj["languages"]["pt"]["draft"] = []
+            status_path.write_text(
+                json.dumps(status_obj, ensure_ascii=False, indent=2), encoding="utf-8"
+            )
+
+            bundle, errors = l10n_codegen.load_and_validate(copied)
+            self.assertEqual(errors, [])
+            assert bundle is not None
+            en_strings = bundle.app_catalogs["en"]
+            pt_br_effective = bundle.effective_app_strings("pt-BR")
+
+            # Inherited critical string from unreviewed `pt` must fall back to English.
+            self.assertEqual(
+                pt_br_effective["verificationTitle"], en_strings["verificationTitle"]
+            )
+            # Directly supplied critical string from reviewed `pt-BR` stays translated.
+            self.assertEqual(
+                pt_br_effective["receiveAccept"], bundle.app_catalogs["pt-BR"]["receiveAccept"]
+            )
+            # Apple String Catalog reflects supplying layer's draft state for non-critical fallback.
+            xc = l10n_codegen.build_apple_xcstrings(bundle)
+            self.assertEqual(
+                xc["strings"]["homeSendTitle"]["localizations"]["pt-BR"]["stringUnit"]["state"],
+                "needs_review",
+            )
+            self.assertEqual(
+                xc["strings"]["verificationTitle"]["localizations"]["pt-BR"]["stringUnit"]["value"],
+                en_strings["verificationTitle"],
+            )
+
+            # Case 2: Both `pt-BR` and `pt` are reviewed, but `pt` marks verificationTitle as draft.
+            status_obj["languages"]["pt"]["reviewed"] = True
+            status_obj["languages"]["pt"]["draft"] = ["verificationTitle"]
+            status_path.write_text(
+                json.dumps(status_obj, ensure_ascii=False, indent=2), encoding="utf-8"
+            )
+            bundle2, errors2 = l10n_codegen.load_and_validate(copied)
+            self.assertEqual(errors2, [])
+            assert bundle2 is not None
+            self.assertEqual(
+                bundle2.effective_app_strings("pt-BR")["verificationTitle"],
+                en_strings["verificationTitle"],
+            )
+
+            # Case 3: `pt-BR` is unreviewed while `pt` is reviewed with no drafts.
+            status_obj["languages"]["pt-BR"]["reviewed"] = False
+            status_obj["languages"]["pt"]["reviewed"] = True
+            status_obj["languages"]["pt"]["draft"] = []
+            status_path.write_text(
+                json.dumps(status_obj, ensure_ascii=False, indent=2), encoding="utf-8"
+            )
+            bundle3, errors3 = l10n_codegen.load_and_validate(copied)
+            self.assertEqual(errors3, [])
+            assert bundle3 is not None
+            pt_br_eff3 = bundle3.effective_app_strings("pt-BR")
+            # Supplied by reviewed `pt` -> allowed; supplied by unreviewed `pt-BR` -> English.
+            self.assertEqual(
+                pt_br_eff3["verificationTitle"], bundle3.app_catalogs["pt"]["verificationTitle"]
+            )
+            self.assertEqual(pt_br_eff3["receiveAccept"], en_strings["receiveAccept"])
+
 
 if __name__ == "__main__":
     unittest.main()
