@@ -1,6 +1,6 @@
 # 0020: Modular 12-repository architecture and sub-platform × CPU matrix
 
-- **Status:** Accepted, 14 November 2026 (Supersedes [0001](0001-one-repository.md); updated 16 November 2026 to mark `totaldrop-web-wasm` reserved/shelved per `totaldrop#30`; amended 3 December 2026 by [0029](0029-google-wear-os.md) to add `totaldrop-wearos`)
+- **Status:** Accepted, 14 November 2026 (Supersedes [0001](0001-one-repository.md); updated 16 November 2026 to mark `totaldrop-web-wasm` reserved/shelved per `totaldrop#30`; amended 7 December 2026 by [0029](0029-google-wear-os.md) to add `totaldrop-wearos`)
 - **Context:** As TotalDrop expands across desktop, mobile, TV, Wear OS, BSD,
   and CLI platforms with an international engineering team, a single monorepo
   couples unrelated toolchains, slows CI feedback, and blurs ownership across

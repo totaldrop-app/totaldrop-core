@@ -25,7 +25,7 @@ TotalDrop is recorded here in English ([0019](0019-english-by-default.md)).
 | [0018](0018-connectivity-roadmap.md) | Custom QUIC/relay stack retained; IPv6, UPnP/PCP, and LAN added incrementally | Accepted |
 | [0019](0019-english-by-default.md) | All repositories, issues, reviews, and documents are written in English | Accepted |
 | [0020](0020-modular-subplatform-matrix.md) | 12 modular repositories (`57` active sub-platform × CPU units + `1` reserved repository) | Accepted |
-| [0029](0029-google-wear-os.md) | Native Google Wear OS client (`totaldrop-wearos`) sharing the `app.totaldrop` Play listing | Proposed |
+| [0029](0029-google-wear-os.md) | Native Google Wear OS client (`totaldrop-wearos`) sharing the `app.totaldrop` Play listing | Accepted |
 
 To propose a new decision, open an English pull request adding `NNNN-short-name.md`
 and append a row to the table above.

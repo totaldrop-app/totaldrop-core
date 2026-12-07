@@ -1,6 +1,6 @@
 # 0029: Native Google Wear OS client in a standalone repository sharing the `app.totaldrop` Play listing
 
-- **Status:** Proposed, 3 December 2026 (`#11`)
+- **Status:** Accepted, 7 December 2026 (`#11`)
 - **Context:** TotalDrop provides native clients across Linux/SteamOS, Android
   phones/foldables/tablets, Android TV, Windows, macOS, iOS/iPadOS/tvOS, and
   CLI/BSD, all sharing the safe Rust protocol and cryptographic core (`TD0`:
