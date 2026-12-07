@@ -226,6 +226,40 @@ class L10nCodegenTests(unittest.TestCase):
             )
             self.assertEqual(pt_br_eff3["receiveAccept"], en_strings["receiveAccept"])
 
+    def test_missing_key_fallback_to_english_is_marked_needs_review_in_xcstrings(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            copied = Path(tmp) / "l10n"
+            shutil.copytree(REAL_L10N_DIR, copied)
+
+            for rel in ("app/app_ar.arb", "app/app_pt.arb", "app/app_pt_BR.arb"):
+                arb_path = copied / rel
+                obj = json.loads(arb_path.read_text(encoding="utf-8"))
+                obj.pop("homeSendTitle", None)
+                arb_path.write_text(
+                    json.dumps(obj, ensure_ascii=False, indent=2), encoding="utf-8"
+                )
+
+            status_path = copied / "status.json"
+            status_obj = json.loads(status_path.read_text(encoding="utf-8"))
+            status_obj["languages"]["pt"]["reviewed"] = True
+            status_obj["languages"]["pt"]["draft"] = []
+            status_obj["languages"]["pt-BR"]["reviewed"] = True
+            status_obj["languages"]["pt-BR"]["draft"] = []
+            status_path.write_text(
+                json.dumps(status_obj, ensure_ascii=False, indent=2), encoding="utf-8"
+            )
+
+            bundle, errors = l10n_codegen.load_and_validate(copied)
+            self.assertEqual(errors, [])
+            assert bundle is not None
+            en_val = bundle.app_catalogs["en"]["homeSendTitle"]
+            xc = l10n_codegen.build_apple_xcstrings(bundle)
+            locs = xc["strings"]["homeSendTitle"]["localizations"]
+            for tag in ("ar", "pt-BR"):
+                self.assertEqual(locs[tag]["stringUnit"]["value"], en_val)
+                self.assertEqual(locs[tag]["stringUnit"]["state"], "needs_review")
+            self.assertEqual(locs["en"]["stringUnit"]["state"], "translated")
+
 
 if __name__ == "__main__":
     unittest.main()

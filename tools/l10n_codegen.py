@@ -226,7 +226,9 @@ class CatalogBundle:
             source_tag = base_tag
             source_val = base_map[key]
         else:
-            return en_val, TEMPLATE_LOCALE, False
+            # Missing in both `tag` and its base catalog: fall back to English
+            # and keep `needs_review` in Apple String Catalogs rather than `translated`.
+            return en_val, TEMPLATE_LOCALE, True
 
         source_is_draft = self.is_key_draft(source_tag, key)
         if key in self.critical_keys and source_is_draft:
