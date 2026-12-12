@@ -54,3 +54,18 @@ rustflags = ["-C", "target-feature=+neon"]
 [target.aarch64-apple-darwin]
 # Apple Silicon (M1 and newer) guarantees NEON + AES + PMULL + SHA-256 + SHA-512.
 rustflags = ["-C", "target-cpu=apple-m1"]
+
+[target.aarch64-pc-windows-msvc]
+# Universal Windows 11 ARM64 baseline (all Qualcomm Snapdragon 7c/8cx/SQ/X/X2 & NVIDIA N1/N1X).
+# Strictly ARMv8.0 + Crypto (`+neon,+aes,+sha2`; `+aes` includes PMULL/PMULL2 in LLVM) so older
+# Snapdragon 7c/8cx/SQ1 CPUs never hit SIGILL while newer Oryon and NVIDIA N1/N1X use runtime dispatch.
+rustflags = [
+    "-C", "target-feature=+neon,+aes,+sha2,+crt-static",
+    "-C", "control-flow-guard=yes",
+    "-C", "link-arg=/GUARD:CF",
+    "-C", "link-arg=/DEPENDENTLOADFLAG:0x800",
+    "-C", "link-arg=/DYNAMICBASE",
+    "-C", "link-arg=/HIGHENTROPYVA",
+    "-C", "link-arg=/NXCOMPAT",
+]
+
