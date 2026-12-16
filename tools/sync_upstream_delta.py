@@ -174,6 +174,15 @@ def is_core_security_path(rel_path: str) -> bool:
     return rel_path.startswith(CORE_SECURITY_PREFIXES)
 
 
+_CONFLICTING_PROTECTED = [
+    entry for entry in STANDALONE_PROTECTED_RELPATHS if is_core_security_path(entry[1])
+]
+if _CONFLICTING_PROTECTED:
+    raise RuntimeError(
+        f"STANDALONE_PROTECTED_RELPATHS must not include core security paths: {_CONFLICTING_PROTECTED!r}"
+    )
+
+
 def validate_relative_posix_path(rel_path: str) -> tuple[str, ...]:
     """Validate that `rel_path` is a clean relative POSIX path without traversal."""
     if not rel_path or "\x00" in rel_path or "\\" in rel_path or rel_path.startswith("/"):
@@ -385,6 +394,13 @@ def cmd_verify(upstream: Path, modules_dir: Path) -> int:
 
 
 def cmd_sync(upstream: Path, modules_dir: Path, base: str, head: str, apply_changes: bool) -> int:
+    """Synchronize upstream delta into modular repositories.
+
+    Symlink validation before `shutil.copy2(..., follow_symlinks=False)` is a
+    defense-in-depth guard for a local maintainer checkout; because validation
+    and copy are separate filesystem calls, it does not protect against a
+    concurrent local actor swapping a symlink in between.
+    """
     changes = git_changed_files(upstream, base, head)
     ops: list[tuple[str, str, Path, Path, Path, str, str]] = []
     validation_errors: list[str] = []

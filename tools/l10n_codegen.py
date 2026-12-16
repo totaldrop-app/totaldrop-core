@@ -206,11 +206,12 @@ class CatalogBundle:
     def resolve_app_entry(self, tag: str, key: str) -> tuple[str, str, bool]:
         """Resolve `(value, source_tag, is_draft)` for `(tag, key)`.
 
-        Evaluates the reviewed/draft status of the catalog layer (`tag` vs.
-        `base_tag`) that actually supplies the string so an unreviewed or draft
-        base catalog (such as `pt` or `zh`) cannot leak critical security
-        strings into a reviewed regional variant (`pt-BR`, `pt-PT`, `zh-Hans`,
-        `zh-Hant`).
+        A key is treated as draft whenever *either* the supplying catalog layer
+        (`source_tag`, e.g. `pt` or `zh`) *or* the target regional locale
+        (`tag`, e.g. `pt-BR` or `zh-Hans`) is unreviewed or lists `key` under
+        `draft`. This ensures neither an unreviewed base catalog nor an
+        unreviewed regional variant can expose unreviewed critical security
+        strings (l10n/status.json).
         """
         en_val = self.app_catalogs[TEMPLATE_LOCALE][key]
         if tag == TEMPLATE_LOCALE:
@@ -230,10 +231,10 @@ class CatalogBundle:
             # and keep `needs_review` in Apple String Catalogs rather than `translated`.
             return en_val, TEMPLATE_LOCALE, True
 
-        source_is_draft = self.is_key_draft(source_tag, key)
-        if key in self.critical_keys and source_is_draft:
+        is_draft = self.is_key_draft(source_tag, key) or self.is_key_draft(tag, key)
+        if key in self.critical_keys and is_draft:
             return en_val, TEMPLATE_LOCALE, False
-        return source_val, source_tag, source_is_draft
+        return source_val, source_tag, is_draft
 
     def effective_app_strings(self, tag: str) -> dict[str, str]:
         """Return effective `app` strings for `tag` with per-layer critical/draft gating."""

@@ -210,6 +210,9 @@ class L10nCodegenTests(unittest.TestCase):
             )
 
             # Case 3: `pt-BR` is unreviewed while `pt` is reviewed with no drafts.
+            # Because review status is per-language, an unreviewed regional variant
+            # must still fall back to English for critical strings inherited from `pt`
+            # and keep inherited non-critical strings marked `needs_review`.
             status_obj["languages"]["pt-BR"]["reviewed"] = False
             status_obj["languages"]["pt"]["reviewed"] = True
             status_obj["languages"]["pt"]["draft"] = []
@@ -220,11 +223,28 @@ class L10nCodegenTests(unittest.TestCase):
             self.assertEqual(errors3, [])
             assert bundle3 is not None
             pt_br_eff3 = bundle3.effective_app_strings("pt-BR")
-            # Supplied by reviewed `pt` -> allowed; supplied by unreviewed `pt-BR` -> English.
-            self.assertEqual(
-                pt_br_eff3["verificationTitle"], bundle3.app_catalogs["pt"]["verificationTitle"]
-            )
+            self.assertEqual(pt_br_eff3["verificationTitle"], en_strings["verificationTitle"])
             self.assertEqual(pt_br_eff3["receiveAccept"], en_strings["receiveAccept"])
+            xc3 = l10n_codegen.build_apple_xcstrings(bundle3)
+            self.assertEqual(
+                xc3["strings"]["homeSendTitle"]["localizations"]["pt-BR"]["stringUnit"]["state"],
+                "needs_review",
+            )
+
+            # Case 4: Both `pt-BR` and `pt` are reviewed, but `pt-BR` lists an inherited
+            # critical key (`verificationTitle`) in its own `draft` list.
+            status_obj["languages"]["pt-BR"]["reviewed"] = True
+            status_obj["languages"]["pt-BR"]["draft"] = ["verificationTitle"]
+            status_path.write_text(
+                json.dumps(status_obj, ensure_ascii=False, indent=2), encoding="utf-8"
+            )
+            bundle4, errors4 = l10n_codegen.load_and_validate(copied)
+            self.assertEqual(errors4, [])
+            assert bundle4 is not None
+            self.assertEqual(
+                bundle4.effective_app_strings("pt-BR")["verificationTitle"],
+                en_strings["verificationTitle"],
+            )
 
     def test_missing_key_fallback_to_english_is_marked_needs_review_in_xcstrings(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
