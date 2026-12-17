@@ -1,14 +1,15 @@
-# 0020: Modular 11-repository architecture and sub-platform × CPU matrix
+# 0020: Modular 12-repository architecture and sub-platform × CPU matrix
 
-- **Status:** Accepted, 14 November 2026 (Supersedes [0001](0001-one-repository.md); updated 16 November 2026 to mark `totaldrop-web-wasm` reserved/shelved per `totaldrop#30`)
-- **Context:** As TotalDrop expands across desktop, mobile, TV, BSD, and CLI
-  platforms with an international engineering team, a single monorepo couples
-  unrelated toolchains, slows CI feedback, and blurs ownership across package
-  formats (`deb`, `rpm`, `tar.gz`, `arch`, `flatpak`, `appimage`, `msix`,
-  `winget`, `dmg`, `pkg`, `play-aab`, `fdroid-apk`, `ipa`, `bsd-pkg`) and CPU
-  architectures (`x86_64`, `arm64`, `riscv64`).
+- **Status:** Accepted, 14 November 2026 (Supersedes [0001](0001-one-repository.md); updated 16 November 2026 to mark `totaldrop-web-wasm` reserved/shelved per `totaldrop#30`; amended 7 December 2026 by [0029](0029-google-wear-os.md) to add `totaldrop-wearos`)
+- **Context:** As TotalDrop expands across desktop, mobile, TV, Wear OS, BSD,
+  and CLI platforms with an international engineering team, a single monorepo
+  couples unrelated toolchains, slows CI feedback, and blurs ownership across
+  package formats (`deb`, `rpm`, `tar.gz`, `arch`, `flatpak`, `appimage`,
+  `msix`, `winget`, `dmg`, `pkg`, `play-aab`, `fdroid-apk`, `wear-play-aab`,
+  `wear-apk`, `ipa`, `bsd-pkg`) and CPU architectures (`x86_64`, `arm64`,
+  `armv7`, `riscv64`).
 - **Decision:**
-  1. **11 Standalone Public Repositories under `totaldrop-app` (`53` active sub-platform × CPU units + `1` reserved repository):**
+  1. **12 Standalone Public Repositories under `totaldrop-app` (`57` active sub-platform × CPU units + `1` reserved repository):**
      - `totaldrop-core`: Shared Rust protocol (`totaldrop-proto`), hybrid PQC
        cryptography (`totaldrop-crypto`), transfer engine (`totaldrop-core`),
        Ghost Ring primitives, single-source 35-language `l10n/` + `l10n-codegen`,
@@ -25,6 +26,11 @@
      - `totaldrop-android`: Android & Android TV client (`10` isolated units:
        `play-aab` + `fdroid-apk`, `split-apk`, `tv-apk` × `arm64-v8a`,
        `armeabi-v7a`, `x86_64`).
+     - `totaldrop-wearos`: Native Kotlin + Jetpack Compose Material 3 Google
+       Wear OS client sharing the `app.totaldrop` Play listing via the Wear OS
+       form-factor track ([0029](0029-google-wear-os.md)) (`4` isolated units:
+       `wear-play-aab/universal` + `wear-apk` × `arm64-v8a`, `armeabi-v7a`,
+       `x86_64`).
      - `totaldrop-windows`: Native WinUI 3 client (`6` isolated units: `msix`,
        `winget`, `portable-zip` × `x86_64`, `arm64`).
      - `totaldrop-macos`: Native SwiftUI 6 / AppKit client (`6` isolated units:
