@@ -63,9 +63,10 @@ the final release:
   integer that goes up by one with every published build. It comes after
   the `+` in `app/pubspec.yaml` (for example `0.1.0-beta.2+2`).
 - Wear OS shares the `app.totaldrop` Google Play Store listing on the Wear OS
-  form-factor track with a dedicated non-overlapping `versionCode` range
-  (`30_000_000 + wearBuild` for Play `.aab`; `30_000_000 + abiMultiplier * 100_000 + wearBuild`
-  for split APKs, per [decision 0029](decisions/0029-google-wear-os.md)).
+  form-factor track with a dedicated build-major monotonic `versionCode` range
+  (`30_000_000 + wearBuild * 10` for Play `.aab`; `30_000_000 + wearBuild * 10 + abiDigit`
+  for split APKs, where `armeabi-v7a = 1`, `arm64-v8a = 2`, `x86_64 = 4`, per
+  [decision 0029](decisions/0029-google-wear-os.md)).
 - A build number is never reused; an old package cannot be installed over
   a newer one.
 

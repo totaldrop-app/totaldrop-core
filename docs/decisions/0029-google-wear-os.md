@@ -1,6 +1,6 @@
 # 0029: Native Google Wear OS client in a standalone repository sharing the `app.totaldrop` Play listing
 
-- **Status:** Accepted, 7 December 2026 (`#11`)
+- **Status:** Proposed, 7 December 2026 (`#11`)
 - **Context:** TotalDrop provides native clients across Linux/SteamOS, Android
   phones/foldables/tablets, Android TV, Windows, macOS, iOS/iPadOS/tvOS, and
   CLI/BSD, all sharing the safe Rust protocol and cryptographic core (`TD0`:
@@ -51,12 +51,16 @@
      - Declare `<uses-feature android:name="android.hardware.type.watch" />`
        (never `android:required="false"`) and
        `<meta-data android:name="com.google.android.wearable.standalone" android:value="true" />`.
-     - Reserve a dedicated monotonic `versionCode` space that cannot collide
-       with `totaldrop-android` phone/foldable/tablet builds (`< 10_000_000`):
-       - Play Wear OS `.aab`: `30_000_000 + wearBuild` (starting at `30000001`
-         for `0.1.0-beta.1+1`).
-       - Standalone split `.apk`: `30_000_000 + abiMultiplier * 100_000 + wearBuild`
-         (`armeabi-v7a` = `1`, `arm64-v8a` = `2`, `x86_64` = `4`).
+     - Reserve a dedicated build-major monotonic `versionCode` encoding that
+       cannot collide with `totaldrop-android` phone/foldable/tablet builds
+       (`< 10_000_000`) and remains strictly increasing across every release
+       channel (`30_000_000 + wearBuild * 10 + channelDigit`):
+       - Play Wear OS `.aab` (`channelDigit = 0`): `30_000_000 + wearBuild * 10`
+         (starting at `30_000_010` for `0.1.0-beta.1+1`).
+       - Standalone split `.apk`: `30_000_000 + wearBuild * 10 + abiDigit`
+         (`armeabi-v7a` = `1`, `arm64-v8a` = `2`, `x86_64` = `4`), so every
+         build `N + 1` on Play or split APK sorts strictly above every build `N`
+         package.
      - Maintain an independent component SemVer (`wearos-v0.1.0-beta.1`,
        tracked in `versions.json`).
   3. **100% Native Wear OS Material 3 Expressive UI & SDK Floor:**
@@ -73,14 +77,22 @@
        Play's August 2026 Wear OS `targetSdk >= 35` floor.
      - Adhere strictly to [design.md](../design.md): true black OLED `#000000`
        surfaces, system dynamic accent with Aurora dark fallback (`#A68BFF`),
-       zero shadows or gradients, unmirrored flat Köşe mark with
+       zero shadows or gradients, unmirrored flat Köşe mark (the reserved brand
+       name defined in [0012](0012-name-and-mark.md)) with
        `reduceMotion`-aware 3.2 s quarter-turn transfer motion, rotary
        crown/bezel scrolling, and round-screen safe insets (including inscribed
        square framing for QR codes).
   4. **Zero GMS & Standalone Encrypted Transport:**
      - Exclude all proprietary Google Play Services libraries (no
-       `play-services-wearable`, no Firebase, no `AD_ID`). Optional phone
-       handoff uses Apache-2.0 `androidx.wear:wear-remote-interactions` only.
+       `play-services-wearable`, no `play-services-basement`, no Firebase, no
+       `AD_ID`, and no `androidx.wear:wear-remote-interactions`, whose runtime
+       POM pulls in `play-services-wearable` and `play-services-basement`).
+       Verify the resolved release dependency graph contains zero
+       `com.google.android.gms:*` artifacts in CI.
+     - Cross-device handoff with a phone or desktop uses TotalDrop's own
+       zero-GMS `TD0` protocol directly (short one-time code, watch-displayed
+       QR code, or standard `https://totaldrop.app/...` links) with no
+       Play Services Wearable Data Layer bridge.
      - Communicate directly over Watch Wi-Fi, LTE, or Bluetooth-proxied IP
        using TotalDrop's standard `TD0` protocol. During active transfers,
        temporarily request a high-bandwidth Wi-Fi network via
@@ -118,9 +130,10 @@
     co-maintainer `CODEOWNERS` (`@ozdil`, `@sadikkuzu`), `main` + `main review`
     rulesets, `play-release` approval-gated environment, and Organization
     Project #1 (`totaldrop-kanban`) integration.
-  - [0020](0020-modular-subplatform-matrix.md), [design.md](../design.md),
-    [versioning.md](../versioning.md), and `totaldrop-app/.github/profile/README.md`
-    are updated to include `totaldrop-wearos`.
+  - [0020](0020-modular-subplatform-matrix.md), [design.md](../design.md), and
+    [versioning.md](../versioning.md) are updated in this change to include
+    `totaldrop-wearos`; updating `totaldrop-app/.github/profile/README.md` is
+    tracked separately in the organization profile repository.
   - Wear OS 3 (API 30) and Wear OS 4 (API 33) devices that have not upgraded
     to Wear OS 5+ are not targeted, matching TotalDrop's security-supported OS
     floor policy.
