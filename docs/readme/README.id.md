@@ -37,7 +37,7 @@ Gratis dan open source. Terenkripsi end-to-end. Tanpa email, tanpa nomor telepon
 
 - **Cukup dengan kode singkat.** Pilih file dan dapatkan kode seperti `7-harbor-rocket`. Bacakan kodenya atau tunjukkan kode QR; orang lain mengetiknya dan file pun tiba.
 - **Terenkripsi end-to-end, dan Anda bisa memeriksanya.** Kedua layar menampilkan empat kata yang sama sebelum apa pun dikirim. Jika berbeda, hentikan.
-- **Tidak perlu mendaftar apa pun.** Tanpa akun, email, atau nomor telepon. Akun opsional dirancang agar server sama sekali tidak menyimpan akun: perangkat Anda yang menyimpannya, dan Anda tidak pernah mengetik ID ([desain](../../docs/account.md)).
+- **Tidak perlu mendaftar apa pun.** Tanpa akun, email, atau nomor telepon. Akun opsional dirancang agar server sama sekali tidak menyimpan akun: perangkat Anda yang menyimpannya, dan Anda tidak pernah mengetik ID ([desain](../../docs/accounts.md)).
 - **Langsung dari perangkat ke perangkat, di mana pun.** Server pertemuan hanya memperkenalkan kedua perangkat dan tidak menyimpan log; seperti server mana pun, server ini melihat alamat IP keduanya. Perangkat terhubung langsung melalui internet di mana pun memungkinkan. Jika router atau firewall menghalangi, server relai meneruskan lalu lintas yang tidak dapat dibacanya.
 - **Menyatu dengan sistem Anda.** Aplikasi mengikuti tema terang atau gelap sistem, warna aksen, bahasa, dan setelan pengurangan gerakan. Aplikasi Linux adalah Qt 6 native di Wayland dan juga mengambil font, sudut, dan ikon dari tema KDE Plasma, Hyprland, dan Omarchy secara langsung.
 - **Gratis, selamanya.** Open source dan dibiayai oleh donasi. Tanpa iklan, tanpa pelacakan, tanpa paket berbayar untuk fitur dasar.
@@ -75,7 +75,7 @@ gh attestation verify totaldrop_0.3.0.beta.6-1_amd64.deb --repo totaldrop-app/to
 3. Perangkat terhubung langsung melalui **QUIC** (TLS 1.3 dengan kunci publik mentah yang di-pin) dan menjalankan **Noise XXpsk3 dengan ML-KEM-768**, yang dirancang untuk bertahan terhadap komputer kuantum di masa depan.
 4. File dienkripsi per potongan (STREAM), sehingga setiap bagian diautentikasi begitu tiba.
 
-Protokolnya dijelaskan dalam *TotalDrop Protocol v0*. Keputusan yang diambil saat mengimplementasikannya ada di [docs/protocol-v0.1-notes.md](../../docs/protocol-v0.1-notes.md), dan apa yang dapat dan tidak dapat dilihat setiap server ada di [model ancaman](../../docs/threat-model.md) (bahasa Turki) dan [kebijakan privasi](https://totaldrop.app/privacy).
+Protokolnya dijelaskan dalam *TotalDrop Protocol v0*. Keputusan yang diambil saat mengimplementasikannya ada di [docs/protocol-v0.1-notes.md](../../docs/protocol-v0.1-notes.md), dan apa yang dapat dan tidak dapat dilihat setiap server ada di [model ancaman](../../docs/threat-model.md) dan [kebijakan privasi](https://totaldrop.app/privacy).
 
 ## Dalam bahasa Anda
 
@@ -113,7 +113,7 @@ Anda juga dapat membantu dengan [melaporkan bug](https://github.com/totaldrop-ap
 
 Pustaka-pustakanya berlisensi permisif agar siapa pun dapat membangun di atas protokol ini; aplikasinya GPL dan servernya AGPL. Lihat [LICENSING.md](../../LICENSING.md).
 
-Setiap platform memiliki versi, tag (`linux-v…`, `android-v…`), dan alur kerja CI sendiri, sehingga satu platform dapat dirilis tanpa menyentuh yang lain. Cara kerja branch dan rilis: [docs/development.md](../../docs/development.md) (bahasa Turki) dan [docs/versioning.md](../../docs/versioning.md). Aturan desain: [docs/design.md](../../docs/design.md) dan keputusan arsitektur: [docs/decisions](../../docs/decisions/README.md) (bahasa Turki).
+Setiap platform memiliki versi, tag (`linux-v…`, `android-v…`), dan alur kerja CI sendiri, sehingga satu platform dapat dirilis tanpa menyentuh yang lain. Cara kerja branch dan rilis: [docs/process.md](../../docs/process.md) dan [docs/versioning.md](../../docs/versioning.md). Aturan desain: [docs/design.md](../../docs/design.md) dan keputusan arsitektur: [docs/decisions](../../docs/decisions/README.md).
 
 ### Build
 

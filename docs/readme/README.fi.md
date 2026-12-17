@@ -37,7 +37,7 @@ Ilmainen ja avointa lähdekoodia. Päästä päähän salattu. Ei sähköpostia,
 
 - **Lyhyt koodi riittää.** Valitse tiedostot, niin saat koodin, kuten `7-harbor-rocket`. Lue se ääneen tai näytä QR-koodi; toinen henkilö kirjoittaa sen, ja tiedostot saapuvat.
 - **Päästä päähän salattu, ja voit tarkistaa sen.** Molemmat näytöt näyttävät samat neljä sanaa ennen kuin mitään siirretään. Jos ne eroavat, keskeytä.
-- **Ei mitään, mihin rekisteröityä.** Ei tiliä, sähköpostia tai puhelinnumeroa. Valinnaiset tilit suunnitellaan niin, ettei palvelin säilytä tiliä lainkaan: laitteesi pitävät sen itse, eikä sinun tarvitse koskaan kirjoittaa tunnusta ([suunnitelma](../../docs/account.md)).
+- **Ei mitään, mihin rekisteröityä.** Ei tiliä, sähköpostia tai puhelinnumeroa. Valinnaiset tilit suunnitellaan niin, ettei palvelin säilytä tiliä lainkaan: laitteesi pitävät sen itse, eikä sinun tarvitse koskaan kirjoittaa tunnusta ([suunnitelma](../../docs/accounts.md)).
 - **Suoraan laitteelta laitteelle, missä tahansa.** Kohtauspalvelin vain esittelee kaksi laitetta toisilleen eikä tallenna lokeja; kuten mikä tahansa palvelin, se näkee niiden IP-osoitteet. Laitteet yhdistävät suoraan internetin yli aina kun voivat. Kun reititin tai palomuuri on tiellä, välityspalvelin kuljettaa liikenteen pystymättä lukemaan sitä.
 - **Kotonaan järjestelmässäsi.** Sovellukset noudattavat järjestelmän vaaleaa tai tummaa teemaa, korostusväriä, kieltä ja vähennetyn liikkeen asetusta. Linux-sovellus on natiivi Qt 6 -sovellus Waylandilla ja ottaa lisäksi fontit, kulmat ja kuvakkeet KDE Plasman, Hyprlandin ja Omarchyn teemoista reaaliajassa.
 - **Ilmainen, pysyvästi.** Avointa lähdekoodia ja lahjoituksilla rahoitettu. Ei mainoksia, ei seurantaa, ei maksullista tasoa perustoiminnoille.
@@ -75,7 +75,7 @@ gh attestation verify totaldrop_0.3.0.beta.6-1_amd64.deb --repo totaldrop-app/to
 3. Laitteet yhdistävät suoraan **QUIC**-yhteydellä (TLS 1.3 kiinnitetyillä raaoilla julkisilla avaimilla) ja ajavat **Noise XXpsk3:n ML-KEM-768:lla**, joka on suunniteltu kestämään myös tulevia kvanttitietokoneita.
 4. Tiedostot salataan lohkoina (STREAM), joten jokainen osa todennetaan sen saapuessa.
 
-Protokolla on kuvattu dokumentissa *TotalDrop Protocol v0*. Toteutuksen aikana tehdyt päätökset ovat tiedostossa [docs/protocol-v0.1-notes.md](../../docs/protocol-v0.1-notes.md), ja se, mitä kukin palvelin näkee ja ei näe, on kerrottu [uhkamallissa](../../docs/threat-model.md) (turkiksi) ja [tietosuojakäytännössä](https://totaldrop.app/privacy).
+Protokolla on kuvattu dokumentissa *TotalDrop Protocol v0*. Toteutuksen aikana tehdyt päätökset ovat tiedostossa [docs/protocol-v0.1-notes.md](../../docs/protocol-v0.1-notes.md), ja se, mitä kukin palvelin näkee ja ei näe, on kerrottu [uhkamallissa](../../docs/threat-model.md) ja [tietosuojakäytännössä](https://totaldrop.app/privacy).
 
 ## Omalla kielelläsi
 
@@ -113,7 +113,7 @@ Voit auttaa myös [ilmoittamalla virheistä](https://github.com/totaldrop-app/to
 
 Kirjastoilla on sallivat lisenssit, jotta kuka tahansa voi rakentaa protokollan päälle; sovellukset ovat GPL- ja palvelimet AGPL-lisensoituja. Katso [LICENSING.md](../../LICENSING.md).
 
-Jokaisella alustalla on oma versionsa, tagi (`linux-v…`, `android-v…`) ja CI-työnkulku, joten yhden voi julkaista koskematta muihin. Haarojen ja julkaisujen toiminta: [docs/development.md](../../docs/development.md) (turkiksi) ja [docs/versioning.md](../../docs/versioning.md). Suunnittelusäännöt: [docs/design.md](../../docs/design.md) ja arkkitehtuuripäätökset: [docs/decisions](../../docs/decisions/README.md) (turkiksi).
+Jokaisella alustalla on oma versionsa, tagi (`linux-v…`, `android-v…`) ja CI-työnkulku, joten yhden voi julkaista koskematta muihin. Haarojen ja julkaisujen toiminta: [docs/process.md](../../docs/process.md) ja [docs/versioning.md](../../docs/versioning.md). Suunnittelusäännöt: [docs/design.md](../../docs/design.md) ja arkkitehtuuripäätökset: [docs/decisions](../../docs/decisions/README.md).
 
 ### Rakentaminen
 

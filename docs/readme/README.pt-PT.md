@@ -37,7 +37,7 @@ Gratuito e de código aberto. Encriptação ponto a ponto. Sem e-mail, sem núme
 
 - **Basta um código curto.** Escolha os ficheiros e obtenha um código como `7-harbor-rocket`. Leia-o em voz alta ou mostre o código QR; a outra pessoa introduz o código e os ficheiros chegam.
 - **Encriptação ponto a ponto, e pode confirmá-la.** Os dois ecrãs mostram as mesmas quatro palavras antes de qualquer coisa ser enviada. Se forem diferentes, pare.
-- **Sem qualquer registo.** Sem conta, e-mail ou número de telefone. As contas opcionais estão a ser planeadas para que o servidor não guarde conta nenhuma: os seus dispositivos guardam-na e nunca escreve um identificador ([conceção](../../docs/account.md)).
+- **Sem qualquer registo.** Sem conta, e-mail ou número de telefone. As contas opcionais estão a ser planeadas para que o servidor não guarde conta nenhuma: os seus dispositivos guardam-na e nunca escreve um identificador ([conceção](../../docs/accounts.md)).
 - **Diretamente de dispositivo para dispositivo, em qualquer lugar.** O servidor de encontro apenas apresenta os dois dispositivos e não guarda registos; como qualquer servidor, vê os respetivos endereços IP. Os dispositivos ligam-se diretamente através da Internet sempre que possível. Quando um router ou uma firewall o impede, um servidor de retransmissão transporta o tráfego sem o conseguir ler.
 - **Em casa no seu sistema.** As aplicações seguem o tema claro ou escuro do sistema, a cor de destaque, o idioma e a definição de movimento reduzido. A aplicação para Linux é Qt 6 nativo no Wayland e também usa em tempo real os tipos de letra, os cantos e os ícones dos temas do KDE Plasma, Hyprland e Omarchy.
 - **Gratuito, para sempre.** Código aberto e financiado por donativos. Sem anúncios, sem rastreio, sem plano pago para o essencial.
@@ -75,7 +75,7 @@ gh attestation verify totaldrop_0.3.0.beta.6-1_amd64.deb --repo totaldrop-app/to
 3. Ligam-se diretamente através de **QUIC** (TLS 1.3 com chaves públicas em bruto fixadas) e executam **Noise XXpsk3 com ML-KEM-768**, que foi concebido para resistir a futuros computadores quânticos.
 4. Os ficheiros são encriptados em blocos (STREAM), pelo que cada parte é autenticada à chegada.
 
-O protocolo está descrito em *TotalDrop Protocol v0*. As decisões tomadas durante a implementação estão em [docs/protocol-v0.1-notes.md](../../docs/protocol-v0.1-notes.md), e o que cada servidor pode e não pode ver está no [modelo de ameaças](../../docs/threat-model.md) (em turco) e na [política de privacidade](https://totaldrop.app/privacy).
+O protocolo está descrito em *TotalDrop Protocol v0*. As decisões tomadas durante a implementação estão em [docs/protocol-v0.1-notes.md](../../docs/protocol-v0.1-notes.md), e o que cada servidor pode e não pode ver está no [modelo de ameaças](../../docs/threat-model.md) e na [política de privacidade](https://totaldrop.app/privacy).
 
 ## No seu idioma
 
@@ -113,7 +113,7 @@ Também pode ajudar [comunicando erros](https://github.com/totaldrop-app/totaldr
 
 As bibliotecas têm licenças permissivas para que qualquer pessoa possa construir sobre o protocolo; as aplicações são GPL e os servidores, AGPL. Consulte [LICENSING.md](../../LICENSING.md).
 
-Cada plataforma tem a sua própria versão, etiqueta (`linux-v…`, `android-v…`) e workflow de CI, pelo que uma pode ser lançada sem mexer nas outras. Como funcionam os branches e as versões: [docs/development.md](../../docs/development.md) (em turco) e [docs/versioning.md](../../docs/versioning.md). Regras de design: [docs/design.md](../../docs/design.md) e decisões de arquitetura: [docs/decisions](../../docs/decisions/README.md) (em turco).
+Cada plataforma tem a sua própria versão, etiqueta (`linux-v…`, `android-v…`) e workflow de CI, pelo que uma pode ser lançada sem mexer nas outras. Como funcionam os branches e as versões: [docs/process.md](../../docs/process.md) e [docs/versioning.md](../../docs/versioning.md). Regras de design: [docs/design.md](../../docs/design.md) e decisões de arquitetura: [docs/decisions](../../docs/decisions/README.md).
 
 ### Compilação
 

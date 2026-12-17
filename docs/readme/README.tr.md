@@ -37,7 +37,7 @@
 
 - **Kısa bir kod yeter.** Dosyaları seçin ve `7-harbor-rocket` gibi bir kod alın. Kodu sesli okuyun ya da QR kodunu gösterin; karşı taraf kodu girer ve dosyalar gelir.
 - **Uçtan uca şifreli ve bunu siz de doğrulayabilirsiniz.** Hiçbir şey aktarılmadan önce iki ekran da aynı dört sözcüğü gösterir. Sözcükler farklıysa durun.
-- **Kaydolacak hiçbir şey yok.** Hesap, e-posta ya da telefon numarası yok. İsteğe bağlı hesaplar, sunucunun hiç hesap tutmayacağı biçimde planlanıyor: hesabı cihazlarınız taşır, hiçbir yere kimlik yazmazsınız ([tasarım](../../docs/account.md)).
+- **Kaydolacak hiçbir şey yok.** Hesap, e-posta ya da telefon numarası yok. İsteğe bağlı hesaplar, sunucunun hiç hesap tutmayacağı biçimde planlanıyor: hesabı cihazlarınız taşır, hiçbir yere kimlik yazmazsınız ([tasarım](../../docs/accounts.md)).
 - **Doğrudan cihazdan cihaza, her yerde.** Buluşma sunucusu yalnızca iki cihazı tanıştırır ve kayıt tutmaz; her sunucu gibi, cihazların IP adreslerini görür. Cihazlar internet üzerinden mümkün olan her yerde doğrudan bağlanır. Arada bir modem ya da güvenlik duvarı varsa trafiği, içeriğini okuyamayan bir aktarma sunucusu taşır.
 - **Sisteminizde evindeymiş gibi.** Uygulamalar sistemin açık ya da koyu temasını, vurgu rengini, dilini ve azaltılmış hareket ayarını izler. Linux uygulaması Wayland üzerinde yerel bir Qt 6 uygulamasıdır; yazı tiplerini, köşelerini ve simgelerini de KDE Plasma, Hyprland ve Omarchy temalarından canlı alır.
 - **Ücretsiz, kalıcı olarak.** Açık kaynak, bağışlarla ayakta. Reklam yok, takip yok, temel özellikler için ücretli sürüm yok.
@@ -113,7 +113,7 @@ TotalDrop, insanlar katkıda bulunduğu için ücretsiz kalıyor. Bağışlar ak
 
 Kütüphaneler serbest lisanslıdır, böylece herkes protokolün üzerine bir şey kurabilir; uygulamalar GPL, sunucular AGPL lisanslıdır. Bkz. [LICENSING.md](../../LICENSING.md).
 
-Her platformun kendi sürümü, etiketi (`linux-v…`, `android-v…`) ve CI iş akışı vardır; böylece biri diğerlerine dokunmadan yayımlanabilir. Dalların ve sürümlerin nasıl işlediği: [docs/development.md](../../docs/development.md) ve [docs/versioning.md](../../docs/versioning.md). Tasarım kuralları: [docs/design.md](../../docs/design.md). Mimari kararlar: [docs/decisions](../../docs/decisions/README.md).
+Her platformun kendi sürümü, etiketi (`linux-v…`, `android-v…`) ve CI iş akışı vardır; böylece biri diğerlerine dokunmadan yayımlanabilir. Dalların ve sürümlerin nasıl işlediği: [docs/process.md](../../docs/process.md) ve [docs/versioning.md](../../docs/versioning.md). Tasarım kuralları: [docs/design.md](../../docs/design.md). Mimari kararlar: [docs/decisions](../../docs/decisions/README.md).
 
 ### Derleme
 

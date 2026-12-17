@@ -37,7 +37,7 @@ Bure na chanzo huria. Imesimbwa fiche kutoka mwanzo hadi mwisho. Hakuna barua pe
 
 - **Msimbo mfupi unatosha.** Chagua faili na upate msimbo kama `7-harbor-rocket`. Usome kwa sauti au uonyeshe msimbo wa QR; mtu mwingine anauandika na faili zinafika.
 - **Imesimbwa fiche kutoka mwanzo hadi mwisho, na unaweza kuikagua.** Skrini zote mbili zinaonyesha maneno manne yale yale kabla chochote hakijatumwa. Yakitofautiana, simama.
-- **Hakuna cha kujisajili.** Hakuna akaunti, barua pepe wala nambari ya simu. Akaunti za hiari zinapangwa ili seva isihifadhi akaunti yoyote: vifaa vyako ndivyo vinavyoishikilia, na hutawahi kuandika kitambulisho ([muundo](../../docs/account.md)).
+- **Hakuna cha kujisajili.** Hakuna akaunti, barua pepe wala nambari ya simu. Akaunti za hiari zinapangwa ili seva isihifadhi akaunti yoyote: vifaa vyako ndivyo vinavyoishikilia, na hutawahi kuandika kitambulisho ([muundo](../../docs/accounts.md)).
 - **Moja kwa moja kutoka kifaa hadi kifaa, popote.** Seva ya kukutanisha hutambulisha vifaa viwili tu na haihifadhi kumbukumbu; kama seva yoyote, inaona anwani zao za IP. Vifaa huunganishwa moja kwa moja kupitia intaneti popote inapowezekana. Ruta au ngome ikiwa kizuizi, seva ya kati hubeba trafiki ambayo haiwezi kuisoma.
 - **Nyumbani kwenye mfumo wako.** Programu hufuata mandhari ya mwanga au giza ya mfumo, rangi ya msisitizo, lugha na mpangilio wa kupunguza mwendo. Programu ya Linux ni Qt 6 asilia kwenye Wayland na pia huchukua fonti, pembe na aikoni kutoka kwenye mandhari ya KDE Plasma, Hyprland na Omarchy papo hapo.
 - **Bure, daima.** Chanzo huria na inafadhiliwa kwa michango. Hakuna matangazo, hakuna ufuatiliaji, hakuna kiwango cha kulipia kwa mambo ya msingi.
@@ -75,7 +75,7 @@ gh attestation verify totaldrop_0.3.0.beta.6-1_amd64.deb --repo totaldrop-app/to
 3. Vinaunganishwa moja kwa moja kupitia **QUIC** (TLS 1.3 pamoja na funguo ghafi za umma zilizobanwa) na huendesha **Noise XXpsk3 pamoja na ML-KEM-768**, ambayo imeundwa kustahimili kompyuta za kwanta za siku zijazo.
 4. Faili husimbwa fiche kwa vipande (STREAM), kwa hiyo kila kipande huthibitishwa kinapofika.
 
-Itifaki imeelezwa katika *TotalDrop Protocol v0*. Maamuzi yaliyofanywa wakati wa kuitekeleza yako katika [docs/protocol-v0.1-notes.md](../../docs/protocol-v0.1-notes.md), na kile ambacho kila seva inaweza na isichoweza kuona kiko katika [mfano wa vitisho](../../docs/threat-model.md) (kwa Kituruki) na [sera ya faragha](https://totaldrop.app/privacy).
+Itifaki imeelezwa katika *TotalDrop Protocol v0*. Maamuzi yaliyofanywa wakati wa kuitekeleza yako katika [docs/protocol-v0.1-notes.md](../../docs/protocol-v0.1-notes.md), na kile ambacho kila seva inaweza na isichoweza kuona kiko katika [mfano wa vitisho](../../docs/threat-model.md) na [sera ya faragha](https://totaldrop.app/privacy).
 
 ## Katika lugha yako
 
@@ -113,7 +113,7 @@ Unaweza pia kusaidia kwa [kuripoti hitilafu](https://github.com/totaldrop-app/to
 
 Maktaba zina leseni huru ili mtu yeyote aweze kujenga juu ya itifaki; programu ni GPL na seva ni AGPL. Tazama [LICENSING.md](../../LICENSING.md).
 
-Kila mfumo una toleo lake, tagi (`linux-v…`, `android-v…`) na mtiririko wa kazi wa CI, kwa hiyo mmoja unaweza kutolewa bila kugusa mingine. Jinsi matawi na matoleo yanavyofanya kazi: [docs/development.md](../../docs/development.md) (kwa Kituruki) na [docs/versioning.md](../../docs/versioning.md). Kanuni za muundo: [docs/design.md](../../docs/design.md) na maamuzi ya usanifu: [docs/decisions](../../docs/decisions/README.md) (kwa Kituruki).
+Kila mfumo una toleo lake, tagi (`linux-v…`, `android-v…`) na mtiririko wa kazi wa CI, kwa hiyo mmoja unaweza kutolewa bila kugusa mingine. Jinsi matawi na matoleo yanavyofanya kazi: [docs/process.md](../../docs/process.md) na [docs/versioning.md](../../docs/versioning.md). Kanuni za muundo: [docs/design.md](../../docs/design.md) na maamuzi ya usanifu: [docs/decisions](../../docs/decisions/README.md).
 
 ### Kujenga
 

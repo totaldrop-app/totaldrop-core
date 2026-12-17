@@ -37,7 +37,7 @@ Miễn phí và mã nguồn mở. Mã hóa đầu cuối. Không cần email, s�
 
 - **Chỉ cần một mã ngắn.** Chọn tệp và nhận một mã như `7-harbor-rocket`. Đọc mã cho người kia nghe hoặc cho xem mã QR; người kia nhập mã và tệp sẽ đến.
 - **Mã hóa đầu cuối, và bạn tự kiểm tra được.** Cả hai màn hình hiện cùng bốn từ trước khi bất cứ thứ gì được truyền đi. Nếu chúng khác nhau, hãy dừng lại.
-- **Không cần đăng ký gì cả.** Không tài khoản, email hay số điện thoại. Tài khoản tùy chọn đang được thiết kế để máy chủ hoàn toàn không lưu tài khoản nào: thiết bị của bạn tự giữ tài khoản, và bạn không bao giờ phải nhập ID ([thiết kế](../../docs/account.md)).
+- **Không cần đăng ký gì cả.** Không tài khoản, email hay số điện thoại. Tài khoản tùy chọn đang được thiết kế để máy chủ hoàn toàn không lưu tài khoản nào: thiết bị của bạn tự giữ tài khoản, và bạn không bao giờ phải nhập ID ([thiết kế](../../docs/accounts.md)).
 - **Thẳng từ thiết bị đến thiết bị, ở bất cứ đâu.** Máy chủ điểm hẹn chỉ giới thiệu hai thiết bị với nhau và không lưu nhật ký; như mọi máy chủ khác, nó thấy địa chỉ IP của hai thiết bị. Thiết bị kết nối trực tiếp qua internet ở bất cứ nơi nào có thể. Khi bộ định tuyến hoặc tường lửa cản trở, máy chủ chuyển tiếp sẽ chuyển lưu lượng mà nó không thể đọc được.
 - **Hòa hợp với hệ thống của bạn.** Các ứng dụng theo chủ đề sáng hoặc tối, màu nhấn, ngôn ngữ và cài đặt giảm chuyển động của hệ thống. Ứng dụng Linux là Qt 6 gốc trên Wayland và còn lấy phông chữ, góc bo và biểu tượng từ chủ đề của KDE Plasma, Hyprland và Omarchy ngay lập tức.
 - **Miễn phí, mãi mãi.** Mã nguồn mở và được duy trì bằng quyên góp. Không quảng cáo, không theo dõi, không có gói trả phí cho các tính năng cơ bản.
@@ -75,7 +75,7 @@ gh attestation verify totaldrop_0.3.0.beta.6-1_amd64.deb --repo totaldrop-app/to
 3. Hai thiết bị kết nối trực tiếp qua **QUIC** (TLS 1.3 với khóa công khai thô được ghim) và chạy **Noise XXpsk3 với ML-KEM-768**, được thiết kế để chống chịu trước các máy tính lượng tử trong tương lai.
 4. Tệp được mã hóa theo từng khối (STREAM), nên mỗi phần đều được xác thực ngay khi đến nơi.
 
-Giao thức được mô tả trong *TotalDrop Protocol v0*. Các quyết định đưa ra khi triển khai nằm trong [docs/protocol-v0.1-notes.md](../../docs/protocol-v0.1-notes.md), còn những gì mỗi máy chủ có thể và không thể thấy nằm trong [mô hình mối đe dọa](../../docs/threat-model.md) (tiếng Thổ Nhĩ Kỳ) và [chính sách quyền riêng tư](https://totaldrop.app/privacy).
+Giao thức được mô tả trong *TotalDrop Protocol v0*. Các quyết định đưa ra khi triển khai nằm trong [docs/protocol-v0.1-notes.md](../../docs/protocol-v0.1-notes.md), còn những gì mỗi máy chủ có thể và không thể thấy nằm trong [mô hình mối đe dọa](../../docs/threat-model.md) và [chính sách quyền riêng tư](https://totaldrop.app/privacy).
 
 ## Bằng ngôn ngữ của bạn
 
@@ -113,7 +113,7 @@ Bạn cũng có thể giúp bằng cách [báo lỗi](https://github.com/totaldr
 
 Các thư viện dùng giấy phép dễ dãi để bất kỳ ai cũng có thể xây dựng dựa trên giao thức; các ứng dụng dùng GPL và các máy chủ dùng AGPL. Xem [LICENSING.md](../../LICENSING.md).
 
-Mỗi nền tảng có phiên bản, thẻ (`linux-v…`, `android-v…`) và quy trình CI riêng, nên một nền tảng có thể phát hành mà không ảnh hưởng đến các nền tảng khác. Cách hoạt động của nhánh và bản phát hành: [docs/development.md](../../docs/development.md) (tiếng Thổ Nhĩ Kỳ) và [docs/versioning.md](../../docs/versioning.md). Quy tắc thiết kế: [docs/design.md](../../docs/design.md) và các quyết định kiến trúc: [docs/decisions](../../docs/decisions/README.md) (tiếng Thổ Nhĩ Kỳ).
+Mỗi nền tảng có phiên bản, thẻ (`linux-v…`, `android-v…`) và quy trình CI riêng, nên một nền tảng có thể phát hành mà không ảnh hưởng đến các nền tảng khác. Cách hoạt động của nhánh và bản phát hành: [docs/process.md](../../docs/process.md) và [docs/versioning.md](../../docs/versioning.md). Quy tắc thiết kế: [docs/design.md](../../docs/design.md) và các quyết định kiến trúc: [docs/decisions](../../docs/decisions/README.md).
 
 ### Xây dựng
 

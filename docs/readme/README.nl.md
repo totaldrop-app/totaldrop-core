@@ -37,7 +37,7 @@ Gratis en open source. End-to-end versleuteld. Geen e-mail, geen telefoonnummer,
 
 - **Een korte code is genoeg.** Kies bestanden en je krijgt een code zoals `7-harbor-rocket`. Lees hem voor of laat de QR-code zien; de ander typt hem in en de bestanden komen aan.
 - **End-to-end versleuteld, en je kunt het controleren.** Beide schermen tonen dezelfde vier woorden voordat er iets wordt verstuurd. Verschillen ze, stop dan.
-- **Nergens voor aanmelden.** Geen account, e-mail of telefoonnummer. Optionele accounts worden zo ontworpen dat de server helemaal geen account bijhoudt: je apparaten bewaren het zelf en je typt nooit een ID ([ontwerp](../../docs/account.md)).
+- **Nergens voor aanmelden.** Geen account, e-mail of telefoonnummer. Optionele accounts worden zo ontworpen dat de server helemaal geen account bijhoudt: je apparaten bewaren het zelf en je typt nooit een ID ([ontwerp](../../docs/accounts.md)).
 - **Rechtstreeks van apparaat naar apparaat, overal.** De ontmoetingsserver stelt de twee apparaten alleen aan elkaar voor en houdt geen logboeken bij; zoals elke server ziet hij hun IP-adressen. Apparaten verbinden waar mogelijk rechtstreeks via het internet. Als een router of firewall in de weg zit, vervoert een relayserver het verkeer zonder het te kunnen lezen.
 - **Thuis op je systeem.** De apps volgen het lichte of donkere thema van het systeem, de accentkleur, de taal en de instelling voor minder beweging. De Linux-app is native Qt 6 op Wayland en neemt daarnaast live de lettertypen, hoeken en pictogrammen over van de thema's van KDE Plasma, Hyprland en Omarchy.
 - **Gratis, voorgoed.** Open source en betaald met donaties. Geen advertenties, geen tracking, geen betaald abonnement voor de basis.
@@ -75,7 +75,7 @@ gh attestation verify totaldrop_0.3.0.beta.6-1_amd64.deb --repo totaldrop-app/to
 3. Ze verbinden rechtstreeks via **QUIC** (TLS 1.3 met vastgepinde ruwe publieke sleutels) en voeren **Noise XXpsk3 met ML-KEM-768** uit, dat is ontworpen om ook toekomstige kwantumcomputers te weerstaan.
 4. Bestanden worden in blokken versleuteld (STREAM), zodat elk stuk bij aankomst wordt geauthenticeerd.
 
-Het protocol is beschreven in *TotalDrop Protocol v0*. Beslissingen die bij de implementatie zijn genomen staan in [docs/protocol-v0.1-notes.md](../../docs/protocol-v0.1-notes.md), en wat elke server wel en niet kan zien staat in het [dreigingsmodel](../../docs/threat-model.md) (in het Turks) en het [privacybeleid](https://totaldrop.app/privacy).
+Het protocol is beschreven in *TotalDrop Protocol v0*. Beslissingen die bij de implementatie zijn genomen staan in [docs/protocol-v0.1-notes.md](../../docs/protocol-v0.1-notes.md), en wat elke server wel en niet kan zien staat in het [dreigingsmodel](../../docs/threat-model.md) en het [privacybeleid](https://totaldrop.app/privacy).
 
 ## In jouw taal
 
@@ -113,7 +113,7 @@ Je kunt ook helpen door [bugs te melden](https://github.com/totaldrop-app/totald
 
 De bibliotheken hebben permissieve licenties, zodat iedereen op het protocol kan voortbouwen; de apps zijn GPL en de servers AGPL. Zie [LICENSING.md](../../LICENSING.md).
 
-Elk platform heeft een eigen versie, tag (`linux-v…`, `android-v…`) en CI-workflow, zodat er één kan uitkomen zonder de andere aan te raken. Hoe branches en releases werken: [docs/development.md](../../docs/development.md) (in het Turks) en [docs/versioning.md](../../docs/versioning.md). Ontwerpregels: [docs/design.md](../../docs/design.md) en architectuurbeslissingen: [docs/decisions](../../docs/decisions/README.md) (in het Turks).
+Elk platform heeft een eigen versie, tag (`linux-v…`, `android-v…`) en CI-workflow, zodat er één kan uitkomen zonder de andere aan te raken. Hoe branches en releases werken: [docs/process.md](../../docs/process.md) en [docs/versioning.md](../../docs/versioning.md). Ontwerpregels: [docs/design.md](../../docs/design.md) en architectuurbeslissingen: [docs/decisions](../../docs/decisions/README.md).
 
 ### Bouwen
 

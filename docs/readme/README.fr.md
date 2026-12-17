@@ -37,7 +37,7 @@ Gratuit et open source. Chiffré de bout en bout. Pas d'e-mail, pas de numéro d
 
 - **Un code court suffit.** Choisissez des fichiers et obtenez un code comme `7-harbor-rocket`. Lisez-le à voix haute ou montrez le code QR ; l'autre personne le saisit et les fichiers arrivent.
 - **Chiffré de bout en bout, et vous pouvez le vérifier.** Les deux écrans affichent les quatre mêmes mots avant que quoi que ce soit ne parte. S'ils diffèrent, arrêtez.
-- **Aucune inscription.** Pas de compte, d'e-mail ni de numéro de téléphone. Les comptes facultatifs sont prévus pour que le serveur ne conserve aucun compte : vos appareils le détiennent, et vous ne saisissez jamais d'identifiant ([conception](../../docs/account.md)).
+- **Aucune inscription.** Pas de compte, d'e-mail ni de numéro de téléphone. Les comptes facultatifs sont prévus pour que le serveur ne conserve aucun compte : vos appareils le détiennent, et vous ne saisissez jamais d'identifiant ([conception](../../docs/accounts.md)).
 - **Directement d'appareil à appareil, partout.** Le serveur de rendez-vous ne fait que présenter les deux appareils l'un à l'autre et ne conserve aucun journal ; comme tout serveur, il voit leurs adresses IP. Les appareils se connectent directement via Internet chaque fois que c'est possible. Quand un routeur ou un pare-feu fait obstacle, un serveur relais transporte le trafic sans pouvoir le lire.
 - **Chez soi sur votre système.** Les applications suivent le thème clair ou sombre du système, sa couleur d'accentuation, sa langue et son réglage de réduction des animations. L'application Linux est en Qt 6 natif sous Wayland et reprend aussi en direct les polices, les coins et les icônes des thèmes de KDE Plasma, Hyprland et Omarchy.
 - **Gratuit, pour de bon.** Open source et financé par les dons. Pas de publicité, pas de pistage, pas d'offre payante pour l'essentiel.
@@ -75,7 +75,7 @@ gh attestation verify totaldrop_0.3.0.beta.6-1_amd64.deb --repo totaldrop-app/to
 3. Ils se connectent directement via **QUIC** (TLS 1.3 avec des clés publiques brutes épinglées) et exécutent **Noise XXpsk3 avec ML-KEM-768**, qui est conçu pour résister aux futurs ordinateurs quantiques.
 4. Les fichiers sont chiffrés par blocs (STREAM), si bien que chaque morceau est authentifié à son arrivée.
 
-Le protocole est décrit dans *TotalDrop Protocol v0*. Les décisions prises lors de son implémentation figurent dans [docs/protocol-v0.1-notes.md](../../docs/protocol-v0.1-notes.md), et ce que chaque serveur peut voir ou non est décrit dans le [modèle de menace](../../docs/threat-model.md) (en turc) et la [politique de confidentialité](https://totaldrop.app/privacy).
+Le protocole est décrit dans *TotalDrop Protocol v0*. Les décisions prises lors de son implémentation figurent dans [docs/protocol-v0.1-notes.md](../../docs/protocol-v0.1-notes.md), et ce que chaque serveur peut voir ou non est décrit dans le [modèle de menace](../../docs/threat-model.md) et la [politique de confidentialité](https://totaldrop.app/privacy).
 
 ## Dans votre langue
 
@@ -113,7 +113,7 @@ Vous pouvez aussi aider en [signalant des bugs](https://github.com/totaldrop-app
 
 Les bibliothèques sont sous licences permissives pour que chacun puisse bâtir sur le protocole ; les applications sont sous GPL et les serveurs sous AGPL. Voir [LICENSING.md](../../LICENSING.md).
 
-Chaque plateforme a sa propre version, son propre tag (`linux-v…`, `android-v…`) et son propre workflow de CI, de sorte que l'une peut être publiée sans toucher aux autres. Fonctionnement des branches et des versions : [docs/development.md](../../docs/development.md) (en turc) et [docs/versioning.md](../../docs/versioning.md). Règles de design : [docs/design.md](../../docs/design.md) et décisions d'architecture : [docs/decisions](../../docs/decisions/README.md) (en turc).
+Chaque plateforme a sa propre version, son propre tag (`linux-v…`, `android-v…`) et son propre workflow de CI, de sorte que l'une peut être publiée sans toucher aux autres. Fonctionnement des branches et des versions : [docs/process.md](../../docs/process.md) et [docs/versioning.md](../../docs/versioning.md). Règles de design : [docs/design.md](../../docs/design.md) et décisions d'architecture : [docs/decisions](../../docs/decisions/README.md).
 
 ### Compilation
 

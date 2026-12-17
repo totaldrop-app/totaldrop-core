@@ -37,7 +37,7 @@ Gratuito e de código aberto. Criptografia de ponta a ponta. Sem e-mail, sem nú
 
 - **Basta um código curto.** Escolha os arquivos e receba um código como `7-harbor-rocket`. Leia em voz alta ou mostre o QR code; a outra pessoa digita o código e os arquivos chegam.
 - **Criptografia de ponta a ponta, e você pode conferir.** As duas telas mostram as mesmas quatro palavras antes de qualquer coisa ser enviada. Se forem diferentes, pare.
-- **Nada para cadastrar.** Sem conta, e-mail ou número de telefone. As contas opcionais estão sendo planejadas para que o servidor não guarde conta nenhuma: seus dispositivos a guardam e você nunca digita um identificador ([projeto](../../docs/account.md)).
+- **Nada para cadastrar.** Sem conta, e-mail ou número de telefone. As contas opcionais estão sendo planejadas para que o servidor não guarde conta nenhuma: seus dispositivos a guardam e você nunca digita um identificador ([projeto](../../docs/accounts.md)).
 - **Direto de dispositivo para dispositivo, em qualquer lugar.** O servidor de encontro só apresenta os dois dispositivos e não guarda registros; como qualquer servidor, ele vê os endereços IP deles. Os dispositivos se conectam diretamente pela internet sempre que possível. Quando um roteador ou firewall atrapalha, um servidor de retransmissão transporta o tráfego sem conseguir lê-lo.
 - **Em casa no seu sistema.** Os apps seguem o tema claro ou escuro do sistema, a cor de destaque, o idioma e a configuração de movimento reduzido. O app para Linux é Qt 6 nativo no Wayland e também usa ao vivo as fontes, os cantos e os ícones dos temas do KDE Plasma, Hyprland e Omarchy.
 - **Gratuito, para sempre.** Código aberto e mantido por doações. Sem anúncios, sem rastreamento, sem plano pago para o básico.
@@ -75,7 +75,7 @@ gh attestation verify totaldrop_0.3.0.beta.6-1_amd64.deb --repo totaldrop-app/to
 3. Eles se conectam diretamente via **QUIC** (TLS 1.3 com chaves públicas brutas fixadas) e executam **Noise XXpsk3 com ML-KEM-768**, que foi projetado para resistir a futuros computadores quânticos.
 4. Os arquivos são criptografados em blocos (STREAM), então cada parte é autenticada assim que chega.
 
-O protocolo está descrito em *TotalDrop Protocol v0*. As decisões tomadas durante a implementação estão em [docs/protocol-v0.1-notes.md](../../docs/protocol-v0.1-notes.md), e o que cada servidor pode e não pode ver está no [modelo de ameaças](../../docs/threat-model.md) (em turco) e na [política de privacidade](https://totaldrop.app/privacy).
+O protocolo está descrito em *TotalDrop Protocol v0*. As decisões tomadas durante a implementação estão em [docs/protocol-v0.1-notes.md](../../docs/protocol-v0.1-notes.md), e o que cada servidor pode e não pode ver está no [modelo de ameaças](../../docs/threat-model.md) e na [política de privacidade](https://totaldrop.app/privacy).
 
 ## No seu idioma
 
@@ -113,7 +113,7 @@ Você também pode ajudar [relatando bugs](https://github.com/totaldrop-app/tota
 
 As bibliotecas têm licenças permissivas para que qualquer pessoa possa construir sobre o protocolo; os apps são GPL e os servidores, AGPL. Veja [LICENSING.md](../../LICENSING.md).
 
-Cada plataforma tem sua própria versão, tag (`linux-v…`, `android-v…`) e workflow de CI, então uma pode ser lançada sem mexer nas outras. Como funcionam branches e versões: [docs/development.md](../../docs/development.md) (em turco) e [docs/versioning.md](../../docs/versioning.md). Regras de design: [docs/design.md](../../docs/design.md) e decisões de arquitetura: [docs/decisions](../../docs/decisions/README.md) (em turco).
+Cada plataforma tem sua própria versão, tag (`linux-v…`, `android-v…`) e workflow de CI, então uma pode ser lançada sem mexer nas outras. Como funcionam branches e versões: [docs/process.md](../../docs/process.md) e [docs/versioning.md](../../docs/versioning.md). Regras de design: [docs/design.md](../../docs/design.md) e decisões de arquitetura: [docs/decisions](../../docs/decisions/README.md).
 
 ### Compilação
 

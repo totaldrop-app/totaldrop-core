@@ -37,7 +37,7 @@ Gratis og open source. End-to-end-krypteret. Ingen e-mail, intet telefonnummer, 
 
 - **En kort kode er alt, der skal til.** Vælg filer, og få en kode som `7-harbor-rocket`. Læs den højt, eller vis QR-koden; den anden person taster den ind, og filerne ankommer.
 - **Krypteret end-to-end, og du kan tjekke det.** Begge skærme viser de samme fire ord, før noget overføres. Hvis de er forskellige, så stop.
-- **Intet at tilmelde sig.** Ingen konto, e-mail eller telefonnummer. Valgfri konti planlægges, så serveren slet ikke gemmer nogen konto: dine enheder har den selv, og du skriver aldrig et id ([design](../../docs/account.md)).
+- **Intet at tilmelde sig.** Ingen konto, e-mail eller telefonnummer. Valgfri konti planlægges, så serveren slet ikke gemmer nogen konto: dine enheder har den selv, og du skriver aldrig et id ([design](../../docs/accounts.md)).
 - **Direkte fra enhed til enhed, hvor som helst.** Mødeserveren præsenterer kun de to enheder for hinanden og gemmer ingen logs; som enhver server ser den deres IP-adresser. Enhederne forbinder direkte over internettet, hvor det er muligt. Når en router eller firewall står i vejen, bærer en relæserver trafikken uden at kunne læse den.
 - **Hjemme på dit system.** Apperne følger systemets lyse eller mørke tema, accentfarve, sprog og indstilling for reduceret bevægelse. Linux-appen er native Qt 6 på Wayland og henter også skrifttyper, hjørner og ikoner fra temaer i KDE Plasma, Hyprland og Omarchy med det samme.
 - **Gratis, for altid.** Open source og finansieret af donationer. Ingen reklamer, ingen sporing, intet betalt niveau for det grundlæggende.
@@ -75,7 +75,7 @@ gh attestation verify totaldrop_0.3.0.beta.6-1_amd64.deb --repo totaldrop-app/to
 3. De forbinder direkte over **QUIC** (TLS 1.3 med fastlåste rå offentlige nøgler) og kører **Noise XXpsk3 med ML-KEM-768**, som er designet til at holde stand mod fremtidige kvantecomputere.
 4. Filerne krypteres i blokke (STREAM), så hver del godkendes, efterhånden som den ankommer.
 
-Protokollen er beskrevet i *TotalDrop Protocol v0*. Beslutninger, der blev truffet under implementeringen, står i [docs/protocol-v0.1-notes.md](../../docs/protocol-v0.1-notes.md), og hvad hver server kan og ikke kan se, står i [trusselsmodellen](../../docs/threat-model.md) (på tyrkisk) og [privatlivspolitikken](https://totaldrop.app/privacy).
+Protokollen er beskrevet i *TotalDrop Protocol v0*. Beslutninger, der blev truffet under implementeringen, står i [docs/protocol-v0.1-notes.md](../../docs/protocol-v0.1-notes.md), og hvad hver server kan og ikke kan se, står i [trusselsmodellen](../../docs/threat-model.md) og [privatlivspolitikken](https://totaldrop.app/privacy).
 
 ## På dit sprog
 
@@ -113,7 +113,7 @@ Du kan også hjælpe ved at [rapportere fejl](https://github.com/totaldrop-app/t
 
 Bibliotekerne har lempelige licenser, så alle kan bygge videre på protokollen; apps er GPL og serverne AGPL. Se [LICENSING.md](../../LICENSING.md).
 
-Hver platform har sin egen version, sit eget tag (`linux-v…`, `android-v…`) og sit eget CI-workflow, så én kan udgives uden at røre de andre. Sådan fungerer branches og udgivelser: [docs/development.md](../../docs/development.md) (på tyrkisk) og [docs/versioning.md](../../docs/versioning.md). Designregler: [docs/design.md](../../docs/design.md) og arkitekturbeslutninger: [docs/decisions](../../docs/decisions/README.md) (på tyrkisk).
+Hver platform har sin egen version, sit eget tag (`linux-v…`, `android-v…`) og sit eget CI-workflow, så én kan udgives uden at røre de andre. Sådan fungerer branches og udgivelser: [docs/process.md](../../docs/process.md) og [docs/versioning.md](../../docs/versioning.md). Designregler: [docs/design.md](../../docs/design.md) og arkitekturbeslutninger: [docs/decisions](../../docs/decisions/README.md).
 
 ### Byg
 
