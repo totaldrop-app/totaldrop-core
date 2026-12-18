@@ -358,7 +358,11 @@ def cmd_verify(upstream: Path, modules_dir: Path) -> int:
     checked = 0
     drifted: list[str] = []
     for rel_path in tracked:
-        targets = map_upstream_path(rel_path)
+        try:
+            targets = map_upstream_path(rel_path)
+        except ValueError as exc:
+            drifted.append(f"REJECTED_SOURCE: {rel_path} ({exc})")
+            continue
         if not targets:
             continue
         try:
@@ -396,14 +400,32 @@ def cmd_verify(upstream: Path, modules_dir: Path) -> int:
 def cmd_sync(upstream: Path, modules_dir: Path, base: str, head: str, apply_changes: bool) -> int:
     """Synchronize upstream delta into modular repositories.
 
-    Symlink validation before `shutil.copy2(..., follow_symlinks=False)` is a
-    defense-in-depth guard for a local maintainer checkout; because validation
-    and copy are separate filesystem calls, it does not protect against a
-    concurrent local actor swapping a symlink in between.
+    Maintainer-local worktree limitation: `git diff` selects changed paths across
+    `base..head`, while file bytes are read from the live checked-out `upstream`
+    worktree (matching `cmd_verify`). Run this tool only from a clean checkout
+    positioned at `head`.
+
+    Symlink and directory-destination validation before
+    `shutil.copy2(..., follow_symlinks=False)` is a defense-in-depth guard for a
+    local maintainer checkout; because validation and copy are separate
+    filesystem calls, it does not protect against a concurrent local actor
+    swapping a path in between.
     """
     changes = git_changed_files(upstream, base, head)
     ops: list[tuple[str, str, Path, Path, Path, str, str]] = []
     validation_errors: list[str] = []
+
+    def _validate_op(status: str, mod_root: Path, rel_path: str, dest: str) -> tuple[Path, Path]:
+        src = validate_path_no_symlinks(upstream, rel_path)
+        dst = validate_path_no_symlinks(mod_root, dest)
+        if status != "D":
+            if src.is_symlink() or not src.is_file():
+                raise ValueError(f"source is not a regular non-symlink file: {src}")
+            if dst.is_dir():
+                raise ValueError(f"refusing directory destination: {dst}")
+        if dst.is_symlink():
+            raise ValueError(f"refusing symlink destination: {dst}")
+        return src, dst
 
     for status, rel_path in changes:
         try:
@@ -414,13 +436,7 @@ def cmd_sync(upstream: Path, modules_dir: Path, base: str, head: str, apply_chan
         for mod, dest in targets:
             mod_root = resolve_module_dir(modules_dir, mod)
             try:
-                src = validate_path_no_symlinks(upstream, rel_path)
-                dst = validate_path_no_symlinks(mod_root, dest)
-                if status != "D":
-                    if src.is_symlink() or not src.is_file():
-                        raise ValueError(f"source is not a regular non-symlink file: {src}")
-                if dst.is_symlink():
-                    raise ValueError(f"refusing symlink destination: {dst}")
+                src, dst = _validate_op(status, mod_root, rel_path, dest)
             except ValueError as exc:
                 validation_errors.append(str(exc))
                 continue
@@ -437,23 +453,38 @@ def cmd_sync(upstream: Path, modules_dir: Path, base: str, head: str, apply_chan
 
     mode_label = "APPLY" if apply_changes else "DRY-RUN"
     print(f"[{mode_label}] {len(ops)} file operation(s) across modular repositories:")
-    for status, mod, mod_root, src, dst, rel_path, dest in ops:
+
+    # Re-validate every operation before mutating any destination so a failure on
+    # a later path does not leave earlier destinations partially synchronized.
+    validated_ops: list[tuple[str, str, Path, Path, Path, str, str]] = []
+    if apply_changes:
+        for status, mod, mod_root, _, _, rel_path, dest in ops:
+            try:
+                src, dst = _validate_op(status, mod_root, rel_path, dest)
+            except ValueError as exc:
+                validation_errors.append(str(exc))
+                continue
+            validated_ops.append((status, mod, mod_root, src, dst, rel_path, dest))
+        if validation_errors:
+            for err in validation_errors:
+                print(f"error: {err}", file=sys.stderr)
+            return 1
+    else:
+        validated_ops = ops
+
+    for status, mod, mod_root, src, dst, rel_path, dest in validated_ops:
         label = MODULE_TO_GITHUB_REPO.get(mod, mod)
         print(f"  {status} {label}: {dst.relative_to(mod_root)}")
         if apply_changes:
-            # Re-verify symlink safety immediately prior to mutating the filesystem.
-            src = validate_path_no_symlinks(upstream, rel_path)
-            dst = validate_path_no_symlinks(mod_root, dest)
+            src, dst = _validate_op(status, mod_root, rel_path, dest)
             if status == "D":
                 if dst.is_symlink():
                     raise ValueError(f"refusing to unlink symlink: {dst}")
                 if dst.exists():
                     dst.unlink()
             else:
-                if src.is_symlink() or not src.is_file():
-                    raise ValueError(f"source is not a regular non-symlink file: {src}")
-                if dst.is_symlink():
-                    raise ValueError(f"refusing to overwrite symlink: {dst}")
+                if dst.is_dir():
+                    raise ValueError(f"refusing to overwrite directory: {dst}")
                 dst.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(src, dst, follow_symlinks=False)
     return 0
