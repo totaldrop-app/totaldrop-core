@@ -5,7 +5,7 @@
 # Per-architecture build driver for TotalDrop 00-core.
 #
 # Usage:
-#   ./targets/build-arch.sh <profile> [--dry-run] [--offline]
+#   ./targets/build-arch.sh <profile> [--test] [--dry-run] [--offline]
 #
 # Profiles:
 #   native          Host architecture build using portable baseline flags
@@ -15,6 +15,8 @@
 #   armv7           armv7-unknown-linux-gnueabihf (+vfp3,+neon)
 #   riscv64         riscv64gc-unknown-linux-gnu (generic-rv64)
 #   wasm32-simd128  wasm32-unknown-unknown (+simd128, pure-Rust crates only)
+#   windows-x86_64  x86_64-pc-windows-msvc (+crt-static, CFG, CET, ASLR/DEP, runtime AES-NI)
+#   windows-aarch64 aarch64-pc-windows-msvc (+neon,+crt-static, CFG, ASLR/DEP, runtime crypto)
 
 set -euo pipefail
 
@@ -23,10 +25,12 @@ PROFILE="${1:-native}"
 shift || true
 
 DRY_RUN=0
+CARGO_SUBCMD="build"
 EXTRA_CARGO_ARGS=()
 for arg in "$@"; do
   case "$arg" in
     --dry-run) DRY_RUN=1 ;;
+    --test) CARGO_SUBCMD="test" ;;
     *) EXTRA_CARGO_ARGS+=("$arg") ;;
   esac
 done
@@ -66,14 +70,22 @@ case "$PROFILE" in
     ARCH_RUSTFLAGS="-C target-feature=+simd128 --cfg getrandom_backend=\"custom\""
     PACKAGES=("-p" "totaldrop-crypto" "-p" "totaldrop-proto" "-p" "totaldrop-l10n")
     ;;
+  windows-x86_64)
+    TARGET_TRIPLE="x86_64-pc-windows-msvc"
+    ARCH_RUSTFLAGS="-C target-cpu=x86-64 -C target-feature=+crt-static -C control-flow-guard=yes -C link-arg=/DEPENDENTLOADFLAG:0x800 -C link-arg=/CETCOMPAT -C link-arg=/DYNAMICBASE -C link-arg=/HIGHENTROPYVA -C link-arg=/NXCOMPAT"
+    ;;
+  windows-aarch64)
+    TARGET_TRIPLE="aarch64-pc-windows-msvc"
+    ARCH_RUSTFLAGS="-C target-feature=+neon,+crt-static -C control-flow-guard=yes -C link-arg=/DEPENDENTLOADFLAG:0x800 -C link-arg=/DYNAMICBASE -C link-arg=/HIGHENTROPYVA -C link-arg=/NXCOMPAT"
+    ;;
   *)
     echo "Unknown architecture profile: $PROFILE" >&2
-    echo "Expected one of: native, x86_64, x86_64-v3, aarch64, armv7, riscv64, wasm32-simd128" >&2
+    echo "Expected one of: native, x86_64, x86_64-v3, aarch64, armv7, riscv64, wasm32-simd128, windows-x86_64, windows-aarch64" >&2
     exit 2
     ;;
 esac
 
-CMD=(cargo build --release "${PACKAGES[@]}")
+CMD=(cargo "$CARGO_SUBCMD" --release "${PACKAGES[@]}")
 if [[ -n "$TARGET_TRIPLE" ]]; then
   CMD+=(--target "$TARGET_TRIPLE")
 fi

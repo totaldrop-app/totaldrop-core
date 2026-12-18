@@ -52,6 +52,18 @@ jobs:
         env:
           TOTALDROP_REQUIRE_IPV6: "1"
         run: cargo test --workspace --locked
+      - name: Build & test hardened Windows x86-64 profile (CFG/CET/static CRT)
+        if: matrix.os == 'windows-latest'
+        shell: bash
+        env:
+          TOTALDROP_REQUIRE_IPV6: "1"
+        run: ./targets/build-arch.sh windows-x86_64 --test --locked
+      - name: Build & test hardened Windows ARM64 profile (CFG/static CRT)
+        if: matrix.os == 'windows-11-arm'
+        shell: bash
+        env:
+          TOTALDROP_REQUIRE_IPV6: "1"
+        run: ./targets/build-arch.sh windows-aarch64 --test --locked
       - name: Test upstream delta, 35-language codegen & cloud sync tools
         if: runner.os == 'Linux'
         shell: bash

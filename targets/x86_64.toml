@@ -43,12 +43,9 @@ default_triple = "x86_64-unknown-linux-gnu"
 simd_features = ["sse2", "ssse3", "sse4.1", "sse4.2", "avx", "avx2", "bmi2", "pclmulqdq"]
 optional_runtime_features = ["avx512f", "avx512vl", "avx512bw", "avx512ifma", "sha", "aes"]
 
-# Portable distribution build (runs on every x86_64 CPU; relies on runtime CPUID
+# Portable distribution builds (run on every x86_64 CPU; rely on runtime CPUID
 # inside blake3, chacha20poly1305, and ring for AVX2 / AVX-512 / PCLMULQDQ):
 [target.x86_64-unknown-linux-gnu]
-rustflags = ["-C", "target-cpu=x86-64"]
-
-[target.x86_64-pc-windows-msvc]
 rustflags = ["-C", "target-cpu=x86-64"]
 
 [target.x86_64-apple-darwin]
@@ -56,6 +53,12 @@ rustflags = ["-C", "target-cpu=x86-64"]
 
 [target.x86_64-linux-android]
 rustflags = ["-C", "target-cpu=x86-64"]
+
+# Windows 11 x86-64 (`x86_64-pc-windows-msvc`):
+# Hardened flags (baseline `target-cpu=x86-64`, `+crt-static`, CFG, CET shadow
+# stack, ASLR/DEP, safe DLL search order) are defined in one place in
+# `targets/build-arch.sh` (`windows-x86_64` profile, exercised in CI) and rely
+# on runtime CPUID dispatch inside `blake3`, `chacha20poly1305`, and `ring`.
 
 # Dedicated x86-64-v3 profile (Haswell / Zen 2+ servers and workstations):
 # Enables compile-time AVX2 + BMI2 + MOVBE + PCLMULQDQ for ML-KEM-768 NTT

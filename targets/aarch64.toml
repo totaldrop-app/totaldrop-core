@@ -54,3 +54,10 @@ rustflags = ["-C", "target-feature=+neon"]
 [target.aarch64-apple-darwin]
 # Apple Silicon (M1 and newer) guarantees NEON + AES + PMULL + SHA-256 + SHA-512.
 rustflags = ["-C", "target-cpu=apple-m1"]
+
+# Windows 11 ARM64 (`aarch64-pc-windows-msvc`):
+# Hardened flags (`+neon,+crt-static`, CFG, ASLR/DEP, safe DLL search order)
+# are defined in one place in `targets/build-arch.sh` (`windows-aarch64`
+# profile, exercised in CI) and rely on runtime crypto feature detection rather
+# than static `+aes,+sha2` so ARMv8.0 CPUs without optional crypto extensions
+# remain supported.
