@@ -284,6 +284,68 @@ class SyncUpstreamDeltaTests(unittest.TestCase):
             self.assertEqual(rc, 1)
             self.assertIn("REJECTED_SOURCE", out_buf.getvalue())
 
+    def test_cmd_verify_reports_missing_tracked_source(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            upstream = root / "upstream"
+            modules = root / "modules"
+            upstream.mkdir()
+            modules.mkdir()
+            for _, repo_name in sud.MODULE_TO_GITHUB_REPO.items():
+                (modules / repo_name).mkdir()
+            with mock.patch.object(
+                sud.subprocess,
+                "check_output",
+                return_value="crates/totaldrop-core/src/deleted_from_worktree.rs\n",
+            ):
+                out_buf = io.StringIO()
+                with redirect_stdout(out_buf):
+                    rc = sud.cmd_verify(upstream, modules)
+            self.assertEqual(rc, 1)
+            self.assertIn("MISSING_SOURCE", out_buf.getvalue())
+
+    def test_rejects_directory_destination_for_deletion_during_preflight(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            upstream = root / "upstream"
+            modules = root / "modules"
+            upstream.mkdir()
+            modules.mkdir()
+            for _, repo_name in sud.MODULE_TO_GITHUB_REPO.items():
+                (modules / repo_name).mkdir()
+
+            _git(upstream, "init", "-b", "main")
+            _git(upstream, "config", "user.name", "Test")
+            _git(upstream, "config", "user.email", "test@example.com")
+
+            err_rs = upstream / "crates" / "totaldrop-core" / "src" / "error.rs"
+            err_rs.parent.mkdir(parents=True)
+            err_rs.write_text("// v1\n", encoding="utf-8")
+            _git(upstream, "add", "-A")
+            _git(upstream, "commit", "-m", "baseline")
+            base_sha = _git(upstream, "rev-parse", "HEAD")
+
+            err_rs.unlink()
+            _git(upstream, "add", "-A")
+            _git(upstream, "commit", "-m", "delete error.rs")
+
+            # Seed an ordinary file in totaldrop-core and a directory in totaldrop-linux.
+            core_dst = modules / "totaldrop-core" / "crates" / "totaldrop-core" / "src" / "error.rs"
+            core_dst.parent.mkdir(parents=True)
+            core_dst.write_text("// v1\n", encoding="utf-8")
+            linux_dst_dir = modules / "totaldrop-linux" / "crates" / "totaldrop-core" / "src" / "error.rs"
+            linux_dst_dir.mkdir(parents=True)
+            (linux_dst_dir / "keep.txt").write_text("keep\n", encoding="utf-8")
+
+            err_buf = io.StringIO()
+            with redirect_stderr(err_buf), redirect_stdout(io.StringIO()):
+                rc = sud.cmd_sync(upstream, modules, base_sha, "HEAD", True)
+            self.assertEqual(rc, 1)
+            self.assertIn("directory destination", err_buf.getvalue().lower())
+            # Preflight rejection must prevent partial deletions in earlier modules and preserve the directory.
+            self.assertTrue(core_dst.is_file())
+            self.assertTrue((linux_dst_dir / "keep.txt").is_file())
+
 
 if __name__ == "__main__":
     unittest.main()

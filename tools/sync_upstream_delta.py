@@ -371,6 +371,7 @@ def cmd_verify(upstream: Path, modules_dir: Path) -> int:
             drifted.append(f"REJECTED_SOURCE: {rel_path} ({exc})")
             continue
         if not src_file.is_file():
+            drifted.append(f"MISSING_SOURCE: {rel_path} (tracked, absent from checkout)")
             continue
         src_hash = sha256_file(src_file)
         for mod, dest in targets:
@@ -421,10 +422,10 @@ def cmd_sync(upstream: Path, modules_dir: Path, base: str, head: str, apply_chan
         if status != "D":
             if src.is_symlink() or not src.is_file():
                 raise ValueError(f"source is not a regular non-symlink file: {src}")
-            if dst.is_dir():
-                raise ValueError(f"refusing directory destination: {dst}")
         if dst.is_symlink():
             raise ValueError(f"refusing symlink destination: {dst}")
+        if dst.is_dir():
+            raise ValueError(f"refusing directory destination: {dst}")
         return src, dst
 
     for status, rel_path in changes:
