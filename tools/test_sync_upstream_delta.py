@@ -346,6 +346,30 @@ class SyncUpstreamDeltaTests(unittest.TestCase):
             self.assertTrue(core_dst.is_file())
             self.assertTrue((linux_dst_dir / "keep.txt").is_file())
 
+    def test_cmd_delta_reports_rejected_paths_without_aborting(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            upstream = Path(tmp) / "upstream"
+            upstream.mkdir()
+            with (
+                mock.patch.object(sud.subprocess, "check_output", return_value="abcdef1234567890\n"),
+                mock.patch.object(
+                    sud,
+                    "git_changed_files",
+                    return_value=[
+                        ("A", "crates/totaldrop-core/src\\escaped.rs"),
+                        ("M", "crates/totaldrop-proto/src/wire.rs"),
+                    ],
+                ),
+            ):
+                out_buf = io.StringIO()
+                with redirect_stdout(out_buf):
+                    rc = sud.cmd_delta(upstream, "0000000", "HEAD", True)
+            self.assertEqual(rc, 0)
+            payload = json.loads(out_buf.getvalue())
+            self.assertEqual(len(payload["rejected_paths"]), 1)
+            self.assertIn("escaped.rs", payload["rejected_paths"][0])
+            self.assertIn("totaldrop-core", payload["affected_repositories"])
+
 
 if __name__ == "__main__":
     unittest.main()
