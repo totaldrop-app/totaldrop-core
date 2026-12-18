@@ -226,6 +226,64 @@ class SyncUpstreamDeltaTests(unittest.TestCase):
             with redirect_stdout(io.StringIO()):
                 self.assertEqual(sud.cmd_verify(upstream, modules), 0)
 
+    def test_rejects_directory_destination_with_nested_symlink(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            upstream = root / "upstream"
+            modules = root / "modules"
+            outside = root / "outside.rs"
+            outside.write_text("original-outside-content\n", encoding="utf-8")
+            upstream.mkdir()
+            modules.mkdir()
+            for _, repo_name in sud.MODULE_TO_GITHUB_REPO.items():
+                (modules / repo_name).mkdir()
+
+            _git(upstream, "init", "-b", "main")
+            _git(upstream, "config", "user.name", "Test")
+            _git(upstream, "config", "user.email", "test@example.com")
+
+            err_rs = upstream / "crates" / "totaldrop-core" / "src" / "error.rs"
+            err_rs.parent.mkdir(parents=True)
+            err_rs.write_text("// v1\n", encoding="utf-8")
+            _git(upstream, "add", "-A")
+            _git(upstream, "commit", "-m", "baseline")
+            base_sha = _git(upstream, "rev-parse", "HEAD")
+
+            err_rs.write_text("// v2\n", encoding="utf-8")
+            _git(upstream, "add", "-A")
+            _git(upstream, "commit", "-m", "update")
+
+            # Replace destination file path with a directory containing a nested symlink
+            # of the same basename (`error.rs/error.rs -> outside.rs`).
+            dst_dir = modules / "totaldrop-linux" / "crates" / "totaldrop-core" / "src" / "error.rs"
+            dst_dir.mkdir(parents=True)
+            (dst_dir / "error.rs").symlink_to(outside)
+
+            err_buf = io.StringIO()
+            with redirect_stderr(err_buf), redirect_stdout(io.StringIO()):
+                rc = sud.cmd_sync(upstream, modules, base_sha, "HEAD", True)
+            self.assertEqual(rc, 1)
+            self.assertIn("directory destination", err_buf.getvalue().lower())
+            self.assertEqual(outside.read_text(encoding="utf-8"), "original-outside-content\n")
+
+    def test_cmd_verify_records_invalid_tracked_path_without_aborting(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            upstream = root / "upstream"
+            modules = root / "modules"
+            upstream.mkdir()
+            modules.mkdir()
+            with mock.patch.object(
+                sud.subprocess,
+                "check_output",
+                return_value="crates/totaldrop-core/src\\bad.rs\n",
+            ):
+                out_buf = io.StringIO()
+                with redirect_stdout(out_buf):
+                    rc = sud.cmd_verify(upstream, modules)
+            self.assertEqual(rc, 1)
+            self.assertIn("REJECTED_SOURCE", out_buf.getvalue())
+
 
 if __name__ == "__main__":
     unittest.main()
