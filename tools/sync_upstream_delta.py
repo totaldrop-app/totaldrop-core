@@ -306,9 +306,14 @@ def cmd_delta(upstream: Path, base: str, head: str, as_json: bool) -> int:
     changes = git_changed_files(upstream, base, head)
     by_module: dict[str, list[dict[str, str]]] = {}
     unmapped: list[str] = []
+    rejected: list[str] = []
 
     for status, rel_path in changes:
-        targets = map_upstream_path(rel_path)
+        try:
+            targets = map_upstream_path(rel_path)
+        except ValueError as exc:
+            rejected.append(f"{status}\t{rel_path} ({exc})")
+            continue
         if not targets:
             unmapped.append(f"{status}\t{rel_path}")
             continue
@@ -327,6 +332,7 @@ def cmd_delta(upstream: Path, base: str, head: str, as_json: bool) -> int:
                     "changed_upstream_files": len(changes),
                     "affected_repositories": by_module,
                     "unmapped_or_protected": unmapped,
+                    "rejected_paths": rejected,
                 },
                 indent=2,
             )
@@ -345,6 +351,10 @@ def cmd_delta(upstream: Path, base: str, head: str, as_json: bool) -> int:
     if unmapped:
         print(f"\n[monorepo-only / protected] ({len(unmapped)} files):")
         for entry in unmapped:
+            print(f"  {entry}")
+    if rejected:
+        print(f"\n[rejected paths] ({len(rejected)} files):")
+        for entry in rejected:
             print(f"  {entry}")
     return 0
 
