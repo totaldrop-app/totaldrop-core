@@ -16,7 +16,7 @@
 
 </div>
 
-Standalone protocol, cryptography, transport engine, and localization workspace extracted from [`totaldrop-app/totaldrop`](https://github.com/totaldrop-app/totaldrop) at upstream commit `ebe2b19` (`v0.2.0-beta.5`).
+Standalone protocol, cryptography, transport engine, and localization workspace extracted from [`totaldrop-app/totaldrop`](https://github.com/totaldrop-app/totaldrop) at upstream `main` (`v0.2.0-beta.6`).
 
 All workspace crates are dual-licensed under `MIT OR Apache-2.0` and enforce `unsafe_code = "forbid"` alongside strict Clippy lints (`unwrap_used`, `expect_used`, `panic`, `indexing_slicing`, `arithmetic_side_effects`, and `missing_docs`).
 
