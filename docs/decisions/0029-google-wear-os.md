@@ -36,7 +36,9 @@
      `applicationId = "app.totaldrop"` on Google Play's Wear OS form-factor
      track (Selected):** Combines full CI/toolchain/release isolation with a
      unified Google Play listing, automatic App Links verification against the
-     existing `totaldrop.app/.well-known/assetlinks.json`, and a dedicated
+     existing `totaldrop.app/.well-known/assetlinks.json` (requiring a Wear OS
+     `AndroidManifest.xml` `VIEW` / `BROWSABLE` intent filter for
+     `https://totaldrop.app` with `android:autoVerify="true"`), and a dedicated
      non-overlapping `versionCode` range (`30_000_000+`).
 
 - **Decision:**
@@ -51,6 +53,11 @@
      - Declare `<uses-feature android:name="android.hardware.type.watch" />`
        (never `android:required="false"`) and
        `<meta-data android:name="com.google.android.wearable.standalone" android:value="true" />`.
+     - Declare an App Links `VIEW` / `BROWSABLE` intent filter for host
+       `totaldrop.app` (`https://totaldrop.app`) with
+       `android:autoVerify="true"` in the Wear OS `AndroidManifest.xml` so
+       Android verifies against `https://totaldrop.app/.well-known/assetlinks.json`
+       instead of falling back to the system chooser.
      - Reserve a dedicated build-major monotonic `versionCode` encoding that
        cannot collide with `totaldrop-android` phone/foldable/tablet builds
        (`< 10_000_000`) and remains strictly increasing across every release
