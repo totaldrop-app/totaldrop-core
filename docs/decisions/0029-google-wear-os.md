@@ -37,7 +37,7 @@
      track (Selected):** Combines full CI/toolchain/release isolation with a
      unified Google Play listing, automatic App Links verification against the
      existing `totaldrop.app/.well-known/assetlinks.json` (requiring a Wear OS
-     `AndroidManifest.xml` `VIEW` / `BROWSABLE` intent filter for
+     `AndroidManifest.xml` `VIEW` / `DEFAULT` / `BROWSABLE` intent filter for
      `https://totaldrop.app` with `android:autoVerify="true"`), and a dedicated
      non-overlapping `versionCode` range (`30_000_000+`).
 
@@ -53,7 +53,10 @@
      - Declare `<uses-feature android:name="android.hardware.type.watch" />`
        (never `android:required="false"`) and
        `<meta-data android:name="com.google.android.wearable.standalone" android:value="true" />`.
-     - Declare an App Links `VIEW` / `BROWSABLE` intent filter for host
+     - Declare an App Links `VIEW` / `DEFAULT` / `BROWSABLE` intent filter
+       (`android.intent.action.VIEW` with both
+       `android.intent.category.DEFAULT` and
+       `android.intent.category.BROWSABLE`) for host
        `totaldrop.app` (`https://totaldrop.app`) with
        `android:autoVerify="true"` in the Wear OS `AndroidManifest.xml` so
        Android verifies against `https://totaldrop.app/.well-known/assetlinks.json`
