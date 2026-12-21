@@ -87,11 +87,13 @@
        Play's August 2026 Wear OS `targetSdk >= 35` floor.
      - Adhere strictly to [design.md](../design.md): true black OLED `#000000`
        surfaces, system dynamic accent with Aurora dark fallback (`#A68BFF`),
-       zero shadows or gradients, unmirrored flat Köşe mark (the reserved brand
-       name defined in [0012](0012-name-and-mark.md)) with
-       `reduceMotion`-aware 3.2 s quarter-turn transfer motion, rotary
-       crown/bezel scrolling, and round-screen safe insets (including inscribed
-       square framing for QR codes).
+       zero shadows or gradients, unmirrored Monochrome Ink **Beam Drop** mark
+       with `reduceMotion`-aware **2.4 s Beam Pulse** transfer motion (per
+       `totaldrop` ADR 0030, `totaldrop#839`, which replaced the retired Köşe
+       mark and 3.2 s quarter-turn motion while retaining the brand rules of
+       [0012](0012-name-and-mark.md)), rotary crown/bezel scrolling, and
+       round-screen safe insets (including inscribed square framing for QR
+       codes).
   4. **Zero GMS & Standalone Encrypted Transport:**
      - Exclude all proprietary Google Play Services libraries (no
        `play-services-wearable`, no `play-services-basement`, no Firebase, no
@@ -124,14 +126,19 @@
        libraries for `arm64-v8a` and `x86_64` (plus 4 KB NEON `armeabi-v7a`)
        with `useLegacyPackaging = false`, verified by `llvm-readelf` and
        16 KB zip-alignment checks in CI.
-  6. **Wear-Specific Security Hardening (`T19` + Wrist Privacy):**
-     - Enforce `T19` explicit-intent filtering, Rust `TransferCode::from_link`
-       parsing, no auto-connect, and active-session isolation.
+  6. **Wear-Specific Security Hardening (External Link/Intent Safety + Wrist Privacy):**
+     - Enforce explicit-intent filtering, Rust `TransferCode::from_link`
+       parsing, no auto-connect, and active-session isolation so untrusted
+       external links or intents can only pre-fill a code or draft and never
+       auto-connect or disrupt an active transfer (tracked as `T19` in the
+       upstream `totaldrop` threat model,
+       [`docs/tehdit-modeli.md`](https://github.com/totaldrop-app/totaldrop/blob/main/docs/tehdit-modeli.md),
+       rather than in `totaldrop-core/docs/threat-model.md`).
      - Apply `FLAG_SECURE` to code, QR, SAS verification, and received-text
        screens so secrets never leak into recents snapshots.
      - Redact transfer codes, QR codes, filenames, and received text in
        Always-On Ambient Mode (`LocalAmbientModeManager`), showing only the
-       static Köşe mark and floor-rounded regional percentage.
+       static Beam Drop mark and floor-rounded regional percentage.
      - Default incoming offer focus to **Decline** and prohibit binding
        one-handed gestures (`Modifier.oneHandedGesture`) to offer acceptance.
 
