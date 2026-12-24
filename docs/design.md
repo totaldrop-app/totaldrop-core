@@ -4,7 +4,7 @@ The full brand book lives in the TotalDrop design system. This file holds the bi
 
 ## 1. Match the system one hundred percent
 
-On every platform, TotalDrop looks like part of that system. Colour, the light or dark theme, the accent colour, the text scale, icons and window behaviour come from the system. The Aurora palette is used only when the system gives no colour at all. The only thing that does not change is the mark (Köşe) and its colours.
+On every platform, TotalDrop looks like part of that system. Colour, the light or dark theme, the accent colour, the text scale, icons and window behaviour come from the system. The Aurora/Mineral fallback palette is used only when the system gives no colour at all. The only thing that does not change is the mark (**Beam Drop**) and its Monochrome Ink colours (per `totaldrop` ADR 0030, `totaldrop#839`, replacing the retired Köşe mark).
 
 When you change the system theme, the app switches to the new theme without a restart.
 
@@ -26,31 +26,35 @@ The language, the regional formats and the text direction also come from the sys
 
 - The interface opens in the system's preferred language; if there is no translation, it falls back to the closest variant, and if there is none, to English.
 - Numbers and sizes are formatted by the regional setting, plurals by the rules of the language shown. The code does not use `toStringAsFixed`, a hand-written decimal separator, or hand-written plurals such as "1 file / 2 files".
-- In right-to-left languages (Arabic, Persian, Hebrew, Urdu) the layout is mirrored. Icons that show a direction (the back arrow) are mirrored; the mark (Köşe) and logos are not.
+- In right-to-left languages (Arabic, Persian, Hebrew, Urdu) the layout is mirrored. Icons that show a direction (the back arrow) are mirrored; the mark (**Beam Drop**) and logos are not.
 - Text boxes grow with long translations: in German and Finnish, text can be 30–40% longer than in English; no fixed width is given.
 - The transfer code and the verification words are shown in English in every language and isolated left to right (in Flutter `Directionality(textDirection: ltr)` and FSI…PDI inside a sentence; in Qt kept out of `LayoutMirroring`). Automatic capitalisation and correction are off in the code field.
 - File names from the other side enter a sentence with direction isolation; the directional control characters in them are made visible.
 
 Besides the light and the dark theme, interface changes are tried in at least one right-to-left language (Arabic) and one CJK language (Japanese).
 
-## 2. The mark: Köşe
+## 2. The mark: Beam Drop
 
-A circle with one square corner. The circle is wholeness (*Total*); the square corner turns it into a drop (*Drop*) and shows the direction the file goes. The corner is also the corner of a file and of a device's screen. While a transfer runs, the mark turns quarter by quarter, and the corner points in each direction in turn: from every device to every device. The master file is `app/assets/logo.svg`; the Android icons are generated from it by `packaging/render-icons.sh`, the site's `favicon.ico` and `apple-touch-icon.png` by `site/tools/favicons.mjs`.
+Per `totaldrop` ADR 0030 (`totaldrop#839`, superseding the retired Köşe mark and 3.2 s quarter-turn motion while retaining the brand rules of [decision 0012](decisions/0012-name-and-mark.md)), the mark is **Beam Drop**: an upright geometric droplet cleanly bisected by a 45° diagonal negative-space beam separating the upper-left sender half from the lower-right receiver half. The master file is `app/assets/logo.svg`; Android icons are generated from it by `packaging/render-icons.sh`, and the site's `favicon.ico`, `apple-touch-icon.png`, and downloadable brand assets (`site/public/brand/`) by `site/tools/favicons.mjs` and `site/tools/brand-files.mjs --png`.
 
-- **Construction (a 112-unit canvas):** a circle centred at (55, 57) with radius 42; its top-right quarter is filled with a square corner (corner at 97, 15). Path: `M55 15H97V57A42 42 0 1 1 55 15Z`. The circle is shifted one unit left and down from the centre of the canvas: because the corner side is heavier, the shape looks centred this way.
-- **Colours:** purple (#6D4AE0) on a light background, bright purple (#A68BFF) on a dark background. A single colour; no shadow, gradient or outline.
-- **App icon:** the mark in paper colour (#F4F2FB) on a purple background; the mark is half the width of the tile (0.68 scale: the Linux 128-unit icon, the legacy Android icon, the Play icon). In the Android adaptive icon, the mark sits in the centre at 0.44 scale: the corner (the point farthest from the centre) is 25.5 dp from the centre, staying 7.5 dp inside the 66 dp safe circle and 10.5 dp inside the 72 dp circle the launcher shows; in no mask does the tip look as if it touches the edge ([#261](https://github.com/totaldrop-app/totaldrop/issues/261)). White in the monochrome layer. The symbolic icon is the mark alone.
-- **Done badge:** a paper-coloured check mark on the circle of the resting mark (in the light theme; ink in the dark theme), stroke width 9.
-- **Clear space and minimum size:** at least half the radius (21) of clear space on every side; the minimum size is 16 px. No separate drawing is needed for small sizes.
-- **Never:** round the corner, turn the circle into an ellipse, put the mark inside a frame or ring, paint it another colour, or spin it while resting.
-- **Direction:** not mirrored in right-to-left languages; at rest the corner is always at the top right.
+- **Construction (a `0 0 112 112` canvas):** an upright droplet (`70 × 84.5` units: circular belly centred at `(56, 62.5)` with radius `35`, 90° tangents rising from `(31.25, 37.75)` and `(80.75, 37.75)` to apex `(56, 13.00)`) bisected by a 45° diagonal negative-space beam (`x + y = 118.5`, `9.5` units perpendicular width). Canonical path (two disjoint closed subpaths requiring no special fill rule): `M56.00 13.00L77.39 34.39L28.12 83.66A35.00 35.00 0 0 1 31.25 37.75ZM83.88 41.34A35.00 35.00 0 0 1 34.84 90.38Z`.
+- **Colours (Monochrome Ink):** Obsidian Ink `#14161D` on light grounds (`#F7F7F5` Mineral Alabaster, `16.8:1` contrast) and Chalk White `#F2F4F8` on dark grounds (`#0F1116` Mineral Obsidian, `17.2:1` contrast). A single flat colour; no shadow, gradient, blur, or outline.
+- **App icon:** Chalk White mark (`#F2F4F8`) on an Obsidian Ink (`#14161D`) rounded squircle (`0.68` scale on a `128 × 128` desktop squircle; `0.59` scale on Android's `108 dp` adaptive icon canvas, keeping max apex reach at `25.37 dp`, inside the `36 dp` safe circle mask).
+- **Done badge:** in the completed (`done`) state, the two halves unite into the intact droplet (`M56.00 13.00L80.75 37.75A35.00 35.00 0 1 1 31.25 37.75Z`) with a centred inverse check (`M41 63L52 74L72 52`).
+- **Clear space and minimum size:** legible down to `16 × 16 px` favicons and app icons; no separate simplified drawing is needed for small sizes. Keep clear space around the droplet without framing or ringing it.
+- **Never:** rotate the upright droplet, paint it another colour outside Monochrome Ink / monochrome system layers, add shadows or gradients, put it inside a frame or ring, or animate it while resting.
+- **Direction:** not mirrored in right-to-left languages.
 
 ### Motion
 
-While a transfer runs, the mark turns a quarter turn clockwise around the circle's centre (55, 57) and pauses; after four quarters it is back where it started. The website (`site/public/styles.css`, `mk-turn`), Android (`mark.dart`, `MarkMotion`) and Linux (`Mark.qml`) use the same values:
+#### In-app active transfer motion: Beam Pulse (`#840`)
 
-- **Cycle:** 3.2 seconds, endless.
-- **Quarters:** 0.8 seconds each: a 90° turn of 0.6 seconds on the `cubic-bezier(0.65, 0, 0.35, 1)` curve, then a 0.2 second pause.
-- **Reduce motion:** if this setting is on in the system, the mark stays at rest.
+Inside client apps (Android, Linux, Wear OS, Apple, Windows) while a transfer is actively running, the upright droplet never rotates; instead, its two halves breathe apart and back together diagonally across the 45° transfer beam:
 
-In the hero section of the website, around the mark and outside its clear space, a generic device line icon stands in each direction the corner points to at the end of each quarter: a desktop at the top right (the resting direction), a phone at the bottom right, a laptop at the bottom left, a tablet at the top left. When the corner reaches a direction, that icon turns to the accent colour (`dv-lit`, the same 3.2 second cycle). The icons are not part of the mark: the mark's path, colour and motion do not change, and the apps have no icons. No platform or manufacturer logos (Apple, Android, Windows) are used. With reduce motion on, the icons stay equal and still. They are decoration and are hidden from screen readers. The icons do not count as a frame or a ring: they do not surround the mark, are not connected to one another, stand separately in the directions the corner points to, and stay outside the mark's clear space.
+- **Cycle:** `2.4 s`, endless while actively transferring.
+- **Phases:** `800 ms` open to `2.0` units per axis, `800 ms` close to `0`, `800 ms` rest (`cubic-bezier(0.65, 0, 0.35, 1)`).
+- **Idle / Done / Reduce motion:** stays completely motionless when idle, in the `done` state, or when the system reduced-motion setting is enabled.
+
+#### Website hero motion (`Phone ↓ PC` → motionless mark)
+
+On `totaldrop.app`, a zero-dependency 60 fps analytical SVG fluid solver (`site/public/app.js`, strict CSP with zero inline styles) plays a one-shot `3.55 s` sequence where a droplet pinches off from a minimalist phone, falls directly into a minimalist desktop display with recoil/crown/ripple/rebound physics, and settles into the centered, motionless **Beam Drop** mark (`0%` idle CPU; `requestAnimationFrame` stops at `3.55 s`, replayable on click/tap or keyboard). Under `prefers-reduced-motion: reduce` or with JavaScript disabled, the motionless **Beam Drop** mark renders immediately with zero layout shift.
