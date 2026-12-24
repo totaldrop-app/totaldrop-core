@@ -198,5 +198,7 @@
   "openLinkConfirm": "Otwórz",
   "openLinkFailed": "Żadna aplikacja na tym urządzeniu nie mogła otworzyć linku.",
   "settingsSendTo": "Menu „Wyślij do” w Eksploratorze plików",
-  "settingsSendToBody": "Dodaje TotalDrop do menu kontekstowego „Wyślij do” w Eksploratorze plików, aby wysyłać pliki bezpośrednio z dowolnego folderu."
+  "settingsSendToBody": "Dodaje TotalDrop do menu kontekstowego „Wyślij do” w Eksploratorze plików, aby wysyłać pliki bezpośrednio z dowolnego folderu.",
+  "receiveFilenameHidden": "Nazwa pliku zawiera ukryte znaki, wyświetlane jako U+…. Sprawdź ją dokładnie przed zaakceptowaniem.",
+  "shareOpenAppManually": "Otwórz TotalDrop, aby kontynuować wysyłanie udostępnionych elementów."
 }

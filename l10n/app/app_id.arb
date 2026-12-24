@@ -198,5 +198,7 @@
   "openLinkConfirm": "Buka",
   "openLinkFailed": "Tidak ada aplikasi di perangkat ini yang dapat membuka tautan.",
   "settingsSendTo": "Menu 'Kirim ke' di File Explorer",
-  "settingsSendToBody": "Menambahkan TotalDrop ke menu klik kanan 'Kirim ke' di File Explorer agar Anda dapat mengirim file langsung dari folder mana pun."
+  "settingsSendToBody": "Menambahkan TotalDrop ke menu klik kanan 'Kirim ke' di File Explorer agar Anda dapat mengirim file langsung dari folder mana pun.",
+  "receiveFilenameHidden": "Nama file berisi karakter tersembunyi yang ditampilkan sebagai U+…. Periksa dengan cermat sebelum menerima.",
+  "shareOpenAppManually": "Buka TotalDrop untuk melanjutkan pengiriman item yang Anda bagikan."
 }

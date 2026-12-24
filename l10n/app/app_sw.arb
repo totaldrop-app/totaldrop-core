@@ -198,5 +198,7 @@
   "openLinkConfirm": "Fungua",
   "openLinkFailed": "Hakuna programu kwenye kifaa hiki iliyoweza kufungua kiungo.",
   "settingsSendTo": "Menyu ya 'Tuma kwa' ya File Explorer",
-  "settingsSendToBody": "Huongeza TotalDrop kwenye menyu ya kubofya kulia ya 'Tuma kwa' katika File Explorer ili uweze kutuma faili moja kwa moja kutoka kwenye folda yoyote."
+  "settingsSendToBody": "Huongeza TotalDrop kwenye menyu ya kubofya kulia ya 'Tuma kwa' katika File Explorer ili uweze kutuma faili moja kwa moja kutoka kwenye folda yoyote.",
+  "receiveFilenameHidden": "Jina la faili lina herufi zilizofichwa, zinazoonyeshwa kama U+…. Likague kwa makini kabla ya kukubali.",
+  "shareOpenAppManually": "Fungua TotalDrop ili kuendelea kutuma vipengee ulivyoshiriki."
 }

@@ -198,5 +198,7 @@
   "openLinkConfirm": "Öffnen",
   "openLinkFailed": "Keine App auf diesem Gerät konnte den Link öffnen.",
   "settingsSendTo": "„Senden an“-Menü im Datei-Explorer",
-  "settingsSendToBody": "Fügt TotalDrop zum Kontextmenü „Senden an“ im Datei-Explorer hinzu, damit Sie Dateien direkt aus jedem Ordner senden können."
+  "settingsSendToBody": "Fügt TotalDrop zum Kontextmenü „Senden an“ im Datei-Explorer hinzu, damit Sie Dateien direkt aus jedem Ordner senden können.",
+  "receiveFilenameHidden": "Ein Dateiname enthält versteckte Zeichen, angezeigt als U+…. Prüfen Sie ihn sorgfältig, bevor Sie annehmen.",
+  "shareOpenAppManually": "Öffnen Sie TotalDrop, um das Senden Ihrer geteilten Elemente fortzusetzen."
 }

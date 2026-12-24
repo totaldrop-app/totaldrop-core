@@ -198,5 +198,7 @@
   "openLinkConfirm": "Avaa",
   "openLinkFailed": "Mikään tämän laitteen sovellus ei voinut avata linkkiä.",
   "settingsSendTo": "Resurssienhallinnan Lähetä kohteeseen -valikko",
-  "settingsSendToBody": "Lisää TotalDropin Resurssienhallinnan hiiren kakkospainikkeen Lähetä kohteeseen -valikkoon, jotta voit lähettää tiedostoja suoraan mistä tahansa kansiosta."
+  "settingsSendToBody": "Lisää TotalDropin Resurssienhallinnan hiiren kakkospainikkeen Lähetä kohteeseen -valikkoon, jotta voit lähettää tiedostoja suoraan mistä tahansa kansiosta.",
+  "receiveFilenameHidden": "Tiedostonimessä on piilomerkkejä, jotka näytetään muodossa U+…. Tarkista se huolellisesti ennen hyväksymistä.",
+  "shareOpenAppManually": "Avaa TotalDrop jatkaaksesi jakamiesi kohteiden lähettämistä."
 }

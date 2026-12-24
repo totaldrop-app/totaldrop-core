@@ -198,5 +198,7 @@
   "openLinkConfirm": "Aç",
   "openLinkFailed": "Bu cihazda bağlantıyı açabilecek bir uygulama bulunamadı.",
   "settingsSendTo": "Dosya Gezgini 'Gönder' menüsü",
-  "settingsSendToBody": "Herhangi bir klasörde dosyalara sağ tıklayıp Gönder menüsünden doğrudan TotalDrop ile paylaşmak için kısayol ekler."
+  "settingsSendToBody": "Herhangi bir klasörde dosyalara sağ tıklayıp Gönder menüsünden doğrudan TotalDrop ile paylaşmak için kısayol ekler.",
+  "receiveFilenameHidden": "Bir dosya adında gizli karakterler var, U+… olarak gösteriliyor. Kabul etmeden önce dikkatlice kontrol edin.",
+  "shareOpenAppManually": "Paylaştığınız öğeleri göndermeye devam etmek için TotalDrop'u açın."
 }

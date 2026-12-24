@@ -198,5 +198,7 @@
   "openLinkConfirm": "Abrir",
   "openLinkFailed": "Nenhuma aplicação neste dispositivo conseguiu abrir a ligação.",
   "settingsSendTo": "Menu «Enviar para» do Explorador de Ficheiros",
-  "settingsSendToBody": "Adiciona o TotalDrop ao menu de contexto «Enviar para» do Explorador de Ficheiros para enviar ficheiros diretamente a partir de qualquer pasta."
+  "settingsSendToBody": "Adiciona o TotalDrop ao menu de contexto «Enviar para» do Explorador de Ficheiros para enviar ficheiros diretamente a partir de qualquer pasta.",
+  "receiveFilenameHidden": "Um nome de ficheiro contém caracteres ocultos, mostrados como U+…. Verifique-o com atenção antes de aceitar.",
+  "shareOpenAppManually": "Abra o TotalDrop para continuar a enviar os seus itens partilhados."
 }

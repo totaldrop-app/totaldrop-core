@@ -198,5 +198,7 @@
   "openLinkConfirm": "Åbn",
   "openLinkFailed": "Ingen app på denne enhed kunne åbne linket.",
   "settingsSendTo": "Send til-menuen i Stifinder",
-  "settingsSendToBody": "Tilføjer TotalDrop til højrekliksmenuen Send til i Stifinder, så du kan sende filer direkte fra enhver mappe."
+  "settingsSendToBody": "Tilføjer TotalDrop til højrekliksmenuen Send til i Stifinder, så du kan sende filer direkte fra enhver mappe.",
+  "receiveFilenameHidden": "Et filnavn indeholder skjulte tegn, som vises som U+…. Kontrollér det omhyggeligt, før du accepterer.",
+  "shareOpenAppManually": "Åbn TotalDrop for at fortsætte med at sende dine delte elementer."
 }

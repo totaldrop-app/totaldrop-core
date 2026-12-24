@@ -198,5 +198,7 @@
   "openLinkConfirm": "Apri",
   "openLinkFailed": "Nessuna app su questo dispositivo ha potuto aprire il link.",
   "settingsSendTo": "Menu «Invia a» di Esplora file",
-  "settingsSendToBody": "Aggiunge TotalDrop al menu contestuale «Invia a» di Esplora file per inviare file direttamente da qualsiasi cartella."
+  "settingsSendToBody": "Aggiunge TotalDrop al menu contestuale «Invia a» di Esplora file per inviare file direttamente da qualsiasi cartella.",
+  "receiveFilenameHidden": "Un nome di file contiene caratteri nascosti, mostrati come U+…. Controllalo attentamente prima di accettare.",
+  "shareOpenAppManually": "Apri TotalDrop per continuare a inviare gli elementi condivisi."
 }
