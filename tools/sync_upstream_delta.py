@@ -438,7 +438,12 @@ def cmd_sync(upstream: Path, modules_dir: Path, base: str, head: str, apply_chan
     ops: list[tuple[str, str, Path, Path, Path, str, str]] = []
     validation_errors: list[str] = []
 
-    def _validate_op(status: str, mod_root: Path, rel_path: str, dest: str) -> tuple[Path, Path]:
+    def _validate_op(status: str, mod: str, mod_root: Path, rel_path: str, dest: str) -> tuple[Path, Path]:
+        if mod_root.is_symlink() or not mod_root.is_dir():
+            label = MODULE_TO_GITHUB_REPO.get(mod, mod)
+            raise ValueError(
+                f"missing target repository checkout for {label} (expected {mod_root.name} or {label} under {mod_root.parent})"
+            )
         src = validate_path_no_symlinks(upstream, rel_path)
         dst = validate_path_no_symlinks(mod_root, dest)
         if status != "D":
@@ -459,7 +464,7 @@ def cmd_sync(upstream: Path, modules_dir: Path, base: str, head: str, apply_chan
         for mod, dest in targets:
             mod_root = resolve_module_dir(modules_dir, mod)
             try:
-                src, dst = _validate_op(status, mod_root, rel_path, dest)
+                src, dst = _validate_op(status, mod, mod_root, rel_path, dest)
             except ValueError as exc:
                 validation_errors.append(str(exc))
                 continue
@@ -483,7 +488,7 @@ def cmd_sync(upstream: Path, modules_dir: Path, base: str, head: str, apply_chan
     if apply_changes:
         for status, mod, mod_root, _, _, rel_path, dest in ops:
             try:
-                src, dst = _validate_op(status, mod_root, rel_path, dest)
+                src, dst = _validate_op(status, mod, mod_root, rel_path, dest)
             except ValueError as exc:
                 validation_errors.append(str(exc))
                 continue
@@ -499,7 +504,7 @@ def cmd_sync(upstream: Path, modules_dir: Path, base: str, head: str, apply_chan
         label = MODULE_TO_GITHUB_REPO.get(mod, mod)
         print(f"  {status} {label}: {dst.relative_to(mod_root)}")
         if apply_changes:
-            src, dst = _validate_op(status, mod_root, rel_path, dest)
+            src, dst = _validate_op(status, mod, mod_root, rel_path, dest)
             if status == "D":
                 if dst.is_symlink():
                     raise ValueError(f"refusing to unlink symlink: {dst}")

@@ -370,6 +370,37 @@ class SyncUpstreamDeltaTests(unittest.TestCase):
             self.assertIn("escaped.rs", payload["rejected_paths"][0])
             self.assertIn("totaldrop-core", payload["affected_repositories"])
 
+    def test_sync_rejects_missing_target_checkout_without_creating_dir(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            upstream = Path(tmp) / "upstream"
+            src_file = upstream / "crates" / "totaldrop-proto" / "src" / "wire.rs"
+            src_file.parent.mkdir(parents=True)
+            src_file.write_text("pub fn ok() {}\n", encoding="utf-8")
+
+            modules = Path(tmp) / "modules"
+            modules.mkdir()
+            # Provide legacy checkout only; split checkouts (`08-ios`, `totaldrop-ios`, ...) are absent.
+            for mod in sud.MODULE_TO_GITHUB_REPO:
+                if mod not in ("08-ios", "08-ipados", "08-tvos"):
+                    (modules / mod).mkdir()
+
+            with mock.patch.object(
+                sud,
+                "git_changed_files",
+                return_value=[("M", "crates/totaldrop-proto/src/wire.rs")],
+            ):
+                err_buf = io.StringIO()
+                with redirect_stderr(err_buf):
+                    rc = sud.cmd_sync(upstream, modules, "0000000", "HEAD", apply_changes=True)
+            self.assertEqual(rc, 1)
+            self.assertIn("totaldrop-ios", err_buf.getvalue())
+            self.assertIn("totaldrop-ipados", err_buf.getvalue())
+            self.assertIn("totaldrop-tvos", err_buf.getvalue())
+            for missing in ("08-ios", "08-ipados", "08-tvos"):
+                self.assertFalse((modules / missing).exists())
+            # Zero partial writes to present checkouts either.
+            self.assertFalse((modules / "00-core" / "crates" / "totaldrop-proto" / "src" / "wire.rs").exists())
+
 
 if __name__ == "__main__":
     unittest.main()
