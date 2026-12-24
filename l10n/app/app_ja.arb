@@ -196,5 +196,7 @@
   "openLinkTitle": "このリンクを開きますか？",
   "openLinkBody": "下のアドレスがブラウザーで開きます。",
   "openLinkConfirm": "開く",
-  "openLinkFailed": "この端末にはリンクを開けるアプリがありません。"
+  "openLinkFailed": "この端末にはリンクを開けるアプリがありません。",
+  "settingsSendTo": "エクスプローラーの「送る」メニュー",
+  "settingsSendToBody": "エクスプローラーの右クリック「送る」メニューに TotalDrop を追加し、どのフォルダーからでも直接ファイルを送信できるようにします。"
 }

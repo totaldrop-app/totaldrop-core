@@ -196,5 +196,7 @@
   "openLinkTitle": "Megnyitja ezt a hivatkozást?",
   "openLinkBody": "Az alábbi cím a böngészőben nyílik meg.",
   "openLinkConfirm": "Megnyitás",
-  "openLinkFailed": "Egyetlen alkalmazás sem tudta megnyitni a hivatkozást ezen az eszközön."
+  "openLinkFailed": "Egyetlen alkalmazás sem tudta megnyitni a hivatkozást ezen az eszközön.",
+  "settingsSendTo": "Fájlkezelő „Küldés” menüje",
+  "settingsSendToBody": "Hozzáadja a TotalDropot a Fájlkezelő jobb gombos „Küldés” menüjéhez, hogy bármely mappából közvetlenül küldhessen fájlokat."
 }

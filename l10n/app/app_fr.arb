@@ -196,5 +196,7 @@
   "openLinkTitle": "Ouvrir ce lien ?",
   "openLinkBody": "L'adresse ci-dessous s'ouvrira dans votre navigateur.",
   "openLinkConfirm": "Ouvrir",
-  "openLinkFailed": "Aucune application sur cet appareil n'a pu ouvrir le lien."
+  "openLinkFailed": "Aucune application sur cet appareil n'a pu ouvrir le lien.",
+  "settingsSendTo": "Menu « Envoyer vers » de l’Explorateur de fichiers",
+  "settingsSendToBody": "Ajoute TotalDrop au menu contextuel « Envoyer vers » de l’Explorateur de fichiers pour envoyer des fichiers directement depuis n’importe quel dossier."
 }

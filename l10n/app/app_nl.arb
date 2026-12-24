@@ -196,5 +196,7 @@
   "openLinkTitle": "Deze link openen?",
   "openLinkBody": "Het onderstaande adres wordt geopend in uw browser.",
   "openLinkConfirm": "Openen",
-  "openLinkFailed": "Geen enkele app op dit apparaat kon de link openen."
+  "openLinkFailed": "Geen enkele app op dit apparaat kon de link openen.",
+  "settingsSendTo": "Menu 'Kopiëren naar' in Verkenner",
+  "settingsSendToBody": "Voegt TotalDrop toe aan het rechtermuisknopmenu 'Kopiëren naar' in Verkenner, zodat je bestanden direct vanuit elke map kunt versturen."
 }

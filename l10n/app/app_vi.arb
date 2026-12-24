@@ -196,5 +196,7 @@
   "openLinkTitle": "Mở liên kết này?",
   "openLinkBody": "Địa chỉ bên dưới sẽ được mở trong trình duyệt của bạn.",
   "openLinkConfirm": "Mở",
-  "openLinkFailed": "Không có ứng dụng nào trên thiết bị này mở được liên kết."
+  "openLinkFailed": "Không có ứng dụng nào trên thiết bị này mở được liên kết.",
+  "settingsSendTo": "Menu 'Gửi tới' trong File Explorer",
+  "settingsSendToBody": "Thêm TotalDrop vào menu chuột phải 'Gửi tới' trong File Explorer để gửi tệp trực tiếp từ bất kỳ thư mục nào."
 }

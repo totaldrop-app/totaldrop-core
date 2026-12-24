@@ -196,5 +196,7 @@
   "openLinkTitle": "Buka pautan ini?",
   "openLinkBody": "Alamat di bawah akan dibuka dalam pelayar anda.",
   "openLinkConfirm": "Buka",
-  "openLinkFailed": "Tiada aplikasi pada peranti ini dapat membuka pautan tersebut."
+  "openLinkFailed": "Tiada aplikasi pada peranti ini dapat membuka pautan tersebut.",
+  "settingsSendTo": "Menu 'Hantar ke' File Explorer",
+  "settingsSendToBody": "Menambah TotalDrop pada menu klik kanan 'Hantar ke' dalam File Explorer supaya anda boleh menghantar fail terus dari mana-mana folder."
 }

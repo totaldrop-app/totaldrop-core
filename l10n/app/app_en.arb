@@ -299,5 +299,9 @@
   "openLinkConfirm": "Open",
   "@openLinkConfirm": {"description": "Confirmation dialog button that opens the shown URL in the browser (#53)"},
   "openLinkFailed": "No app on this device could open the link.",
-  "@openLinkFailed": {"description": "Shown when no browser or app handles opening the received web link (#53)"}
+  "@openLinkFailed": {"description": "Shown when no browser or app handles opening the received web link (#53)"},
+  "settingsSendTo": "File Explorer 'Send to' menu",
+  "@settingsSendTo": {"description": "Windows Settings: heading of the card that adds or removes the TotalDrop shortcut in the File Explorer right-click Send to menu"},
+  "settingsSendToBody": "Adds TotalDrop to the File Explorer right-click Send to menu so you can send files straight from any folder.",
+  "@settingsSendToBody": {"description": "Windows Settings: explanation under the File Explorer Send to menu toggle"}
 }
