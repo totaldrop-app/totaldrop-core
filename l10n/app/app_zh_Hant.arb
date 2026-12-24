@@ -196,5 +196,7 @@
   "openLinkTitle": "要開啟此連結嗎？",
   "openLinkBody": "下方網址將在瀏覽器中開啟。",
   "openLinkConfirm": "開啟",
-  "openLinkFailed": "此裝置上沒有應用程式可開啟該連結。"
+  "openLinkFailed": "此裝置上沒有應用程式可開啟該連結。",
+  "settingsSendTo": "檔案總管「傳送到」功能表",
+  "settingsSendToBody": "將 TotalDrop 加入檔案總管右鍵「傳送到」功能表，以便直接從任何資料夾傳送檔案。"
 }

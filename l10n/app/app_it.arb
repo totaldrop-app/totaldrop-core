@@ -196,5 +196,7 @@
   "openLinkTitle": "Aprire questo link?",
   "openLinkBody": "L'indirizzo qui sotto si aprirà nel browser.",
   "openLinkConfirm": "Apri",
-  "openLinkFailed": "Nessuna app su questo dispositivo ha potuto aprire il link."
+  "openLinkFailed": "Nessuna app su questo dispositivo ha potuto aprire il link.",
+  "settingsSendTo": "Menu «Invia a» di Esplora file",
+  "settingsSendToBody": "Aggiunge TotalDrop al menu contestuale «Invia a» di Esplora file per inviare file direttamente da qualsiasi cartella."
 }

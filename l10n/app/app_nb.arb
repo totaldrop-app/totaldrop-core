@@ -196,5 +196,7 @@
   "openLinkTitle": "Åpne denne lenken?",
   "openLinkBody": "Adressen nedenfor åpnes i nettleseren din.",
   "openLinkConfirm": "Åpne",
-  "openLinkFailed": "Ingen app på denne enheten kunne åpne lenken."
+  "openLinkFailed": "Ingen app på denne enheten kunne åpne lenken.",
+  "settingsSendTo": "Send til-menyen i Filutforsker",
+  "settingsSendToBody": "Legger til TotalDrop i høyreklikkmenyen «Send til» i Filutforsker slik at du kan sende filer direkte fra enhver mappe."
 }

@@ -196,5 +196,7 @@
   "openLinkTitle": "Buka tautan ini?",
   "openLinkBody": "Alamat di bawah ini akan dibuka di peramban Anda.",
   "openLinkConfirm": "Buka",
-  "openLinkFailed": "Tidak ada aplikasi di perangkat ini yang dapat membuka tautan."
+  "openLinkFailed": "Tidak ada aplikasi di perangkat ini yang dapat membuka tautan.",
+  "settingsSendTo": "Menu 'Kirim ke' di File Explorer",
+  "settingsSendToBody": "Menambahkan TotalDrop ke menu klik kanan 'Kirim ke' di File Explorer agar Anda dapat mengirim file langsung dari folder mana pun."
 }

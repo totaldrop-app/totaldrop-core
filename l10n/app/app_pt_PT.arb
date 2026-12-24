@@ -196,5 +196,7 @@
   "openLinkTitle": "Abrir esta ligação?",
   "openLinkBody": "O endereço abaixo será aberto no navegador.",
   "openLinkConfirm": "Abrir",
-  "openLinkFailed": "Nenhuma aplicação neste dispositivo conseguiu abrir a ligação."
+  "openLinkFailed": "Nenhuma aplicação neste dispositivo conseguiu abrir a ligação.",
+  "settingsSendTo": "Menu «Enviar para» do Explorador de Ficheiros",
+  "settingsSendToBody": "Adiciona o TotalDrop ao menu de contexto «Enviar para» do Explorador de Ficheiros para enviar ficheiros diretamente a partir de qualquer pasta."
 }

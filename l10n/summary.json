@@ -11,7 +11,7 @@
     "en",
     "tr"
   ],
-  "appTemplateKeys": 188,
+  "appTemplateKeys": 190,
   "cliTemplateKeys": 77,
   "criticalKeys": [
     "cliErrInvalidOffer",
@@ -32,7 +32,7 @@
       "autonym": "العربية",
       "dir": "rtl",
       "reviewed": false,
-      "appTranslatedKeys": 188,
+      "appTranslatedKeys": 190,
       "cliTranslatedKeys": 77
     },
     {
@@ -40,7 +40,7 @@
       "autonym": "বাংলা",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 188,
+      "appTranslatedKeys": 190,
       "cliTranslatedKeys": 77
     },
     {
@@ -48,7 +48,7 @@
       "autonym": "Čeština",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 188,
+      "appTranslatedKeys": 190,
       "cliTranslatedKeys": 77
     },
     {
@@ -56,7 +56,7 @@
       "autonym": "Dansk",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 188,
+      "appTranslatedKeys": 190,
       "cliTranslatedKeys": 77
     },
     {
@@ -64,7 +64,7 @@
       "autonym": "Deutsch",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 188,
+      "appTranslatedKeys": 190,
       "cliTranslatedKeys": 77
     },
     {
@@ -72,7 +72,7 @@
       "autonym": "Ελληνικά",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 188,
+      "appTranslatedKeys": 190,
       "cliTranslatedKeys": 77
     },
     {
@@ -80,7 +80,7 @@
       "autonym": "English",
       "dir": "ltr",
       "reviewed": true,
-      "appTranslatedKeys": 188,
+      "appTranslatedKeys": 190,
       "cliTranslatedKeys": 77
     },
     {
@@ -88,7 +88,7 @@
       "autonym": "Español",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 188,
+      "appTranslatedKeys": 190,
       "cliTranslatedKeys": 77
     },
     {
@@ -96,7 +96,7 @@
       "autonym": "فارسی",
       "dir": "rtl",
       "reviewed": false,
-      "appTranslatedKeys": 188,
+      "appTranslatedKeys": 190,
       "cliTranslatedKeys": 77
     },
     {
@@ -104,7 +104,7 @@
       "autonym": "Suomi",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 188,
+      "appTranslatedKeys": 190,
       "cliTranslatedKeys": 77
     },
     {
@@ -112,7 +112,7 @@
       "autonym": "Français",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 188,
+      "appTranslatedKeys": 190,
       "cliTranslatedKeys": 77
     },
     {
@@ -120,7 +120,7 @@
       "autonym": "עברית",
       "dir": "rtl",
       "reviewed": false,
-      "appTranslatedKeys": 188,
+      "appTranslatedKeys": 190,
       "cliTranslatedKeys": 77
     },
     {
@@ -128,7 +128,7 @@
       "autonym": "हिन्दी",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 188,
+      "appTranslatedKeys": 190,
       "cliTranslatedKeys": 77
     },
     {
@@ -136,7 +136,7 @@
       "autonym": "Magyar",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 188,
+      "appTranslatedKeys": 190,
       "cliTranslatedKeys": 77
     },
     {
@@ -144,7 +144,7 @@
       "autonym": "Bahasa Indonesia",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 188,
+      "appTranslatedKeys": 190,
       "cliTranslatedKeys": 77
     },
     {
@@ -152,7 +152,7 @@
       "autonym": "Italiano",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 188,
+      "appTranslatedKeys": 190,
       "cliTranslatedKeys": 77
     },
     {
@@ -160,7 +160,7 @@
       "autonym": "日本語",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 188,
+      "appTranslatedKeys": 190,
       "cliTranslatedKeys": 77
     },
     {
@@ -168,7 +168,7 @@
       "autonym": "한국어",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 188,
+      "appTranslatedKeys": 190,
       "cliTranslatedKeys": 77
     },
     {
@@ -176,7 +176,7 @@
       "autonym": "Bahasa Melayu",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 188,
+      "appTranslatedKeys": 190,
       "cliTranslatedKeys": 77
     },
     {
@@ -184,7 +184,7 @@
       "autonym": "Norsk bokmål",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 188,
+      "appTranslatedKeys": 190,
       "cliTranslatedKeys": 77
     },
     {
@@ -192,7 +192,7 @@
       "autonym": "Nederlands",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 188,
+      "appTranslatedKeys": 190,
       "cliTranslatedKeys": 77
     },
     {
@@ -200,7 +200,7 @@
       "autonym": "Polski",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 188,
+      "appTranslatedKeys": 190,
       "cliTranslatedKeys": 77
     },
     {
@@ -208,7 +208,7 @@
       "autonym": "Português (Brasil)",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 188,
+      "appTranslatedKeys": 190,
       "cliTranslatedKeys": 77
     },
     {
@@ -216,7 +216,7 @@
       "autonym": "Português (Portugal)",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 188,
+      "appTranslatedKeys": 190,
       "cliTranslatedKeys": 77
     },
     {
@@ -224,7 +224,7 @@
       "autonym": "Română",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 188,
+      "appTranslatedKeys": 190,
       "cliTranslatedKeys": 77
     },
     {
@@ -232,7 +232,7 @@
       "autonym": "Русский",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 188,
+      "appTranslatedKeys": 190,
       "cliTranslatedKeys": 77
     },
     {
@@ -240,7 +240,7 @@
       "autonym": "Svenska",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 188,
+      "appTranslatedKeys": 190,
       "cliTranslatedKeys": 77
     },
     {
@@ -248,7 +248,7 @@
       "autonym": "Kiswahili",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 188,
+      "appTranslatedKeys": 190,
       "cliTranslatedKeys": 77
     },
     {
@@ -256,7 +256,7 @@
       "autonym": "ไทย",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 188,
+      "appTranslatedKeys": 190,
       "cliTranslatedKeys": 77
     },
     {
@@ -264,7 +264,7 @@
       "autonym": "Türkçe",
       "dir": "ltr",
       "reviewed": true,
-      "appTranslatedKeys": 188,
+      "appTranslatedKeys": 190,
       "cliTranslatedKeys": 77
     },
     {
@@ -272,7 +272,7 @@
       "autonym": "Українська",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 188,
+      "appTranslatedKeys": 190,
       "cliTranslatedKeys": 77
     },
     {
@@ -280,7 +280,7 @@
       "autonym": "اردو",
       "dir": "rtl",
       "reviewed": false,
-      "appTranslatedKeys": 188,
+      "appTranslatedKeys": 190,
       "cliTranslatedKeys": 77
     },
     {
@@ -288,7 +288,7 @@
       "autonym": "Tiếng Việt",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 188,
+      "appTranslatedKeys": 190,
       "cliTranslatedKeys": 77
     },
     {
@@ -296,7 +296,7 @@
       "autonym": "简体中文",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 188,
+      "appTranslatedKeys": 190,
       "cliTranslatedKeys": 77
     },
     {
@@ -304,7 +304,7 @@
       "autonym": "繁體中文",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 188,
+      "appTranslatedKeys": 190,
       "cliTranslatedKeys": 77
     }
   ]

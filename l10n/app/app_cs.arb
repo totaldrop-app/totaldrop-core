@@ -196,5 +196,7 @@
   "openLinkTitle": "Otevřít tento odkaz?",
   "openLinkBody": "Adresa níže se otevře v prohlížeči.",
   "openLinkConfirm": "Otevřít",
-  "openLinkFailed": "Žádná aplikace v tomto zařízení nedokázala odkaz otevřít."
+  "openLinkFailed": "Žádná aplikace v tomto zařízení nedokázala odkaz otevřít.",
+  "settingsSendTo": "Nabídka Odeslat v Průzkumníku souborů",
+  "settingsSendToBody": "Přidá TotalDrop do kontextové nabídky Odeslat v Průzkumníku souborů, abyste mohli posílat soubory přímo z libovolné složky."
 }

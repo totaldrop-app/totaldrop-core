@@ -196,5 +196,7 @@
   "openLinkTitle": "เปิดลิงก์นี้หรือไม่",
   "openLinkBody": "ที่อยู่ด้านล่างจะเปิดในเบราว์เซอร์ของคุณ",
   "openLinkConfirm": "เปิด",
-  "openLinkFailed": "ไม่มีแอปใดในอุปกรณ์นี้ที่เปิดลิงก์ได้"
+  "openLinkFailed": "ไม่มีแอปใดในอุปกรณ์นี้ที่เปิดลิงก์ได้",
+  "settingsSendTo": "เมนู 'ส่งไปยัง' ของ File Explorer",
+  "settingsSendToBody": "เพิ่ม TotalDrop ในเมนูคลิกขวา 'ส่งไปยัง' ของ File Explorer เพื่อส่งไฟล์ได้โดยตรงจากทุกโฟลเดอร์"
 }

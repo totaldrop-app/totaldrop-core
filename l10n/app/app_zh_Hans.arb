@@ -196,5 +196,7 @@
   "openLinkTitle": "打开此链接？",
   "openLinkBody": "下方地址将在浏览器中打开。",
   "openLinkConfirm": "打开",
-  "openLinkFailed": "此设备上没有应用可以打开该链接。"
+  "openLinkFailed": "此设备上没有应用可以打开该链接。",
+  "settingsSendTo": "文件资源管理器“发送到”菜单",
+  "settingsSendToBody": "将 TotalDrop 添加到文件资源管理器右键“发送到”菜单，以便直接从任意文件夹发送文件。"
 }
