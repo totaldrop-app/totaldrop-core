@@ -20,7 +20,7 @@ with a **100% Cloud-Native (`GitHub + Google Drive + Cloudflare`)** workflow.
   - `cargo test --workspace --locked`
 - **`totaldrop-site`**:
   - `node tools/check-i18n.mjs && node tools/privacy.mjs --check && node --test tools/test-*.mjs`
-- **Client Platform Repositories (`totaldrop-linux`, `totaldrop-android`, `totaldrop-wearos` (proposed per [0029](decisions/0029-google-wear-os.md)), `totaldrop-windows`, `totaldrop-macos`, `totaldrop-ios-tvos`, `totaldrop-cli-bsd`, `totaldrop-web-wasm`)**:
+- **Client Platform Repositories (`totaldrop-linux`, `totaldrop-android`, `totaldrop-wearos` (proposed per [0029](decisions/0029-google-wear-os.md)), `totaldrop-windows`, `totaldrop-macos`, `totaldrop-ios`, `totaldrop-ipados`, `totaldrop-tvos`, `totaldrop-cli-bsd`, `totaldrop-web-wasm`; legacy `totaldrop-ios-tvos` remains open during transition)**:
   - Each repository contains shared vendored/synced core crates (`crates/`),
     35-language resources (`l10n/`), native UI bridge code, and isolated
     per-architecture build recipes (`subplatforms/<format>/<arch>/` and

@@ -35,9 +35,11 @@
        `winget`, `portable-zip` × `x86_64`, `arm64`).
      - `totaldrop-macos`: Native SwiftUI 6 / AppKit client (`6` isolated units:
        `dmg`, `pkg`, `homebrew` × `arm64`, `x86_64`).
-     - `totaldrop-ios-tvos`: Native SwiftUI 6 iOS, iPadOS & tvOS client (`6`
-       isolated units: `ios-ipa`, `tvos-ipa` × `arm64`, `sim-arm64`,
-       `sim-x86_64`).
+     - `totaldrop-ios`, `totaldrop-ipados`, `totaldrop-tvos`: Split from legacy
+       `totaldrop-ios-tvos` (which remains non-destructively open until
+       remaining PRs/issues close or transfer). Native SwiftUI 6 clients for
+       iOS (`ios-ipa`), iPadOS (`ipados-ipa`), and tvOS (`tvos-ipa`), each with
+       isolated `arm64`, `sim-arm64`, and `sim-x86_64` units.
      - `totaldrop-cli-bsd`: Standalone CLI & BSD packages (`9` isolated units:
        `static-tar-gz`, `freebsd-pkg`, `openbsd-pkg` × `x86_64`, `arm64`,
        `riscv64`).

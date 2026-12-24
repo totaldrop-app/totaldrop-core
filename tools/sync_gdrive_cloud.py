@@ -40,7 +40,10 @@ ALL_REPOSITORIES: tuple[str, ...] = (
     "totaldrop-android",
     "totaldrop-windows",
     "totaldrop-macos",
-    "totaldrop-ios-tvos",
+    "totaldrop-ios",
+    "totaldrop-ipados",
+    "totaldrop-tvos",
+    "totaldrop-ios-tvos",  # legacy combined repo during non-destructive transition
     "totaldrop-cli-bsd",
     "totaldrop-web-wasm",
 )

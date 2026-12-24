@@ -23,9 +23,13 @@ Related specifications:
 | `totaldrop-android` | Flutter Material 3 Expressive + Android TV app + 10 sub-platform × ABI units (`play-aab`, `fdroid-apk`, `split-apk`, `tv-apk`) | `GPL-3.0-or-later` |
 | `totaldrop-windows` | WinUI 3 native desktop app + Rust IPC/FFI bridge + 6 units (`msix`, `winget`, `portable-zip` × `x86_64`, `arm64`) | `GPL-3.0-or-later` |
 | `totaldrop-macos` | SwiftUI 6 / AppKit app + `IOPMAssertion` guard + 6 units (`dmg`, `pkg`, `homebrew` × `arm64`, `x86_64`) | `GPL-3.0-or-later` |
-| `totaldrop-ios-tvos` | SwiftUI 6 iOS, iPadOS & tvOS app + Share Extension + `BGContinuedProcessingTask` + 6 units | `GPL-3.0-or-later` |
+| `totaldrop-ios` | SwiftUI 6 iOS app + Share Extension + `BGContinuedProcessingTask` + 3 units (`ios-ipa`) | `GPL-3.0-or-later` |
+| `totaldrop-ipados` | SwiftUI 6 iPadOS adaptive app (Stage Manager, Split View, Drag & Drop) + 3 units (`ipados-ipa`) | `GPL-3.0-or-later` |
+| `totaldrop-tvos` | SwiftUI 6 tvOS living-room app + Siri Remote focus UX + 3 units (`tvos-ipa`) | `GPL-3.0-or-later` |
 | `totaldrop-cli-bsd` | Terminal CLI (`totaldrop`) + 9 units (`static-tar-gz`, `freebsd-pkg`, `openbsd-pkg` × `x86_64`, `arm64`, `riscv64`) | `MIT OR Apache-2.0` |
 | `totaldrop-web-wasm` | Zero-framework Rust/WASM browser peer (`wasm32-simd128` + `wasm32-baseline`) | `GPL-3.0-or-later` |
+
+*(Legacy combined repository `totaldrop-ios-tvos` remains non-destructively open until remaining PRs/issues close or transfer.)*
 
 ## 2. End-to-End Transfer Lifecycle
 
