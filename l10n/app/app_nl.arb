@@ -198,5 +198,7 @@
   "openLinkConfirm": "Openen",
   "openLinkFailed": "Geen enkele app op dit apparaat kon de link openen.",
   "settingsSendTo": "Menu 'Kopiëren naar' in Verkenner",
-  "settingsSendToBody": "Voegt TotalDrop toe aan het rechtermuisknopmenu 'Kopiëren naar' in Verkenner, zodat je bestanden direct vanuit elke map kunt versturen."
+  "settingsSendToBody": "Voegt TotalDrop toe aan het rechtermuisknopmenu 'Kopiëren naar' in Verkenner, zodat je bestanden direct vanuit elke map kunt versturen.",
+  "receiveFilenameHidden": "Een bestandsnaam bevat verborgen tekens, getoond als U+…. Controleer de naam zorgvuldig voordat je accepteert.",
+  "shareOpenAppManually": "Open TotalDrop om door te gaan met het verzenden van je gedeelde items."
 }

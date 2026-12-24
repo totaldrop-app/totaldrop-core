@@ -303,5 +303,9 @@
   "settingsSendTo": "File Explorer 'Send to' menu",
   "@settingsSendTo": {"description": "Windows Settings: heading of the card that adds or removes the TotalDrop shortcut in the File Explorer right-click Send to menu"},
   "settingsSendToBody": "Adds TotalDrop to the File Explorer right-click Send to menu so you can send files straight from any folder.",
-  "@settingsSendToBody": {"description": "Windows Settings: explanation under the File Explorer Send to menu toggle"}
+  "@settingsSendToBody": {"description": "Windows Settings: explanation under the File Explorer Send to menu toggle"},
+  "receiveFilenameHidden": "A file name holds hidden characters, shown as U+…. Check it carefully before accepting.",
+  "@receiveFilenameHidden": {"description": "Incoming file offer warning: a peer-supplied file name holds invisible control or direction characters, shown by their code as <U+202E>; keep U+… as it is"},
+  "shareOpenAppManually": "Open TotalDrop to continue sending your shared items.",
+  "@shareOpenAppManually": {"description": "iOS Share Extension fallback message shown after staging shared items when the main app cannot be opened automatically"}
 }

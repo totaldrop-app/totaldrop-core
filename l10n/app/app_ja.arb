@@ -198,5 +198,7 @@
   "openLinkConfirm": "開く",
   "openLinkFailed": "この端末にはリンクを開けるアプリがありません。",
   "settingsSendTo": "エクスプローラーの「送る」メニュー",
-  "settingsSendToBody": "エクスプローラーの右クリック「送る」メニューに TotalDrop を追加し、どのフォルダーからでも直接ファイルを送信できるようにします。"
+  "settingsSendToBody": "エクスプローラーの右クリック「送る」メニューに TotalDrop を追加し、どのフォルダーからでも直接ファイルを送信できるようにします。",
+  "receiveFilenameHidden": "ファイル名に見えない文字が含まれており、U+… の形で表示しています。受け取る前によく確認してください。",
+  "shareOpenAppManually": "共有した項目の送信を続けるには、TotalDrop を開いてください。"
 }

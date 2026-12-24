@@ -198,5 +198,7 @@
   "openLinkConfirm": "Buka",
   "openLinkFailed": "Tiada aplikasi pada peranti ini dapat membuka pautan tersebut.",
   "settingsSendTo": "Menu 'Hantar ke' File Explorer",
-  "settingsSendToBody": "Menambah TotalDrop pada menu klik kanan 'Hantar ke' dalam File Explorer supaya anda boleh menghantar fail terus dari mana-mana folder."
+  "settingsSendToBody": "Menambah TotalDrop pada menu klik kanan 'Hantar ke' dalam File Explorer supaya anda boleh menghantar fail terus dari mana-mana folder.",
+  "receiveFilenameHidden": "Nama fail mengandungi aksara tersembunyi yang dipaparkan sebagai U+…. Semak dengan teliti sebelum menerima.",
+  "shareOpenAppManually": "Buka TotalDrop untuk meneruskan penghantaran item yang dikongsi."
 }

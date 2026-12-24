@@ -198,5 +198,7 @@
   "openLinkConfirm": "Öppna",
   "openLinkFailed": "Ingen app på den här enheten kunde öppna länken.",
   "settingsSendTo": "Menyn Skicka till i Utforskaren",
-  "settingsSendToBody": "Lägger till TotalDrop i högerklicksmenyn Skicka till i Utforskaren så att du kan skicka filer direkt från valfri mapp."
+  "settingsSendToBody": "Lägger till TotalDrop i högerklicksmenyn Skicka till i Utforskaren så att du kan skicka filer direkt från valfri mapp.",
+  "receiveFilenameHidden": "Ett filnamn innehåller dolda tecken, som visas som U+…. Kontrollera det noggrant innan du accepterar.",
+  "shareOpenAppManually": "Öppna TotalDrop för att fortsätta skicka dina delade objekt."
 }

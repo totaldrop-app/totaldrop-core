@@ -198,5 +198,7 @@
   "openLinkConfirm": "Åpne",
   "openLinkFailed": "Ingen app på denne enheten kunne åpne lenken.",
   "settingsSendTo": "Send til-menyen i Filutforsker",
-  "settingsSendToBody": "Legger til TotalDrop i høyreklikkmenyen «Send til» i Filutforsker slik at du kan sende filer direkte fra enhver mappe."
+  "settingsSendToBody": "Legger til TotalDrop i høyreklikkmenyen «Send til» i Filutforsker slik at du kan sende filer direkte fra enhver mappe.",
+  "receiveFilenameHidden": "Et filnavn inneholder skjulte tegn, som vises som U+…. Kontroller det nøye før du godtar.",
+  "shareOpenAppManually": "Åpne TotalDrop for å fortsette sendingen av de delte elementene dine."
 }

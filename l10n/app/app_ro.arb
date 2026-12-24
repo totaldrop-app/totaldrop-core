@@ -198,5 +198,7 @@
   "openLinkConfirm": "Deschide",
   "openLinkFailed": "Nicio aplicație de pe acest dispozitiv nu a putut deschide linkul.",
   "settingsSendTo": "Meniul «Trimiteți la» din Explorer",
-  "settingsSendToBody": "Adaugă TotalDrop în meniul contextual «Trimiteți la» din Explorer, pentru a trimite fișiere direct din orice folder."
+  "settingsSendToBody": "Adaugă TotalDrop în meniul contextual «Trimiteți la» din Explorer, pentru a trimite fișiere direct din orice folder.",
+  "receiveFilenameHidden": "Un nume de fișier conține caractere ascunse, afișate ca U+…. Verificați-l cu atenție înainte de a accepta.",
+  "shareOpenAppManually": "Deschideți TotalDrop pentru a continua trimiterea elementelor partajate."
 }

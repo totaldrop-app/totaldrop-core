@@ -198,5 +198,7 @@
   "openLinkConfirm": "Otevřít",
   "openLinkFailed": "Žádná aplikace v tomto zařízení nedokázala odkaz otevřít.",
   "settingsSendTo": "Nabídka Odeslat v Průzkumníku souborů",
-  "settingsSendToBody": "Přidá TotalDrop do kontextové nabídky Odeslat v Průzkumníku souborů, abyste mohli posílat soubory přímo z libovolné složky."
+  "settingsSendToBody": "Přidá TotalDrop do kontextové nabídky Odeslat v Průzkumníku souborů, abyste mohli posílat soubory přímo z libovolné složky.",
+  "receiveFilenameHidden": "Název souboru obsahuje skryté znaky, zobrazené jako U+…. Před přijetím jej pečlivě zkontrolujte.",
+  "shareOpenAppManually": "Pro pokračování v odesílání sdílených položek otevřete TotalDrop."
 }

@@ -198,5 +198,7 @@
   "openLinkConfirm": "เปิด",
   "openLinkFailed": "ไม่มีแอปใดในอุปกรณ์นี้ที่เปิดลิงก์ได้",
   "settingsSendTo": "เมนู 'ส่งไปยัง' ของ File Explorer",
-  "settingsSendToBody": "เพิ่ม TotalDrop ในเมนูคลิกขวา 'ส่งไปยัง' ของ File Explorer เพื่อส่งไฟล์ได้โดยตรงจากทุกโฟลเดอร์"
+  "settingsSendToBody": "เพิ่ม TotalDrop ในเมนูคลิกขวา 'ส่งไปยัง' ของ File Explorer เพื่อส่งไฟล์ได้โดยตรงจากทุกโฟลเดอร์",
+  "receiveFilenameHidden": "ชื่อไฟล์มีอักขระที่ซ่อนอยู่ ซึ่งแสดงเป็น U+… โปรดตรวจสอบให้รอบคอบก่อนยอมรับ",
+  "shareOpenAppManually": "เปิด TotalDrop เพื่อดำเนินการส่งรายการที่คุณแชร์ต่อ"
 }

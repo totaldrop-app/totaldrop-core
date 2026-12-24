@@ -198,5 +198,7 @@
   "openLinkConfirm": "Mở",
   "openLinkFailed": "Không có ứng dụng nào trên thiết bị này mở được liên kết.",
   "settingsSendTo": "Menu 'Gửi tới' trong File Explorer",
-  "settingsSendToBody": "Thêm TotalDrop vào menu chuột phải 'Gửi tới' trong File Explorer để gửi tệp trực tiếp từ bất kỳ thư mục nào."
+  "settingsSendToBody": "Thêm TotalDrop vào menu chuột phải 'Gửi tới' trong File Explorer để gửi tệp trực tiếp từ bất kỳ thư mục nào.",
+  "receiveFilenameHidden": "Tên tệp có ký tự ẩn, được hiển thị dưới dạng U+…. Hãy kiểm tra kỹ trước khi chấp nhận.",
+  "shareOpenAppManually": "Mở TotalDrop để tiếp tục gửi các mục bạn đã chia sẻ."
 }
