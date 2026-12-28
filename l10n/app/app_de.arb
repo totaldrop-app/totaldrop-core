@@ -211,5 +211,7 @@
   "openLoginItemsSettings": "Anmeldeobjekte öffnen",
   "sendSharedTextKept": "Der bereits eingegebene Text bleibt erhalten; der geteilte Text wurde nicht verwendet.",
   "macosServiceSendText": "Text mit TotalDrop senden",
-  "macosLocalNetworkUsage": "TotalDrop verwendet dein lokales Netzwerk, um verschlüsselte Dateien direkt zwischen Geräten in der Nähe ohne Relay zu senden."
+  "macosLocalNetworkUsage": "TotalDrop verwendet dein lokales Netzwerk, um verschlüsselte Dateien direkt zwischen Geräten in der Nähe ohne Relay zu senden.",
+  "quitCleanupPendingTitle": "Bereinigung läuft noch",
+  "quitCleanupPendingBody": "TotalDrop schließt die Bereinigung einer gestoppten Übertragung noch ab. Warten Sie einen Moment oder beenden Sie die App jetzt."
 }

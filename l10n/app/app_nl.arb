@@ -211,5 +211,7 @@
   "openLoginItemsSettings": "Inloggen openen",
   "sendSharedTextKept": "De al getypte tekst blijft behouden; de gedeelde tekst is niet gebruikt.",
   "macosServiceSendText": "Tekst verzenden met TotalDrop",
-  "macosLocalNetworkUsage": "TotalDrop gebruikt je lokale netwerk om versleutelde bestanden rechtstreeks tussen apparaten in de buurt te versturen zonder relay."
+  "macosLocalNetworkUsage": "TotalDrop gebruikt je lokale netwerk om versleutelde bestanden rechtstreeks tussen apparaten in de buurt te versturen zonder relay.",
+  "quitCleanupPendingTitle": "Opschonen is nog bezig",
+  "quitCleanupPendingBody": "TotalDrop rondt het opschonen van een gestopte overdracht nog af. Wacht even of sluit nu af."
 }

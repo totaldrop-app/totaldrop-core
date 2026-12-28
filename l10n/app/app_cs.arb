@@ -211,5 +211,7 @@
   "openLoginItemsSettings": "Otevřít Přihlášení",
   "sendSharedTextKept": "Již napsaný text zůstal zachován; sdílený text nebyl použit.",
   "macosServiceSendText": "Poslat text pomocí TotalDrop",
-  "macosLocalNetworkUsage": "TotalDrop používá vaši místní síť k přímému odesílání šifrovaných souborů mezi blízkými zařízeními bez použití relé."
+  "macosLocalNetworkUsage": "TotalDrop používá vaši místní síť k přímému odesílání šifrovaných souborů mezi blízkými zařízeními bez použití relé.",
+  "quitCleanupPendingTitle": "Úklid stále probíhá",
+  "quitCleanupPendingBody": "TotalDrop ještě dokončuje úklid zastaveného přenosu. Chvíli počkejte, nebo aplikaci nyní ukončete."
 }

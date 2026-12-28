@@ -211,5 +211,7 @@
   "openLoginItemsSettings": "فتح عناصر تسجيل الدخول",
   "sendSharedTextKept": "تم الإبقاء على النص المكتوب، ولم يُستخدم النص المشارَك.",
   "macosServiceSendText": "إرسال نص باستخدام TotalDrop",
-  "macosLocalNetworkUsage": "يستخدم TotalDrop شبكتك المحلية لإرسال الملفات المشفّرة مباشرةً بين الأجهزة القريبة دون المرور عبر مرحّل."
+  "macosLocalNetworkUsage": "يستخدم TotalDrop شبكتك المحلية لإرسال الملفات المشفّرة مباشرةً بين الأجهزة القريبة دون المرور عبر مرحّل.",
+  "quitCleanupPendingTitle": "عملية التنظيف لا تزال جارية",
+  "quitCleanupPendingBody": "لا يزال TotalDrop يُنهي تنظيف عملية نقل متوقفة. انتظر لحظة أو اخرج الآن."
 }

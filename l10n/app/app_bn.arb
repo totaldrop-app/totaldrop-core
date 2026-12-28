@@ -211,5 +211,7 @@
   "openLoginItemsSettings": "লগইন আইটেম খুলুন",
   "sendSharedTextKept": "আগে লেখা টেক্সট রাখা হয়েছে; শেয়ার করা টেক্সট ব্যবহার করা হয়নি।",
   "macosServiceSendText": "TotalDrop দিয়ে টেক্সট পাঠান",
-  "macosLocalNetworkUsage": "রিলে ছাড়া কাছাকাছি ডিভাইসের মধ্যে সরাসরি এনক্রিপ্টেড ফাইল পাঠাতে TotalDrop আপনার স্থানীয় নেটওয়ার্ক ব্যবহার করে।"
+  "macosLocalNetworkUsage": "রিলে ছাড়া কাছাকাছি ডিভাইসের মধ্যে সরাসরি এনক্রিপ্টেড ফাইল পাঠাতে TotalDrop আপনার স্থানীয় নেটওয়ার্ক ব্যবহার করে।",
+  "quitCleanupPendingTitle": "পরিষ্কারের কাজ এখনও চলছে",
+  "quitCleanupPendingBody": "একটি থামানো স্থানান্তরের পরিষ্কারের কাজ TotalDrop এখনও শেষ করছে। একটু অপেক্ষা করুন অথবা এখনই বন্ধ করুন।"
 }

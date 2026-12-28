@@ -211,5 +211,7 @@
   "openLoginItemsSettings": "لاگ اِن آئٹمز کھولیں",
   "sendSharedTextKept": "پہلے سے لکھا گیا متن برقرار رکھا گیا؛ شیئر کردہ متن استعمال نہیں کیا گیا۔",
   "macosServiceSendText": "TotalDrop کے ساتھ متن بھیجیں",
-  "macosLocalNetworkUsage": "TotalDrop ریلے کے بغیر قریبی آلات کے درمیان براہِ راست انکرپٹڈ فائلیں بھیجنے کے لیے آپ کا مقامی نیٹ ورک استعمال کرتا ہے۔"
+  "macosLocalNetworkUsage": "TotalDrop ریلے کے بغیر قریبی آلات کے درمیان براہِ راست انکرپٹڈ فائلیں بھیجنے کے لیے آپ کا مقامی نیٹ ورک استعمال کرتا ہے۔",
+  "quitCleanupPendingTitle": "صفائی ابھی جاری ہے",
+  "quitCleanupPendingBody": "TotalDrop ابھی رکی ہوئی منتقلی کی صفائی مکمل کر رہا ہے۔ ایک لمحہ انتظار کریں یا ابھی بند کریں۔"
 }

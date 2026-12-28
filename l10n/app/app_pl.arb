@@ -211,5 +211,7 @@
   "openLoginItemsSettings": "Otwórz Logowanie",
   "sendSharedTextKept": "Wpisany już tekst został zachowany; udostępniony tekst nie został użyty.",
   "macosServiceSendText": "Wyślij tekst przez TotalDrop",
-  "macosLocalNetworkUsage": "TotalDrop używa Twojej sieci lokalnej do bezpośredniego wysyłania zaszyfrowanych plików między pobliskimi urządzeniami bez przekaźnika."
+  "macosLocalNetworkUsage": "TotalDrop używa Twojej sieci lokalnej do bezpośredniego wysyłania zaszyfrowanych plików między pobliskimi urządzeniami bez przekaźnika.",
+  "quitCleanupPendingTitle": "Czyszczenie nadal trwa",
+  "quitCleanupPendingBody": "TotalDrop wciąż kończy czyszczenie zatrzymanego transferu. Poczekaj chwilę lub zakończ teraz."
 }

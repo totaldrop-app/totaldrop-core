@@ -211,5 +211,7 @@
   "openLoginItemsSettings": "ログイン項目を開く",
   "sendSharedTextKept": "入力済みのテキストはそのままです。共有されたテキストは使われていません。",
   "macosServiceSendText": "TotalDrop でテキストを送信",
-  "macosLocalNetworkUsage": "TotalDrop はリレーを介さずに近くのデバイス間で暗号化ファイルを直接送信するためにローカルネットワークを使用します。"
+  "macosLocalNetworkUsage": "TotalDrop はリレーを介さずに近くのデバイス間で暗号化ファイルを直接送信するためにローカルネットワークを使用します。",
+  "quitCleanupPendingTitle": "クリーンアップを続行中です",
+  "quitCleanupPendingBody": "TotalDrop は停止した転送のクリーンアップをまだ進めています。しばらく待つか、今すぐ終了してください。"
 }

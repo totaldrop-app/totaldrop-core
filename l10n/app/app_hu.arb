@@ -211,5 +211,7 @@
   "openLoginItemsSettings": "Indítóelemek megnyitása",
   "sendSharedTextKept": "A már beírt szöveg megmaradt; a megosztott szöveget nem használtuk.",
   "macosServiceSendText": "Szöveg küldése a TotalDroppal",
-  "macosLocalNetworkUsage": "A TotalDrop a helyi hálózatodat használja, hogy közvetítő nélkül küldjön titkosított fájlokat a közeli eszközök között."
+  "macosLocalNetworkUsage": "A TotalDrop a helyi hálózatodat használja, hogy közvetítő nélkül küldjön titkosított fájlokat a közeli eszközök között.",
+  "quitCleanupPendingTitle": "A takarítás még folyamatban van",
+  "quitCleanupPendingBody": "A TotalDrop még nem fejezte be egy leállított átvitel takarítását. Várjon egy pillanatot, vagy lépjen ki most."
 }

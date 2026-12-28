@@ -211,5 +211,7 @@
   "openLoginItemsSettings": "Abrir Itens de Início",
   "sendSharedTextKept": "O texto já digitado foi mantido; o texto compartilhado não foi usado.",
   "macosServiceSendText": "Enviar texto com o TotalDrop",
-  "macosLocalNetworkUsage": "O TotalDrop usa sua rede local para enviar arquivos criptografados diretamente entre dispositivos próximos sem passar por um servidor de retransmissão."
+  "macosLocalNetworkUsage": "O TotalDrop usa sua rede local para enviar arquivos criptografados diretamente entre dispositivos próximos sem passar por um servidor de retransmissão.",
+  "quitCleanupPendingTitle": "Limpeza ainda em andamento",
+  "quitCleanupPendingBody": "O TotalDrop ainda está concluindo a limpeza de uma transferência interrompida. Aguarde um momento ou saia agora."
 }

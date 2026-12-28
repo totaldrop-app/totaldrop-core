@@ -211,5 +211,7 @@
   "openLoginItemsSettings": "Mở Mục đăng nhập",
   "sendSharedTextKept": "Văn bản đã nhập vẫn được giữ lại; văn bản được chia sẻ không được dùng.",
   "macosServiceSendText": "Gửi văn bản bằng TotalDrop",
-  "macosLocalNetworkUsage": "TotalDrop sử dụng mạng cục bộ của bạn để gửi tệp được mã hóa trực tiếp giữa các thiết bị ở gần mà không qua máy chủ chuyển tiếp."
+  "macosLocalNetworkUsage": "TotalDrop sử dụng mạng cục bộ của bạn để gửi tệp được mã hóa trực tiếp giữa các thiết bị ở gần mà không qua máy chủ chuyển tiếp.",
+  "quitCleanupPendingTitle": "Đang hoàn tất dọn dẹp",
+  "quitCleanupPendingBody": "TotalDrop vẫn đang hoàn tất việc dọn dẹp cho lượt truyền đã dừng. Vui lòng chờ một chút hoặc thoát ngay."
 }
