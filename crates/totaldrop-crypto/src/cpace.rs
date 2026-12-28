@@ -15,10 +15,6 @@
 //! - `sid` is the 16-byte mailbox ID from the rendezvous server;
 //! - `CI` (channel identifier) is `totaldrop/0`.
 
-// Group operations (`*` on points and scalars) are modular arithmetic, not
-// integer arithmetic that could overflow.
-#![allow(clippy::arithmetic_side_effects)]
-
 use curve25519_dalek::ristretto::{CompressedRistretto, RistrettoPoint};
 use curve25519_dalek::scalar::Scalar;
 use curve25519_dalek::traits::IsIdentity;
@@ -103,10 +99,11 @@ fn generator_string(prs: &[u8], ci: &[u8], sid: &[u8]) -> Vec<u8> {
 /// map the 64 bytes to the group with the ristretto255 one-way map.
 fn calculate_generator(prs: &[u8], ci: &[u8], sid: &[u8]) -> RistrettoPoint {
     let mut input = generator_string(prs, ci, sid);
-    let digest = Sha512::digest(&input);
+    let mut digest = Sha512::digest(&input);
     input.zeroize();
     let mut wide = [0u8; 64];
     wide.copy_from_slice(&digest);
+    digest.zeroize();
     let g = RistrettoPoint::from_uniform_bytes(&wide);
     wide.zeroize();
     g
@@ -123,7 +120,7 @@ fn sample_scalar() -> Result<Scalar, Error> {
 }
 
 /// The 64-byte intermediate session key. Wiped from memory on drop.
-#[derive(Clone, Zeroize, ZeroizeOnDrop)]
+#[derive(Zeroize, ZeroizeOnDrop)]
 pub struct Isk([u8; 64]);
 
 impl Isk {
@@ -178,7 +175,10 @@ impl Cpace {
         secret: Scalar,
     ) -> (Self, [u8; MESSAGE_SIZE]) {
         let g = calculate_generator(prs, ci, sid);
-        let own_message = (g * secret).compress().to_bytes();
+        // Group scalar multiplication is modular arithmetic, not overflowing integer math.
+        #[allow(clippy::arithmetic_side_effects)]
+        let own_point = g * secret;
+        let own_message = own_point.compress().to_bytes();
         let state = Self {
             role,
             secret,
@@ -196,6 +196,8 @@ impl Cpace {
         let point = CompressedRistretto(peer)
             .decompress()
             .ok_or(Error::Inauthentic)?;
+        // Group scalar multiplication is modular arithmetic, not overflowing integer math.
+        #[allow(clippy::arithmetic_side_effects)]
         let shared = point * self.secret;
         if shared.is_identity() {
             return Err(Error::Inauthentic);
@@ -214,15 +216,21 @@ impl Cpace {
 /// ISK = SHA-512(lv_cat(DSI_ISK, sid, K) || transcript_ir(Ya, ADa, Yb, ADb)).
 fn isk_ir(sid: &[u8], k: &[u8], ya: &[u8], ada: &[u8], yb: &[u8], adb: &[u8]) -> Isk {
     let mut input = lv_cat(&[DSI_ISK, sid, k, ya, ada, yb, adb]);
-    let digest = Sha512::digest(&input);
+    let mut digest = Sha512::digest(&input);
     input.zeroize();
     let mut out = [0u8; 64];
     out.copy_from_slice(&digest);
+    digest.zeroize();
     Isk(out)
 }
 
 #[cfg(test)]
-#[allow(clippy::unwrap_used, clippy::expect_used, clippy::indexing_slicing)]
+#[allow(
+    clippy::unwrap_used,
+    clippy::expect_used,
+    clippy::indexing_slicing,
+    clippy::arithmetic_side_effects
+)]
 mod tests {
     //! Test vectors from draft-irtf-cfrg-cpace, section
     //! "Test vector for CPace using group ristretto255 and hash SHA-512".

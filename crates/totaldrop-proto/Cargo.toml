@@ -10,11 +10,14 @@ homepage.workspace = true
 
 [dependencies]
 bip39 = "3.0.0"
-ciborium = "0.2.2"
 getrandom = "0.4.3"
+subtle = "2.6.1"
 unicode-normalization = "0.1.26"
 url = "2.5.9"
 zeroize = { version = "1.9.1", features = ["derive"] }
+
+[dev-dependencies]
+ciborium = "0.2.2"
 
 [lints]
 workspace = true

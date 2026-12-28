@@ -185,6 +185,7 @@ fn control_reader(
             let msg = match read_frame(&mut recv, limit).await {
                 Ok(Some(ct)) => opener
                     .open(&ct)
+                    .map(zeroize::Zeroizing::new)
                     .map_err(Error::from)
                     .and_then(|p| Control::decode(&p).map_err(Error::from)),
                 Ok(None) => break,
@@ -1394,7 +1395,7 @@ async fn send_entry(
             let expected = expected_chunks
                 .get(chunk_idx)
                 .ok_or(Error::Protocol("chunk count"))?;
-            if *blake3::hash(slot).as_bytes() != *expected {
+            if blake3::hash(slot) != blake3::Hash::from_bytes(*expected) {
                 return Err(match source_path.as_deref() {
                     Some(p) => changed_after_scan(p),
                     None => Error::Protocol("chunk hash mismatch"),
@@ -1412,7 +1413,7 @@ async fn send_entry(
             }
             if chunk_hashes.is_some()
                 && let Some(expected_whole) = entry.hash
-                && *whole_hasher.finalize().as_bytes() != expected_whole
+                && whole_hasher.finalize() != blake3::Hash::from_bytes(expected_whole)
             {
                 return Err(changed_after_scan(p));
             }
@@ -2313,7 +2314,7 @@ async fn receive_stream(
                 writer.get_mut().file = None;
                 return Err(Error::Protocol("incomplete file"));
             }
-            let hash_ok = hasher.finalize().as_bytes() == &expected_hash;
+            let hash_ok = hasher.finalize() == blake3::Hash::from_bytes(expected_hash);
             if !hash_ok {
                 writer.get_mut().file = None;
                 return Ok((guard, false));
