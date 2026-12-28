@@ -4,7 +4,7 @@ The full brand book lives in the TotalDrop design system. This file holds the bi
 
 ## 1. Match the system one hundred percent
 
-On every platform, TotalDrop looks like part of that system. Colour, the light or dark theme, the accent colour, the text scale, icons and window behaviour come from the system. The Aurora/Mineral fallback palette is used only when the system gives no colour at all. The only thing that does not change is the mark (**Beam Drop**) and its Monochrome Ink colours (per `totaldrop` ADR 0030, `totaldrop#839`, replacing the retired Köşe mark).
+On every platform, TotalDrop looks like part of that system. Colour, the light or dark theme, the accent colour, the text scale, icons and window behaviour come from the system. The Aurora palette is used only when the system gives no colour at all. On the website, the Mineral surface and colour system is used ([`totaldrop` ADR 0022](https://github.com/totaldrop-app/totaldrop/blob/main/docs/kararlar/0022-mineral-web-design-system.md)) rather than as a fallback. The only thing that does not change is the mark (**Beam Drop**) and its Monochrome Ink colours (per [`totaldrop` ADR 0030](https://github.com/totaldrop-app/totaldrop/blob/main/docs/kararlar/0030-monochrome-beam-drop-mark.md), [`totaldrop#839`](https://github.com/totaldrop-app/totaldrop/issues/839), replacing the retired Köşe mark).
 
 When you change the system theme, the app switches to the new theme without a restart.
 
@@ -35,21 +35,21 @@ Besides the light and the dark theme, interface changes are tried in at least on
 
 ## 2. The mark: Beam Drop
 
-Per `totaldrop` ADR 0030 (`totaldrop#839`, superseding the retired Köşe mark and 3.2 s quarter-turn motion while retaining the brand rules of [decision 0012](decisions/0012-name-and-mark.md)), the mark is **Beam Drop**: an upright geometric droplet cleanly bisected by a 45° diagonal negative-space beam separating the upper-left sender half from the lower-right receiver half. The master file is `app/assets/logo.svg`; Android icons are generated from it by `packaging/render-icons.sh`, and the site's `favicon.ico`, `apple-touch-icon.png`, and downloadable brand assets (`site/public/brand/`) by `site/tools/favicons.mjs` and `site/tools/brand-files.mjs --png`.
+Per [`totaldrop` ADR 0030](https://github.com/totaldrop-app/totaldrop/blob/main/docs/kararlar/0030-monochrome-beam-drop-mark.md) ([`totaldrop#839`](https://github.com/totaldrop-app/totaldrop/issues/839), superseding the retired Köşe mark and 3.2 s quarter-turn motion while retaining the brand rules of [decision 0012](decisions/0012-name-and-mark.md)), the mark is **Beam Drop**: an upright geometric droplet cleanly bisected by a 45° diagonal negative-space beam separating the upper-left sender half from the lower-right receiver half. The master file is `app/assets/logo.svg`; Android icons are generated from it by `packaging/render-icons.sh`, and the site's `favicon.ico`, `apple-touch-icon.png`, and downloadable brand assets (`site/public/brand/`) by `site/tools/favicons.mjs` and `site/tools/brand-files.mjs --png`.
 
 - **Construction (a `0 0 112 112` canvas):** an upright droplet (`70 × 84.5` units: circular belly centred at `(56, 62.5)` with radius `35`, 90° tangents rising from `(31.25, 37.75)` and `(80.75, 37.75)` to apex `(56, 13.00)`) bisected by a 45° diagonal negative-space beam (`x + y = 118.5`, `9.5` units perpendicular width). Canonical path (two disjoint closed subpaths requiring no special fill rule): `M56.00 13.00L77.39 34.39L28.12 83.66A35.00 35.00 0 0 1 31.25 37.75ZM83.88 41.34A35.00 35.00 0 0 1 34.84 90.38Z`.
 - **Colours (Monochrome Ink):** Obsidian Ink `#14161D` on light grounds (`#F7F7F5` Mineral Alabaster, `16.8:1` contrast) and Chalk White `#F2F4F8` on dark grounds (`#0F1116` Mineral Obsidian, `17.2:1` contrast). A single flat colour; no shadow, gradient, blur, or outline.
-- **App icon:** Chalk White mark (`#F2F4F8`) on an Obsidian Ink (`#14161D`) rounded squircle (`0.68` scale on a `128 × 128` desktop squircle; `0.59` scale on Android's `108 dp` adaptive icon canvas, keeping max apex reach at `25.37 dp`, inside the `36 dp` safe circle mask).
+- **App icon:** Chalk White mark (`#F2F4F8`) on an Obsidian Ink (`#14161D`) rounded squircle (`0.68` scale on a `128 × 128` desktop squircle; `0.59` scale on Android's `108 dp` adaptive icon canvas, keeping max apex reach at `25.37 dp`, inside the `72 dp` circle mask).
 - **Done badge:** in the completed (`done`) state, the two halves unite into the intact droplet (`M56.00 13.00L80.75 37.75A35.00 35.00 0 1 1 31.25 37.75Z`) with a centred inverse check (`M41 63L52 74L72 52`).
-- **Clear space and minimum size:** legible down to `16 × 16 px` favicons and app icons; no separate simplified drawing is needed for small sizes. Keep clear space around the droplet without framing or ringing it.
-- **Never:** rotate the upright droplet, paint it another colour outside Monochrome Ink / monochrome system layers, add shadows or gradients, put it inside a frame or ring, or animate it while resting.
+- **Clear space and minimum size:** at least `21` units of clear space on every side; minimum size `16 px`. No separate simplified drawing is needed for small sizes. Do not frame or ring the droplet.
+- **Never:** fill in or delete the 45° diagonal beam, stretch or squash the droplet out of proportion, rotate the upright droplet, paint it another colour outside Monochrome Ink / monochrome system layers, add shadows or gradients, put it inside a frame or ring, or animate it while resting.
 - **Direction:** not mirrored in right-to-left languages.
 
 ### Motion
 
-#### In-app active transfer motion: Beam Pulse (`#840`)
+#### In-app active transfer motion: Beam Pulse ([`totaldrop#840`](https://github.com/totaldrop-app/totaldrop/issues/840))
 
-Inside client apps (Android, Linux, Wear OS, Apple, Windows) while a transfer is actively running, the upright droplet never rotates; instead, its two halves breathe apart and back together diagonally across the 45° transfer beam:
+Inside client apps (Android and Linux per [`totaldrop` ADR 0030](https://github.com/totaldrop-app/totaldrop/blob/main/docs/kararlar/0030-monochrome-beam-drop-mark.md); Wear OS per proposed [decision 0029](decisions/0029-google-wear-os.md); Apple and Windows planned) while a transfer is actively running, the upright droplet never rotates; instead, its two halves breathe apart and back together diagonally across the 45° transfer beam:
 
 - **Cycle:** `2.4 s`, endless while actively transferring.
 - **Phases:** `800 ms` open to `2.0` units per axis, `800 ms` close to `0`, `800 ms` rest (`cubic-bezier(0.65, 0, 0.35, 1)`).
@@ -57,4 +57,4 @@ Inside client apps (Android, Linux, Wear OS, Apple, Windows) while a transfer is
 
 #### Website hero motion (`Phone ↓ PC` → motionless mark)
 
-On `totaldrop.app`, a zero-dependency 60 fps analytical SVG fluid solver (`site/public/app.js`, strict CSP with zero inline styles) plays a one-shot `3.55 s` sequence where a droplet pinches off from a minimalist phone, falls directly into a minimalist desktop display with recoil/crown/ripple/rebound physics, and settles into the centered, motionless **Beam Drop** mark (`0%` idle CPU; `requestAnimationFrame` stops at `3.55 s`, replayable on click/tap or keyboard). Under `prefers-reduced-motion: reduce` or with JavaScript disabled, the motionless **Beam Drop** mark renders immediately with zero layout shift.
+On `totaldrop.app`, a zero-dependency 60 fps analytical SVG fluid solver (`site/public/app.js`, strict CSP with zero inline styles) plays a one-shot `3.55 s` sequence where a droplet pinches off from a minimalist phone, falls directly into a minimalist desktop display with recoil/crown/ripple/rebound physics, and settles into the centered, motionless **Beam Drop** mark (`0%` idle CPU; `requestAnimationFrame` stops at `3.55 s`, replayable on click/tap or keyboard). No brand logos (platform or manufacturer logos such as Apple, Android, or Windows) are used: the minimalist phone and desktop silhouettes use neutral geometric hardware outlines. Under `prefers-reduced-motion: reduce` or with JavaScript disabled, the motionless **Beam Drop** mark renders immediately with zero layout shift.
