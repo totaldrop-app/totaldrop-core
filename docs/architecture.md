@@ -11,12 +11,12 @@ Related specifications:
 - Decision records (`0001–0020`): [decisions/README.md](decisions/README.md)
 - Engineering & release workflow: [process.md](process.md) and [development.md](development.md)
 
-## 1. Modular 11-Repository Ecosystem
+## 1. Modular Repository Ecosystem
 
 | Repository | Responsibility | License |
 | --- | --- | --- |
 | `totaldrop-core` | Shared Rust crates (`totaldrop-crypto`, `totaldrop-proto`, `totaldrop-core`, `totaldrop-l10n`), 35-language `l10n/` single source of truth, `l10n-codegen`, and canonical `docs/` | `MIT OR Apache-2.0` |
-| `totaldrop-formal-fuzz` | Tamarin Prover symbolic cryptographic models (`formal/`) and `cargo-fuzz` targets (`fuzz/`) | `MIT OR Apache-2.0` |
+| `totaldrop-formal-fuzz` | Tamarin Prover symbolic cryptographic models (`formal/`) and `cargo-fuzz` targets (`fuzz/`) | `MIT OR Apache-2.0` (core crates & `totaldrop-windows-bridge`); `GPL-3.0-or-later` (`formal/`, `fuzz/`, `totaldrop-macos-bridge`, `totaldrop-apple-mobile-bridge`) |
 | `totaldrop-servers` | Cloudflare Workers (`cloudflare-rendezvous`, `cloudflare-relay`) + self-hostable Rust servers | `AGPL-3.0-or-later` (`proto`: `MIT OR Apache-2.0`) |
 | `totaldrop-site` | `totaldrop.app` static site (35 locale URLs, privacy policy, `/r` deep links, Cloudflare Pages) | `GPL-3.0-or-later` |
 | `totaldrop-linux` | Qt 6 / QML Wayland native desktop app + 16 sub-platform × CPU package units (`deb`, `rpm`, `tar.gz`, `arch`, `flatpak`, `appimage`) | `GPL-3.0-or-later` |
@@ -26,8 +26,8 @@ Related specifications:
 | `totaldrop-ios` | SwiftUI 6 iOS app + Share Extension + `BGContinuedProcessingTask` + 3 units (`ios-ipa`) | `GPL-3.0-or-later` |
 | `totaldrop-ipados` | SwiftUI 6 iPadOS adaptive app (Stage Manager, Split View, Drag & Drop) + 3 units (`ipados-ipa`) | `GPL-3.0-or-later` |
 | `totaldrop-tvos` | SwiftUI 6 tvOS living-room app + Siri Remote focus UX + 3 units (`tvos-ipa`) | `GPL-3.0-or-later` |
-| `totaldrop-cli-bsd` | Terminal CLI (`totaldrop`) + 9 units (`static-tar-gz`, `freebsd-pkg`, `openbsd-pkg` × `x86_64`, `arm64`, `riscv64`) | `MIT OR Apache-2.0` |
-| `totaldrop-web-wasm` | Zero-framework Rust/WASM browser peer (`wasm32-simd128` + `wasm32-baseline`) | `GPL-3.0-or-later` |
+| `totaldrop-cli-bsd` | Terminal CLI (`totaldrop`) + 9 units (`static-tar-gz`, `freebsd-pkg`, `openbsd-pkg` × `x86_64`, `arm64`, `riscv64`) | `GPL-3.0-or-later` (`cli`); `MIT OR Apache-2.0` (`core` crates) |
+| `totaldrop-web-wasm` | _Reserved / shelved_ — no browser peer planned (`totaldrop#30`, threat model `T9`) | `GPL-3.0-or-later` |
 
 *(Legacy combined repository `totaldrop-ios-tvos` remains non-destructively open until remaining PRs/issues close or transfer.)*
 
@@ -42,8 +42,7 @@ Related specifications:
    temporary UPnP/NAT-PMP/PCP router mappings, and one-time Ed25519 QUIC keys.
 3. **Hybrid Post-Quantum Session (`Noise XXpsk3` + `ML-KEM-768`):** Peers race
    direct UDP/QUIC (`IPv4 + IPv6 Happy Eyeballs`) against the Cloudflare Durable
-   Object WebSocket Relay (`relay.totaldrop.app`); Web peers stream the exact
-   same E2EE protocol over `RelayStreamTransport` / `WebTransport`.
+   Object WebSocket Relay (`relay.totaldrop.app`).
 4. **Chunked Authenticated Streaming (`STREAM` + `BLAKE3`):** File manifests and
    chunks are authenticated end-to-end, written strictly inside the target
    receive directory without path traversal or silent overwrites, and verified

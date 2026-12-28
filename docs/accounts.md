@@ -9,8 +9,8 @@
   any code is written.
 - **Review:** before any code is written, the design will be tested with a
   formal model (Tamarin) and an independent human cryptography review (see
-  "Verification"). The model is being written piece by piece in the
-  [formal/](../formal/README.md) folder (#251); the first piece is the
+  "Verification"). Pre-implementation models run in CI under the
+  [formal/](https://github.com/totaldrop-app/totaldrop/blob/main/formal/README.md) folder (#251; partial snapshot in `totaldrop-formal-fuzz`), starting with the
   membership chain.
 
 In TotalDrop the account is optional. Sending and receiving with a code

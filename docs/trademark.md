@@ -1,9 +1,11 @@
 # TotalDrop Name and Köşe Mark Policy
 
 As established in [0012](decisions/0012-name-and-mark.md), all TotalDrop source
-code is free and open source (`MIT OR Apache-2.0` for libraries, CLI, and
-servers; `GPL-3.0-or-later` for applications and the website; see `LICENSING.md`
-and `REUSE.toml`), while the **TotalDrop** name, the `app.totaldrop.*`
+code is free and open source (`MIT OR Apache-2.0` for core libraries and
+localization catalogs; `GPL-3.0-or-later` for the CLI, applications, and the
+website; `AGPL-3.0-or-later` for the rendezvous, relay, and mail servers; see
+[`../LICENSING.md`](../LICENSING.md) and [`../REUSE.toml`](../REUSE.toml)),
+while the **TotalDrop** name, the `app.totaldrop.*`
 application identifiers, `totaldrop.app`, and the **Köşe** mark (a circle with
 its top-right corner squared) identify official releases built and attested by
 the TotalDrop project.

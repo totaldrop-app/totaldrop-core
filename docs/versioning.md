@@ -88,16 +88,16 @@ the final release:
   | CLI (optional, see above) | `cli-v0.1.0-beta.2` |
   | Servers | `server-v0.1.0-beta.2` |
 
-- [`CHANGELOG.md`](../CHANGELOG.md) follows the [Keep a
+- [`CHANGELOG.md`](https://github.com/totaldrop-app/totaldrop/blob/main/CHANGELOG.md) follows the [Keep a
   Changelog](https://keepachangelog.com/) format. Every entry names its
   platform; security fixes sit under the "Security" heading. Unreleased
   entries wait in a separate file for each change, under
-  [`changelog.d/`](../changelog.d/README.md); at release they are moved
+  [`changelog.d/`](https://github.com/totaldrop-app/totaldrop/blob/main/changelog.d/README.md); at release they are moved
   into CHANGELOG.md.
 
 ## Making a release
 
-The step-by-step release list is in [process.md](process.md#sürüm-listesi).
+The step-by-step release list is in [process.md](process.md#3-sub-platform--architecture-releases).
 In short: the version and the package recipes are raised, the
 `changelog.d/` entries are moved under the release heading with
 `tools/changelog.mjs release`, the release PR is reviewed and merged, and
