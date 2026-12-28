@@ -7,7 +7,6 @@
   "homeReceiveBody": "Írd be a kódot, és mentsd a fájlokat",
   "homeFooter": "Végpontok közötti titkosítás. Nincs fiók, e-mail-cím vagy telefonszám.",
   "settings": "Beállítások",
-
   "sendTitle": "Fájlok küldése",
   "sendAddFiles": "Fájlok hozzáadása",
   "sendEmpty": "Még nincs kiválasztva semmi",
@@ -31,7 +30,6 @@
   "sendDoneBody": "{count, plural, one{A fájl sértetlenül megérkezett.} other{{count} fájl érkezett meg, mind sértetlenül.}}",
   "sendSomeFailed": "{count, plural, one{Egy fájl nem érkezett meg sértetlenül, ezért törölve lett.} other{{count} fájl nem érkezett meg sértetlenül, ezért törölve lett.}}",
   "itemsAndSize": "{count} elem · {size}",
-
   "receiveTitle": "Fájlok fogadása",
   "receiveCodeLabel": "Kód",
   "receiveCodeHint": "7-harbor-rocket",
@@ -49,7 +47,6 @@
   "receiveDeclined": "Elutasítottad a fájlokat.",
   "receiveReceiving": "Fogadás folyamatban",
   "receiveDone": "Fogadva és ellenőrizve",
-
   "verificationTitle": "Ellenőrző szavak",
   "verificationHint": "A másik fél ugyanazt a négy szót látja. Ha eltérnek, állj le.",
   "sameNetworkNote": "Az interneten keresztül működik. Ha az eszközök nem érik el egymást közvetlenül, a titkosított átvitel a továbbító szerveren megy át, amely nem tudja elolvasni.",
@@ -61,7 +58,6 @@
   "keepGoing": "Folytatás",
   "stop": "Leállítás",
   "moreInfo": "Részletek",
-
   "errorWrongCode": "A kód nem egyezett. Vagy elgépelték, vagy valaki megpróbálta elfogni az átvitelt. Semmi sem lett elküldve. Kezdd újra egy új kóddal.",
   "errorPeerLeft": "A másik fél kilépett, mielőtt az átvitel befejeződött.",
   "errorDeclined": "A címzett elutasította a fájlokat.",
@@ -88,7 +84,6 @@
   "causeReadOnly": "A mappa olyan lemezen van, amelyre nem lehet írni.",
   "causeFileChanged": "Egy fájl megváltozott küldés közben. Küldje el újra, ha már mentve van.",
   "technicalDetail": "Angol nyelvű technikai üzenet, amelyet hibabejelentéshez csatolhat:",
-
   "settingsServer": "Találkozási szerver",
   "settingsServerHelp": "Segít, hogy két, azonos kódot használó eszköz megtalálja egymást. A fájljaidat és a kulcsaidat soha nem látja.",
   "settingsServerReset": "Alapértelmezett használata",
@@ -104,7 +99,6 @@
   "privacyModeConfirmBody": "Az átvitel lassabb lesz, mert semmi sem megy közvetlenül az eszközök között. A találkozási szerver és a továbbító szerver továbbra is látja az IP-címedet; a fájljaidat és a kulcsaidat soha.",
   "privacyModeTurnOn": "Bekapcsolás",
   "settingsVersion": "Verzió: {version}",
-
   "sizeBytes": "{value} B",
   "sizeKB": "{value} kB",
   "sizeMB": "{value} MB",
@@ -113,7 +107,6 @@
   "sizePB": "{value} PB",
   "draftTranslation": "Ez a fordítás ellenőrzés alatt áll. Segíts javítani a GitHubon.",
   "settingsWordsEnglish": "A kódok és az ellenőrző szavak minden nyelven angolul jelennek meg, hogy a különböző nyelvű eszközök ugyanazokat a szavakat mutassák.",
-
   "sendDropHere": "Húzd ide a fájlokat",
   "sendDropHint": "A fájlokat erre az ablakra is ráhúzhatod.",
   "keepAwakeReason": "A TotalDrop fájlokat küld vagy fogad",
@@ -127,7 +120,6 @@
   "back": "Vissza",
   "codeSuggestions": "Javaslatok",
   "progressPercent": "{percent}%",
-
   "editUndo": "Visszavonás",
   "editRedo": "Újra",
   "editCut": "Kivágás",
@@ -135,7 +127,6 @@
   "editPaste": "Beillesztés",
   "editDelete": "Törlés",
   "editSelectAll": "Az összes kijelölése",
-
   "transferNoticeChannel": "Átvitelek",
   "transferNoticeSending": "Küldés TotalDroppal",
   "transferNoticeReceiving": "Fogadás TotalDroppal",
@@ -209,5 +200,16 @@
   "settingsShortcutChange": "Gyorsbillentyű módosítása",
   "settingsShortcutManual": "Ez az asztali környezet nem állít be innen alkalmazás-gyorsbillentyűket. Rendeljen billentyűt az asztali környezet vagy az ablakkezelő beállításaiban ehhez:",
   "settingsShortcutSet": "Gyorsbillentyű megadása",
-  "settingsShortcutUnset": "Nincs megadva"
+  "settingsShortcutUnset": "Nincs megadva",
+  "quitTotalDrop": "Kilépés a TotalDropból",
+  "chooseFolder": "Mappa kiválasztása",
+  "settingsRelayServer": "Továbbító szerver",
+  "settingsStunServer": "STUN szerver",
+  "launchAtLogin": "Indítás bejelentkezéskor",
+  "launchAtLoginHint": "A TotalDrop automatikus megnyitása bejelentkezéskor.",
+  "launchAtLoginNeedsApproval": "Engedélyezze a TotalDrop alkalmazást a Rendszerbeállítások > Indítóelemek részben, hogy bejelentkezéskor elinduljon.",
+  "openLoginItemsSettings": "Indítóelemek megnyitása",
+  "sendSharedTextKept": "A már beírt szöveg megmaradt; a megosztott szöveget nem használtuk.",
+  "macosServiceSendText": "Szöveg küldése a TotalDroppal",
+  "macosLocalNetworkUsage": "A TotalDrop a helyi hálózatodat használja, hogy közvetítő nélkül küldjön titkosított fájlokat a közeli eszközök között."
 }

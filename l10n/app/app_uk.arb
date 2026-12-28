@@ -7,7 +7,6 @@
   "homeReceiveBody": "Введіть код і збережіть файли",
   "homeFooter": "Наскрізне шифрування. Без облікового запису, пошти й номера телефону.",
   "settings": "Налаштування",
-
   "sendTitle": "Надсилання файлів",
   "sendAddFiles": "Додати файли",
   "sendEmpty": "Ще нічого не вибрано",
@@ -31,7 +30,6 @@
   "sendDoneBody": "{count, plural, one{{count} файл доставлено без пошкоджень.} few{Усі {count} файли доставлено без пошкоджень.} many{Усі {count} файлів доставлено без пошкоджень.} other{Усі {count} файлу доставлено без пошкоджень.}}",
   "sendSomeFailed": "{count, plural, one{{count} файл не дійшов цілим, його видалено.} few{{count} файли не дійшли цілими, їх видалено.} many{{count} файлів не дійшли цілими, їх видалено.} other{{count} файлу не дійшли цілими, їх видалено.}}",
   "itemsAndSize": "{count, plural, one{{count} елемент} few{{count} елементи} many{{count} елементів} other{{count} елемента}} · {size}",
-
   "receiveTitle": "Отримання файлів",
   "receiveCodeLabel": "Код",
   "receiveCodeHint": "7-harbor-rocket",
@@ -49,7 +47,6 @@
   "receiveDeclined": "Ви відхилили файли.",
   "receiveReceiving": "Отримання",
   "receiveDone": "Отримано й перевірено",
-
   "verificationTitle": "Слова перевірки",
   "verificationHint": "Інша людина бачить ті самі чотири слова. Якщо вони відрізняються, зупиніться.",
   "sameNetworkNote": "Працює через інтернет. Якщо пристрої не можуть з'єднатися напряму, зашифрована передача йде через ретранслятор, який не може її прочитати.",
@@ -61,7 +58,6 @@
   "keepGoing": "Продовжити",
   "stop": "Зупинити",
   "moreInfo": "Докладніше",
-
   "errorWrongCode": "Код не збігся. Його введено з помилкою, або хтось намагався перехопити передачу. Нічого не надіслано. Почніть знову з новим кодом.",
   "errorPeerLeft": "Інша сторона вийшла до завершення передачі.",
   "errorDeclined": "Отримувач відхилив файли.",
@@ -88,7 +84,6 @@
   "causeReadOnly": "Тека розташована на диску, на який не можна записувати.",
   "causeFileChanged": "Файл змінився під час надсилання. Надішліть його знову після збереження.",
   "technicalDetail": "Технічне повідомлення англійською, щоб додати його, коли повідомляєте про проблему:",
-
   "settingsServer": "Сервер зустрічі",
   "settingsServerHelp": "Допомагає двом пристроям з однаковим кодом знайти одне одного. Він ніколи не бачить ваших файлів і ключів.",
   "settingsServerReset": "Використовувати типовий",
@@ -104,7 +99,6 @@
   "privacyModeConfirmBody": "Передача буде повільнішою, бо нічого не йде напряму між пристроями. Сервер зустрічі й ретранслятор і далі бачать вашу IP-адресу, але ніколи не бачать ваших файлів і ключів.",
   "privacyModeTurnOn": "Увімкнути",
   "settingsVersion": "Версія {version}",
-
   "sizeBytes": "{value} Б",
   "sizeKB": "{value} кБ",
   "sizeMB": "{value} МБ",
@@ -113,7 +107,6 @@
   "sizePB": "{value} ПБ",
   "draftTranslation": "Цей переклад перевіряється. Допоможіть покращити його на GitHub.",
   "settingsWordsEnglish": "Коди та слова перевірки завжди англійською, щоб два пристрої з різними мовами показували однакові слова.",
-
   "sendDropHere": "Перетягніть файли сюди",
   "sendDropHint": "Файли також можна перетягнути в це вікно.",
   "keepAwakeReason": "TotalDrop надсилає або отримує файли",
@@ -127,7 +120,6 @@
   "back": "Назад",
   "codeSuggestions": "Підказки",
   "progressPercent": "{percent}%",
-
   "editUndo": "Скасувати",
   "editRedo": "Повторити",
   "editCut": "Вирізати",
@@ -135,7 +127,6 @@
   "editPaste": "Вставити",
   "editDelete": "Видалити",
   "editSelectAll": "Виділити все",
-
   "transferNoticeChannel": "Передавання",
   "transferNoticeSending": "Надсилання через TotalDrop",
   "transferNoticeReceiving": "Отримання через TotalDrop",
@@ -209,5 +200,16 @@
   "settingsShortcutChange": "Змінити комбінацію",
   "settingsShortcutManual": "Це середовище не налаштовує комбінації клавіш програм звідси. Призначте клавішу в налаштуваннях стільниці або віконного менеджера для команди:",
   "settingsShortcutSet": "Задати комбінацію",
-  "settingsShortcutUnset": "Не задано"
+  "settingsShortcutUnset": "Не задано",
+  "quitTotalDrop": "Вийти з TotalDrop",
+  "chooseFolder": "Вибрати папку",
+  "settingsRelayServer": "Ретранслятор",
+  "settingsStunServer": "Сервер STUN",
+  "launchAtLogin": "Запускати під час входу",
+  "launchAtLoginHint": "Автоматично відкривати TotalDrop під час входу в систему.",
+  "launchAtLoginNeedsApproval": "Дозвольте TotalDrop у Системних параметрах > Автозапуск, щоб запускати його під час входу.",
+  "openLoginItemsSettings": "Відкрити Автозапуск",
+  "sendSharedTextKept": "Уже введений текст збережено; текст, яким поділилися, не використовувався.",
+  "macosServiceSendText": "Надіслати текст через TotalDrop",
+  "macosLocalNetworkUsage": "TotalDrop використовує вашу локальну мережу для прямої передачі зашифрованих файлів між найближчими пристроями без ретранслятора."
 }

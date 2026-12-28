@@ -7,7 +7,6 @@
   "homeReceiveBody": "コードを入力してファイルを保存",
   "homeFooter": "エンドツーエンドで暗号化。アカウントもメールアドレスも電話番号も不要です。",
   "settings": "設定",
-
   "sendTitle": "ファイルを送信",
   "sendAddFiles": "ファイルを追加",
   "sendEmpty": "まだ何も選択されていません",
@@ -31,7 +30,6 @@
   "sendDoneBody": "{count, plural, =1{ファイルは破損なく届きました。} other{{count}個のファイルがすべて破損なく届きました。}}",
   "sendSomeFailed": "{count, plural, =1{1個のファイルが正しく届かなかったため、破棄されました。} other{{count}個のファイルが正しく届かなかったため、破棄されました。}}",
   "itemsAndSize": "{count}個の項目 · {size}",
-
   "receiveTitle": "ファイルを受信",
   "receiveCodeLabel": "コード",
   "receiveCodeHint": "7-harbor-rocket",
@@ -49,7 +47,6 @@
   "receiveDeclined": "ファイルの受け取りを拒否しました。",
   "receiveReceiving": "受信中",
   "receiveDone": "受信完了・検証済み",
-
   "verificationTitle": "確認用の単語",
   "verificationHint": "相手にも同じ4つの単語が表示されます。異なる場合は中止してください。",
   "sameNetworkNote": "インターネット経由で使えます。デバイス同士が直接つながらない場合、暗号化された転送はリレーを経由します。リレーは内容を読めません。",
@@ -61,7 +58,6 @@
   "keepGoing": "続ける",
   "stop": "中止",
   "moreInfo": "詳細",
-
   "errorWrongCode": "コードが一致しませんでした。入力を間違えたか、誰かが転送を傍受しようとしました。何も送信されていません。新しいコードでやり直してください。",
   "errorPeerLeft": "転送が終わる前に相手が離れました。",
   "errorDeclined": "受信者がファイルを拒否しました。",
@@ -88,7 +84,6 @@
   "causeReadOnly": "フォルダーが書き込みできないディスク上にあります。",
   "causeFileChanged": "送信中にファイルが変更されました。保存してからもう一度送信してください。",
   "technicalDetail": "問題を報告するときに添える、英語の技術メッセージ:",
-
   "settingsServer": "仲介サーバー",
   "settingsServerHelp": "同じコードを持つ2台のデバイスが互いを見つけられるようにします。ファイルや鍵を見ることはありません。",
   "settingsServerReset": "デフォルトを使用",
@@ -104,7 +99,6 @@
   "privacyModeConfirmBody": "デバイス間で直接やり取りしなくなるため、転送は遅くなります。仲介サーバーとリレーには引き続き IP アドレスが見えますが、ファイルや鍵が見えることはありません。",
   "privacyModeTurnOn": "オンにする",
   "settingsVersion": "バージョン {version}",
-
   "sizeBytes": "{value} B",
   "sizeKB": "{value} kB",
   "sizeMB": "{value} MB",
@@ -113,7 +107,6 @@
   "sizePB": "{value} PB",
   "draftTranslation": "この翻訳はレビュー中です。GitHub で改善にご協力ください。",
   "settingsWordsEnglish": "コードと確認用の単語はどの言語でも英語のままです。言語の異なるデバイス同士でも同じ単語が表示されるようにするためです。",
-
   "sendDropHere": "ここにファイルをドロップ",
   "sendDropHint": "このウィンドウにファイルをドラッグして追加することもできます。",
   "keepAwakeReason": "TotalDrop がファイルを送受信しています",
@@ -127,7 +120,6 @@
   "back": "戻る",
   "codeSuggestions": "候補",
   "progressPercent": "{percent}%",
-
   "editUndo": "元に戻す",
   "editRedo": "やり直す",
   "editCut": "切り取り",
@@ -135,7 +127,6 @@
   "editPaste": "貼り付け",
   "editDelete": "削除",
   "editSelectAll": "すべて選択",
-
   "transferNoticeChannel": "転送",
   "transferNoticeSending": "TotalDrop で送信中",
   "transferNoticeReceiving": "TotalDrop で受信中",
@@ -209,5 +200,16 @@
   "settingsShortcutChange": "ショートカットを変更",
   "settingsShortcutManual": "このデスクトップではここからアプリのショートカットを設定できません。デスクトップまたはウィンドウマネージャーの設定でキーを次のコマンドに割り当ててください：",
   "settingsShortcutSet": "ショートカットを設定",
-  "settingsShortcutUnset": "未設定"
+  "settingsShortcutUnset": "未設定",
+  "quitTotalDrop": "TotalDrop を終了",
+  "chooseFolder": "フォルダを選択",
+  "settingsRelayServer": "リレーサーバー",
+  "settingsStunServer": "STUN サーバー",
+  "launchAtLogin": "ログイン時に開く",
+  "launchAtLoginHint": "サインイン時に TotalDrop を自動的に開きます。",
+  "launchAtLoginNeedsApproval": "サインイン時に起動するには、システム設定 > ログイン項目で TotalDrop を許可してください。",
+  "openLoginItemsSettings": "ログイン項目を開く",
+  "sendSharedTextKept": "入力済みのテキストはそのままです。共有されたテキストは使われていません。",
+  "macosServiceSendText": "TotalDrop でテキストを送信",
+  "macosLocalNetworkUsage": "TotalDrop はリレーを介さずに近くのデバイス間で暗号化ファイルを直接送信するためにローカルネットワークを使用します。"
 }

@@ -7,7 +7,6 @@
   "homeReceiveBody": "Zadejte kód a uložte soubory",
   "homeFooter": "Koncové šifrování. Žádný účet, e-mail ani telefonní číslo.",
   "settings": "Nastavení",
-
   "sendTitle": "Odeslat soubory",
   "sendAddFiles": "Přidat soubory",
   "sendEmpty": "Zatím nic nevybráno",
@@ -31,7 +30,6 @@
   "sendDoneBody": "{count, plural, one{Soubor dorazil v pořádku.} few{Všechny {count} soubory dorazily v pořádku.} many{Všech {count} souboru dorazilo v pořádku.} other{Všech {count} souborů dorazilo v pořádku.}}",
   "sendSomeFailed": "{count, plural, one{Jeden soubor nedorazil v pořádku a byl zahozen.} few{{count} soubory nedorazily v pořádku a byly zahozeny.} many{{count} souboru nedorazilo v pořádku a bylo zahozeno.} other{{count} souborů nedorazilo v pořádku a bylo zahozeno.}}",
   "itemsAndSize": "{count, plural, one{{count} položka} few{{count} položky} many{{count} položky} other{{count} položek}} · {size}",
-
   "receiveTitle": "Přijmout soubory",
   "receiveCodeLabel": "Kód",
   "receiveCodeHint": "7-harbor-rocket",
@@ -49,7 +47,6 @@
   "receiveDeclined": "Soubory jste odmítli.",
   "receiveReceiving": "Přijímání",
   "receiveDone": "Přijato a ověřeno",
-
   "verificationTitle": "Ověřovací slova",
   "verificationHint": "Druhá osoba vidí stejná čtyři slova. Pokud se liší, přestaňte.",
   "sameNetworkNote": "Funguje přes internet. Když se zařízení nemohou spojit přímo, šifrovaný přenos jde přes zprostředkující server, který ho nemůže přečíst.",
@@ -61,7 +58,6 @@
   "keepGoing": "Pokračovat",
   "stop": "Zastavit",
   "moreInfo": "Podrobnosti",
-
   "errorWrongCode": "Kód nesouhlasil. Byl chybně zadán, nebo se někdo pokusil přenos zachytit. Nic nebylo odesláno. Začněte znovu s novým kódem.",
   "errorPeerLeft": "Druhá strana odešla před dokončením přenosu.",
   "errorDeclined": "Příjemce soubory odmítl.",
@@ -88,7 +84,6 @@
   "causeReadOnly": "Složka je na disku, na který nelze zapisovat.",
   "causeFileChanged": "Soubor se během odesílání změnil. Až bude uložený, pošlete ho znovu.",
   "technicalDetail": "Technická zpráva v angličtině, kterou přiložte při hlášení problému:",
-
   "settingsServer": "Server pro navázání spojení",
   "settingsServerHelp": "Pomáhá dvěma zařízením se stejným kódem najít se navzájem. Nikdy nevidí vaše soubory ani klíče.",
   "settingsServerReset": "Použít výchozí",
@@ -104,7 +99,6 @@
   "privacyModeConfirmBody": "Přenosy budou pomalejší, protože nic nepůjde přímo mezi zařízeními. Server pro navázání spojení a zprostředkující server stále vidí vaši IP adresu; vaše soubory ani klíče nikdy nevidí.",
   "privacyModeTurnOn": "Zapnout",
   "settingsVersion": "Verze {version}",
-
   "sizeBytes": "{value} B",
   "sizeKB": "{value} kB",
   "sizeMB": "{value} MB",
@@ -113,7 +107,6 @@
   "sizePB": "{value} PB",
   "draftTranslation": "Tento překlad se kontroluje. Pomozte ho vylepšit na GitHubu.",
   "settingsWordsEnglish": "Kódy a ověřovací slova jsou v každém jazyce v angličtině, aby dvě zařízení v různých jazycích zobrazovala stejná slova.",
-
   "sendDropHere": "Přetáhněte soubory sem",
   "sendDropHint": "Soubory můžete také přetáhnout do tohoto okna.",
   "keepAwakeReason": "TotalDrop odesílá nebo přijímá soubory",
@@ -127,7 +120,6 @@
   "back": "Zpět",
   "codeSuggestions": "Návrhy",
   "progressPercent": "{percent} %",
-
   "editUndo": "Zpět",
   "editRedo": "Znovu",
   "editCut": "Vyjmout",
@@ -135,7 +127,6 @@
   "editPaste": "Vložit",
   "editDelete": "Smazat",
   "editSelectAll": "Vybrat vše",
-
   "transferNoticeChannel": "Přenosy",
   "transferNoticeSending": "Odesílání přes TotalDrop",
   "transferNoticeReceiving": "Příjem přes TotalDrop",
@@ -209,5 +200,16 @@
   "settingsShortcutChange": "Změnit zkratku",
   "settingsShortcutManual": "Toto prostředí nenastavuje zkratky aplikací odtud. Přiřaďte klávesu v nastavení prostředí nebo správce oken příkazu:",
   "settingsShortcutSet": "Nastavit zkratku",
-  "settingsShortcutUnset": "Nenastaveno"
+  "settingsShortcutUnset": "Nenastaveno",
+  "quitTotalDrop": "Ukončit TotalDrop",
+  "chooseFolder": "Vybrat složku",
+  "settingsRelayServer": "Zprostředkující server",
+  "settingsStunServer": "Server STUN",
+  "launchAtLogin": "Spustit při přihlášení",
+  "launchAtLoginHint": "Při přihlášení automaticky otevřít TotalDrop.",
+  "launchAtLoginNeedsApproval": "Chcete-li spouštět TotalDrop při přihlášení, povolte jej v Nastavení systému > Přihlášení.",
+  "openLoginItemsSettings": "Otevřít Přihlášení",
+  "sendSharedTextKept": "Již napsaný text zůstal zachován; sdílený text nebyl použit.",
+  "macosServiceSendText": "Poslat text pomocí TotalDrop",
+  "macosLocalNetworkUsage": "TotalDrop používá vaši místní síť k přímému odesílání šifrovaných souborů mezi blízkými zařízeními bez použití relé."
 }

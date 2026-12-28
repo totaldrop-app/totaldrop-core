@@ -7,7 +7,6 @@
   "homeReceiveBody": "Anna koodi ja tallenna tiedostot",
   "homeFooter": "Päästä päähän salattu. Ei tiliä, ei sähköpostia, ei puhelinnumeroa.",
   "settings": "Asetukset",
-
   "sendTitle": "Lähetä tiedostoja",
   "sendAddFiles": "Lisää tiedostoja",
   "sendEmpty": "Mitään ei ole vielä valittu",
@@ -31,7 +30,6 @@
   "sendDoneBody": "{count, plural, =1{Tiedosto saapui ehjänä.} other{Kaikki {count} tiedostoa saapuivat ehjinä.}}",
   "sendSomeFailed": "{count, plural, =1{Yksi tiedosto ei saapunut ehjänä, ja se hylättiin.} other{{count} tiedostoa ei saapunut ehjinä, ja ne hylättiin.}}",
   "itemsAndSize": "{count, plural, one{{count} kohde} other{{count} kohdetta}} · {size}",
-
   "receiveTitle": "Vastaanota tiedostoja",
   "receiveCodeLabel": "Koodi",
   "receiveCodeHint": "7-harbor-rocket",
@@ -49,7 +47,6 @@
   "receiveDeclined": "Hylkäsit tiedostot.",
   "receiveReceiving": "Vastaanotetaan",
   "receiveDone": "Vastaanotettu ja tarkistettu",
-
   "verificationTitle": "Tarkistussanat",
   "verificationHint": "Toinen henkilö näkee samat neljä sanaa. Jos ne eroavat, keskeytä.",
   "sameNetworkNote": "Toimii internetin yli. Kun laitteet eivät tavoita toisiaan suoraan, salattu siirto kulkee välityspalvelimen kautta, joka ei voi lukea sitä.",
@@ -61,7 +58,6 @@
   "keepGoing": "Jatka",
   "stop": "Lopeta",
   "moreInfo": "Lisätiedot",
-
   "errorWrongCode": "Koodi ei täsmännyt. Se kirjoitettiin väärin, tai joku yritti kaapata siirron. Mitään ei lähetetty. Aloita alusta uudella koodilla.",
   "errorPeerLeft": "Toinen osapuoli poistui ennen kuin siirto valmistui.",
   "errorDeclined": "Vastaanottaja hylkäsi tiedostot.",
@@ -88,7 +84,6 @@
   "causeReadOnly": "Kansio on levyllä, jolle ei voi kirjoittaa.",
   "causeFileChanged": "Tiedosto muuttui lähetyksen aikana. Lähetä se uudelleen, kun se on tallennettu.",
   "technicalDetail": "Tekninen viesti englanniksi, liitettäväksi ongelmasta ilmoittaessa:",
-
   "settingsServer": "Kohtauspalvelin",
   "settingsServerHelp": "Auttaa kahta saman koodin laitetta löytämään toisensa. Se ei koskaan näe tiedostojasi tai avaimiasi.",
   "settingsServerReset": "Käytä oletusta",
@@ -104,7 +99,6 @@
   "privacyModeConfirmBody": "Siirrot hidastuvat, koska mikään ei kulje suoraan laitteiden välillä. Kohtauspalvelin ja välityspalvelin näkevät edelleen IP-osoitteesi; ne eivät koskaan näe tiedostojasi tai avaimiasi.",
   "privacyModeTurnOn": "Ota käyttöön",
   "settingsVersion": "Versio {version}",
-
   "sizeBytes": "{value} t",
   "sizeKB": "{value} kt",
   "sizeMB": "{value} Mt",
@@ -113,7 +107,6 @@
   "sizePB": "{value} Pt",
   "draftTranslation": "Tätä käännöstä tarkistetaan. Auta parantamaan sitä GitHubissa.",
   "settingsWordsEnglish": "Koodit ja tarkistussanat ovat aina englanniksi, jotta eri kielille asetetut laitteet näyttävät samat sanat.",
-
   "sendDropHere": "Pudota tiedostot tähän",
   "sendDropHint": "Voit myös vetää tiedostoja tähän ikkunaan.",
   "keepAwakeReason": "TotalDrop lähettää tai vastaanottaa tiedostoja",
@@ -127,7 +120,6 @@
   "back": "Takaisin",
   "codeSuggestions": "Ehdotukset",
   "progressPercent": "{percent} %",
-
   "editUndo": "Kumoa",
   "editRedo": "Tee uudelleen",
   "editCut": "Leikkaa",
@@ -135,7 +127,6 @@
   "editPaste": "Liitä",
   "editDelete": "Poista",
   "editSelectAll": "Valitse kaikki",
-
   "transferNoticeChannel": "Siirrot",
   "transferNoticeSending": "Lähetetään TotalDropilla",
   "transferNoticeReceiving": "Vastaanotetaan TotalDropilla",
@@ -209,5 +200,16 @@
   "settingsShortcutChange": "Vaihda pikanäppäin",
   "settingsShortcutManual": "Tämä työpöytä ei aseta sovellusten pikanäppäimiä täältä. Sido näppäin työpöydän tai ikkunointiohjelman asetuksissa komentoon:",
   "settingsShortcutSet": "Aseta pikanäppäin",
-  "settingsShortcutUnset": "Ei asetettu"
+  "settingsShortcutUnset": "Ei asetettu",
+  "quitTotalDrop": "Lopeta TotalDrop",
+  "chooseFolder": "Valitse kansio",
+  "settingsRelayServer": "Välityspalvelin",
+  "settingsStunServer": "STUN-palvelin",
+  "launchAtLogin": "Käynnistä kirjautuessa",
+  "launchAtLoginHint": "Avaa TotalDrop automaattisesti kirjautuessasi sisään.",
+  "launchAtLoginNeedsApproval": "Salli TotalDrop Järjestelmäasetukset > Kirjautumiskohteet -kohdassa, jotta se käynnistyy kirjautuessa.",
+  "openLoginItemsSettings": "Avaa kirjautumiskohteet",
+  "sendSharedTextKept": "Jo kirjoitettu teksti säilytettiin; jaettua tekstiä ei käytetty.",
+  "macosServiceSendText": "Lähetä teksti TotalDropilla",
+  "macosLocalNetworkUsage": "TotalDrop käyttää lähiverkkoasi salattujen tiedostojen lähettämiseen suoraan lähellä olevien laitteiden välillä ilman välityspalvelinta."
 }

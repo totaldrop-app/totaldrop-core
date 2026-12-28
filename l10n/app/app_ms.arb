@@ -7,7 +7,6 @@
   "homeReceiveBody": "Masukkan kod dan simpan fail",
   "homeFooter": "Disulitkan hujung ke hujung. Tiada akaun, e-mel atau nombor telefon.",
   "settings": "Tetapan",
-
   "sendTitle": "Hantar fail",
   "sendAddFiles": "Tambah fail",
   "sendEmpty": "Belum ada yang dipilih",
@@ -31,7 +30,6 @@
   "sendDoneBody": "{count, plural, =1{Fail tiba dengan sempurna.} other{Kesemua {count} fail tiba dengan sempurna.}}",
   "sendSomeFailed": "{count, plural, =1{Satu fail tidak tiba dengan sempurna dan telah dibuang.} other{{count} fail tidak tiba dengan sempurna dan telah dibuang.}}",
   "itemsAndSize": "{count} item · {size}",
-
   "receiveTitle": "Terima fail",
   "receiveCodeLabel": "Kod",
   "receiveCodeHint": "7-harbor-rocket",
@@ -49,7 +47,6 @@
   "receiveDeclined": "Anda telah menolak fail tersebut.",
   "receiveReceiving": "Menerima",
   "receiveDone": "Diterima dan disahkan",
-
   "verificationTitle": "Perkataan pengesahan",
   "verificationHint": "Pihak satu lagi melihat empat perkataan yang sama. Jika berbeza, berhenti.",
   "sameNetworkNote": "Berfungsi melalui internet. Apabila peranti tidak dapat berhubung secara terus, pemindahan yang disulitkan melalui pelayan geganti, yang tidak dapat membacanya.",
@@ -61,7 +58,6 @@
   "keepGoing": "Teruskan",
   "stop": "Hentikan",
   "moreInfo": "Butiran",
-
   "errorWrongCode": "Kod tidak sepadan. Kod tersalah taip, atau seseorang cuba memintas pemindahan. Tiada apa-apa yang dihantar. Mulakan semula dengan kod baharu.",
   "errorPeerLeft": "Pihak satu lagi keluar sebelum pemindahan selesai.",
   "errorDeclined": "Penerima menolak fail tersebut.",
@@ -88,7 +84,6 @@
   "causeReadOnly": "Folder berada pada cakera yang tidak boleh ditulis.",
   "causeFileChanged": "Satu fail berubah semasa dihantar. Hantar semula selepas fail disimpan.",
   "technicalDetail": "Mesej teknikal dalam bahasa Inggeris, untuk disertakan semasa melaporkan masalah:",
-
   "settingsServer": "Pelayan pertemuan",
   "settingsServerHelp": "Membantu dua peranti dengan kod yang sama mencari satu sama lain. Ia tidak pernah melihat fail atau kunci anda.",
   "settingsServerReset": "Guna lalai",
@@ -104,7 +99,6 @@
   "privacyModeConfirmBody": "Pemindahan akan menjadi lebih perlahan, kerana tiada apa-apa yang bergerak terus antara peranti. Pelayan pertemuan dan pelayan geganti masih melihat alamat IP anda; kedua-duanya tidak pernah melihat fail atau kunci anda.",
   "privacyModeTurnOn": "Hidupkan",
   "settingsVersion": "Versi {version}",
-
   "sizeBytes": "{value} B",
   "sizeKB": "{value} kB",
   "sizeMB": "{value} MB",
@@ -113,7 +107,6 @@
   "sizePB": "{value} PB",
   "draftTranslation": "Terjemahan ini sedang disemak. Bantu memperbaikinya di GitHub.",
   "settingsWordsEnglish": "Kod dan perkataan pengesahan sentiasa dalam bahasa Inggeris, supaya dua peranti dalam bahasa berbeza menunjukkan perkataan yang sama.",
-
   "sendDropHere": "Lepaskan fail di sini",
   "sendDropHint": "Anda juga boleh seret fail ke tetingkap ini.",
   "keepAwakeReason": "TotalDrop sedang menghantar atau menerima fail",
@@ -127,7 +120,6 @@
   "back": "Kembali",
   "codeSuggestions": "Cadangan",
   "progressPercent": "{percent}%",
-
   "editUndo": "Buat asal",
   "editRedo": "Buat semula",
   "editCut": "Potong",
@@ -135,7 +127,6 @@
   "editPaste": "Tampal",
   "editDelete": "Padam",
   "editSelectAll": "Pilih semua",
-
   "transferNoticeChannel": "Pemindahan",
   "transferNoticeSending": "Menghantar dengan TotalDrop",
   "transferNoticeReceiving": "Menerima dengan TotalDrop",
@@ -209,5 +200,16 @@
   "settingsShortcutChange": "Tukar pintasan",
   "settingsShortcutManual": "Desktop ini tidak menetapkan pintasan aplikasi dari sini. Ikat kekunci dalam tetapan desktop atau pengurus tetingkap anda kepada:",
   "settingsShortcutSet": "Tetapkan pintasan",
-  "settingsShortcutUnset": "Belum ditetapkan"
+  "settingsShortcutUnset": "Belum ditetapkan",
+  "quitTotalDrop": "Keluar dari TotalDrop",
+  "chooseFolder": "Pilih folder",
+  "settingsRelayServer": "Pelayan geganti",
+  "settingsStunServer": "Pelayan STUN",
+  "launchAtLogin": "Lancarkan semasa log masuk",
+  "launchAtLoginHint": "Buka TotalDrop secara automatik apabila anda log masuk.",
+  "launchAtLoginNeedsApproval": "Benarkan TotalDrop dalam Seting Sistem > Item Log Masuk supaya bermula semasa log masuk.",
+  "openLoginItemsSettings": "Buka Item Log Masuk",
+  "sendSharedTextKept": "Teks yang telah ditaip dikekalkan; teks yang dikongsi tidak digunakan.",
+  "macosServiceSendText": "Hantar teks dengan TotalDrop",
+  "macosLocalNetworkUsage": "TotalDrop menggunakan rangkaian setempat anda untuk menghantar fail disulitkan secara terus antara peranti berdekatan tanpa melalui geganti."
 }

@@ -7,7 +7,6 @@
   "homeReceiveBody": "코드를 입력하고 파일을 저장하세요",
   "homeFooter": "종단간 암호화. 계정도, 이메일도, 전화번호도 필요 없습니다.",
   "settings": "설정",
-
   "sendTitle": "파일 보내기",
   "sendAddFiles": "파일 추가",
   "sendEmpty": "아직 선택한 항목이 없습니다",
@@ -31,7 +30,6 @@
   "sendDoneBody": "{count, plural, =1{파일이 손상 없이 도착했습니다.} other{파일 {count}개가 모두 손상 없이 도착했습니다.}}",
   "sendSomeFailed": "{count, plural, =1{파일 1개가 온전히 도착하지 않아 삭제되었습니다.} other{파일 {count}개가 온전히 도착하지 않아 삭제되었습니다.}}",
   "itemsAndSize": "항목 {count}개 · {size}",
-
   "receiveTitle": "파일 받기",
   "receiveCodeLabel": "코드",
   "receiveCodeHint": "7-harbor-rocket",
@@ -49,7 +47,6 @@
   "receiveDeclined": "파일을 거절했습니다.",
   "receiveReceiving": "받는 중",
   "receiveDone": "수신 및 확인 완료",
-
   "verificationTitle": "확인 단어",
   "verificationHint": "상대방에게도 같은 네 단어가 표시됩니다. 다르면 중단하세요.",
   "sameNetworkNote": "인터넷을 통해 작동합니다. 기기끼리 직접 연결할 수 없으면 암호화된 전송은 릴레이를 거치며, 릴레이는 내용을 읽을 수 없습니다.",
@@ -61,7 +58,6 @@
   "keepGoing": "계속하기",
   "stop": "중단",
   "moreInfo": "자세히",
-
   "errorWrongCode": "코드가 일치하지 않습니다. 잘못 입력했거나 누군가 전송을 가로채려 했습니다. 아무것도 전송되지 않았습니다. 새 코드로 다시 시작하세요.",
   "errorPeerLeft": "전송이 끝나기 전에 상대방이 나갔습니다.",
   "errorDeclined": "받는 사람이 파일을 거절했습니다.",
@@ -88,7 +84,6 @@
   "causeReadOnly": "폴더가 쓸 수 없는 디스크에 있습니다.",
   "causeFileChanged": "보내는 중에 파일이 바뀌었습니다. 저장한 뒤 다시 보내세요.",
   "technicalDetail": "문제를 신고할 때 함께 보낼 영어 기술 메시지:",
-
   "settingsServer": "중개 서버",
   "settingsServerHelp": "같은 코드를 가진 두 기기가 서로를 찾도록 돕습니다. 파일이나 키는 절대 보지 않습니다.",
   "settingsServerReset": "기본값 사용",
@@ -104,7 +99,6 @@
   "privacyModeConfirmBody": "기기 간에 직접 전송되는 것이 없으므로 전송 속도가 느려집니다. 중개 서버와 릴레이는 여전히 IP 주소를 볼 수 있지만, 파일이나 키는 절대 볼 수 없습니다.",
   "privacyModeTurnOn": "켜기",
   "settingsVersion": "버전 {version}",
-
   "sizeBytes": "{value} B",
   "sizeKB": "{value} kB",
   "sizeMB": "{value} MB",
@@ -113,7 +107,6 @@
   "sizePB": "{value} PB",
   "draftTranslation": "이 번역은 검토 중입니다. GitHub에서 개선을 도와주세요.",
   "settingsWordsEnglish": "코드와 확인 단어는 어떤 언어에서도 영어로 표시됩니다. 언어가 다른 두 기기에서도 같은 단어가 보입니다.",
-
   "sendDropHere": "여기에 파일을 놓으세요",
   "sendDropHint": "이 창으로 파일을 끌어다 놓아도 됩니다.",
   "keepAwakeReason": "TotalDrop이 파일을 보내거나 받는 중입니다",
@@ -127,7 +120,6 @@
   "back": "뒤로",
   "codeSuggestions": "추천",
   "progressPercent": "{percent}%",
-
   "editUndo": "실행 취소",
   "editRedo": "다시 실행",
   "editCut": "잘라내기",
@@ -135,7 +127,6 @@
   "editPaste": "붙여넣기",
   "editDelete": "삭제",
   "editSelectAll": "모두 선택",
-
   "transferNoticeChannel": "전송",
   "transferNoticeSending": "TotalDrop으로 보내는 중",
   "transferNoticeReceiving": "TotalDrop으로 받는 중",
@@ -209,5 +200,16 @@
   "settingsShortcutChange": "단축키 변경",
   "settingsShortcutManual": "이 데스크톱에서는 여기서 앱 단축키를 설정할 수 없습니다. 데스크톱이나 창 관리자 설정에서 다음 명령에 키를 지정하세요:",
   "settingsShortcutSet": "단축키 설정",
-  "settingsShortcutUnset": "설정 안 됨"
+  "settingsShortcutUnset": "설정 안 됨",
+  "quitTotalDrop": "TotalDrop 종료",
+  "chooseFolder": "폴더 선택",
+  "settingsRelayServer": "릴레이 서버",
+  "settingsStunServer": "STUN 서버",
+  "launchAtLogin": "로그인 시 열기",
+  "launchAtLoginHint": "로그인할 때 TotalDrop을 자동으로 엽니다.",
+  "launchAtLoginNeedsApproval": "로그인 시 시작하려면 시스템 설정 > 로그인 항목에서 TotalDrop을 허용하세요.",
+  "openLoginItemsSettings": "로그인 항목 열기",
+  "sendSharedTextKept": "이미 입력한 텍스트가 유지됩니다. 공유된 텍스트는 사용되지 않았습니다.",
+  "macosServiceSendText": "TotalDrop으로 텍스트 보내기",
+  "macosLocalNetworkUsage": "TotalDrop은 릴레이를 거치지 않고 가까운 기기 간에 암호화된 파일을 직접 전송하기 위해 로컬 네트워크를 사용합니다."
 }

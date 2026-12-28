@@ -7,7 +7,6 @@
   "homeReceiveBody": "Inserisci un codice e salva i file",
   "homeFooter": "Crittografia end-to-end. Nessun account, nessuna email, nessun numero di telefono.",
   "settings": "Impostazioni",
-
   "sendTitle": "Invia file",
   "sendAddFiles": "Aggiungi file",
   "sendEmpty": "Ancora nessuna selezione",
@@ -31,7 +30,6 @@
   "sendDoneBody": "{count, plural, =1{Il file è arrivato integro.} many{Tutti i {count} di file sono arrivati integri.} other{Tutti i {count} file sono arrivati integri.}}",
   "sendSomeFailed": "{count, plural, =1{Un file non è arrivato integro ed è stato scartato.} many{{count} di file non sono arrivati integri e sono stati scartati.} other{{count} file non sono arrivati integri e sono stati scartati.}}",
   "itemsAndSize": "{count, plural, one{{count} elemento} many{{count} di elementi} other{{count} elementi}} · {size}",
-
   "receiveTitle": "Ricevi file",
   "receiveCodeLabel": "Codice",
   "receiveCodeHint": "7-harbor-rocket",
@@ -49,7 +47,6 @@
   "receiveDeclined": "Hai rifiutato i file.",
   "receiveReceiving": "Ricezione in corso",
   "receiveDone": "Ricevuto e verificato",
-
   "verificationTitle": "Parole di verifica",
   "verificationHint": "L'altra persona vede le stesse quattro parole. Se sono diverse, interrompi.",
   "sameNetworkNote": "Funziona via internet. Quando i dispositivi non riescono a raggiungersi direttamente, il trasferimento crittografato passa dal server di inoltro, che non può leggerlo.",
@@ -61,7 +58,6 @@
   "keepGoing": "Continua",
   "stop": "Interrompi",
   "moreInfo": "Dettagli",
-
   "errorWrongCode": "Il codice non corrispondeva. È stato digitato male, oppure qualcuno ha cercato di intercettare il trasferimento. Non è stato inviato nulla. Ricomincia con un nuovo codice.",
   "errorPeerLeft": "L'altra parte se n'è andata prima della fine del trasferimento.",
   "errorDeclined": "Il destinatario ha rifiutato i file.",
@@ -88,7 +84,6 @@
   "causeReadOnly": "La cartella si trova su un disco in cui non si può scrivere.",
   "causeFileChanged": "Un file è cambiato durante l'invio. Invialo di nuovo dopo averlo salvato.",
   "technicalDetail": "Messaggio tecnico in inglese, da allegare quando segnali un problema:",
-
   "settingsServer": "Server di incontro",
   "settingsServerHelp": "Aiuta due dispositivi con lo stesso codice a trovarsi. Non vede mai i tuoi file né le tue chiavi.",
   "settingsServerReset": "Usa quello predefinito",
@@ -104,7 +99,6 @@
   "privacyModeConfirmBody": "I trasferimenti saranno più lenti, perché niente passa direttamente tra i dispositivi. Il server di incontro e il server di inoltro vedono comunque il tuo indirizzo IP; non vedono mai i tuoi file né le tue chiavi.",
   "privacyModeTurnOn": "Attiva",
   "settingsVersion": "Versione {version}",
-
   "sizeBytes": "{value} B",
   "sizeKB": "{value} kB",
   "sizeMB": "{value} MB",
@@ -113,7 +107,6 @@
   "sizePB": "{value} PB",
   "draftTranslation": "Questa traduzione è in fase di revisione. Aiuta a migliorarla su GitHub.",
   "settingsWordsEnglish": "I codici e le parole di verifica restano in inglese in ogni lingua, così due dispositivi impostati su lingue diverse mostrano le stesse parole.",
-
   "sendDropHere": "Rilascia i file qui",
   "sendDropHint": "Puoi anche trascinare i file su questa finestra.",
   "keepAwakeReason": "TotalDrop sta inviando o ricevendo file",
@@ -127,7 +120,6 @@
   "back": "Indietro",
   "codeSuggestions": "Suggerimenti",
   "progressPercent": "{percent}%",
-
   "editUndo": "Annulla",
   "editRedo": "Ripeti",
   "editCut": "Taglia",
@@ -135,7 +127,6 @@
   "editPaste": "Incolla",
   "editDelete": "Elimina",
   "editSelectAll": "Seleziona tutto",
-
   "transferNoticeChannel": "Trasferimenti",
   "transferNoticeSending": "Invio con TotalDrop",
   "transferNoticeReceiving": "Ricezione con TotalDrop",
@@ -209,5 +200,16 @@
   "settingsShortcutChange": "Cambia scorciatoia",
   "settingsShortcutManual": "Questo desktop non imposta da qui le scorciatoie delle applicazioni. Associa un tasto nelle impostazioni del desktop o del gestore di finestre a:",
   "settingsShortcutSet": "Imposta scorciatoia",
-  "settingsShortcutUnset": "Non impostata"
+  "settingsShortcutUnset": "Non impostata",
+  "quitTotalDrop": "Esci da TotalDrop",
+  "chooseFolder": "Scegli cartella",
+  "settingsRelayServer": "Server di inoltro",
+  "settingsStunServer": "Server STUN",
+  "launchAtLogin": "Avvia al login",
+  "launchAtLoginHint": "Apri automaticamente TotalDrop all'accesso.",
+  "launchAtLoginNeedsApproval": "Consenti TotalDrop in Impostazioni di Sistema > Elementi login per avviarlo all'accesso.",
+  "openLoginItemsSettings": "Apri Elementi login",
+  "sendSharedTextKept": "Il testo già scritto viene mantenuto; il testo condiviso non è stato usato.",
+  "macosServiceSendText": "Invia testo con TotalDrop",
+  "macosLocalNetworkUsage": "TotalDrop usa la tua rete locale per inviare file crittografati direttamente tra dispositivi vicini senza passare da un relay."
 }

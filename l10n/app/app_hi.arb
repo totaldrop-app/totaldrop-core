@@ -7,7 +7,6 @@
   "homeReceiveBody": "कोड डालें और फ़ाइलें सहेजें",
   "homeFooter": "एंड-टू-एंड एन्क्रिप्टेड। न खाता, न ईमेल, न फ़ोन नंबर।",
   "settings": "सेटिंग",
-
   "sendTitle": "फ़ाइलें भेजें",
   "sendAddFiles": "फ़ाइलें जोड़ें",
   "sendEmpty": "अभी कुछ नहीं चुना गया",
@@ -31,7 +30,6 @@
   "sendDoneBody": "{count, plural, =1{फ़ाइल सही-सलामत पहुँच गई।} other{सभी {count} फ़ाइलें सही-सलामत पहुँच गईं।}}",
   "sendSomeFailed": "{count, plural, =1{एक फ़ाइल सही-सलामत नहीं पहुँची और हटा दी गई।} other{{count} फ़ाइलें सही-सलामत नहीं पहुँचीं और हटा दी गईं।}}",
   "itemsAndSize": "{count, plural, one{{count} आइटम} other{{count} आइटम}} · {size}",
-
   "receiveTitle": "फ़ाइलें प्राप्त करें",
   "receiveCodeLabel": "कोड",
   "receiveCodeHint": "7-harbor-rocket",
@@ -49,7 +47,6 @@
   "receiveDeclined": "आपने फ़ाइलें अस्वीकार कर दीं।",
   "receiveReceiving": "प्राप्त हो रहा है",
   "receiveDone": "प्राप्त हुआ और सत्यापित हुआ",
-
   "verificationTitle": "सत्यापन शब्द",
   "verificationHint": "दूसरे व्यक्ति को भी यही चार शब्द दिखते हैं। अगर वे अलग हैं, तो रुक जाएँ।",
   "sameNetworkNote": "इंटरनेट पर काम करता है। जब डिवाइस सीधे एक-दूसरे तक नहीं पहुँच पाते, तो एन्क्रिप्टेड ट्रांसफ़र रिले सर्वर से होकर जाता है, जो उसे पढ़ नहीं सकता।",
@@ -61,7 +58,6 @@
   "keepGoing": "जारी रखें",
   "stop": "रोकें",
   "moreInfo": "विवरण",
-
   "errorWrongCode": "कोड मेल नहीं खाया। या तो यह गलत टाइप हुआ, या किसी ने ट्रांसफ़र को बीच में पकड़ने की कोशिश की। कुछ भी नहीं भेजा गया। नए कोड के साथ फिर से शुरू करें।",
   "errorPeerLeft": "ट्रांसफ़र पूरा होने से पहले दूसरी तरफ़ वाला चला गया।",
   "errorDeclined": "पाने वाले ने फ़ाइलें अस्वीकार कर दीं।",
@@ -88,7 +84,6 @@
   "causeReadOnly": "फ़ोल्डर ऐसी डिस्क पर है जिस पर लिखा नहीं जा सकता।",
   "causeFileChanged": "भेजते समय एक फ़ाइल बदल गई। सेव होने के बाद उसे फिर से भेजें।",
   "technicalDetail": "अंग्रेज़ी में तकनीकी संदेश, समस्या की रिपोर्ट करते समय जोड़ने के लिए:",
-
   "settingsServer": "संपर्क सर्वर",
   "settingsServerHelp": "एक ही कोड वाले दो डिवाइस को एक-दूसरे को ढूँढने में मदद करता है। यह आपकी फ़ाइलें या कुंजियाँ कभी नहीं देखता।",
   "settingsServerReset": "डिफ़ॉल्ट इस्तेमाल करें",
@@ -104,7 +99,6 @@
   "privacyModeConfirmBody": "ट्रांसफ़र धीमे होंगे, क्योंकि डिवाइस के बीच कुछ भी सीधे नहीं जाता। संपर्क सर्वर और रिले सर्वर फिर भी आपका IP पता देखते हैं; वे आपकी फ़ाइलें या कुंजियाँ कभी नहीं देखते।",
   "privacyModeTurnOn": "चालू करें",
   "settingsVersion": "वर्शन {version}",
-
   "sizeBytes": "{value} B",
   "sizeKB": "{value} kB",
   "sizeMB": "{value} MB",
@@ -113,7 +107,6 @@
   "sizePB": "{value} PB",
   "draftTranslation": "इस अनुवाद की समीक्षा हो रही है। GitHub पर इसे बेहतर बनाने में मदद करें।",
   "settingsWordsEnglish": "कोड और सत्यापन शब्द हर भाषा में अंग्रेज़ी में रहते हैं, ताकि अलग-अलग भाषाओं वाले दो डिवाइस एक जैसे शब्द दिखाएँ।",
-
   "sendDropHere": "फ़ाइलें यहाँ छोड़ें",
   "sendDropHint": "आप फ़ाइलों को इस विंडो पर खींचकर भी ला सकते हैं।",
   "keepAwakeReason": "TotalDrop फ़ाइलें भेज या पा रहा है",
@@ -127,7 +120,6 @@
   "back": "वापस",
   "codeSuggestions": "सुझाव",
   "progressPercent": "{percent}%",
-
   "editUndo": "पूर्ववत करें",
   "editRedo": "फिर से करें",
   "editCut": "काटें",
@@ -135,7 +127,6 @@
   "editPaste": "चिपकाएँ",
   "editDelete": "हटाएँ",
   "editSelectAll": "सभी चुनें",
-
   "transferNoticeChannel": "स्थानांतरण",
   "transferNoticeSending": "TotalDrop से भेजा जा रहा है",
   "transferNoticeReceiving": "TotalDrop से प्राप्त किया जा रहा है",
@@ -209,5 +200,16 @@
   "settingsShortcutChange": "शॉर्टकट बदलें",
   "settingsShortcutManual": "यह डेस्कटॉप यहाँ से ऐप शॉर्टकट सेट नहीं करता। अपने डेस्कटॉप या विंडो मैनेजर की सेटिंग में इस कमांड के लिए कोई कुंजी जोड़ें:",
   "settingsShortcutSet": "शॉर्टकट सेट करें",
-  "settingsShortcutUnset": "सेट नहीं है"
+  "settingsShortcutUnset": "सेट नहीं है",
+  "quitTotalDrop": "TotalDrop बंद करें",
+  "chooseFolder": "फ़ोल्डर चुनें",
+  "settingsRelayServer": "रिले सर्वर",
+  "settingsStunServer": "STUN सर्वर",
+  "launchAtLogin": "लॉग इन पर चलाएँ",
+  "launchAtLoginHint": "साइन इन करने पर TotalDrop अपने आप खोलें।",
+  "launchAtLoginNeedsApproval": "साइन इन पर शुरू होने के लिए सिस्टम सेटिंग > लॉगइन आइटम में TotalDrop को अनुमति दें।",
+  "openLoginItemsSettings": "लॉगिन आइटम खोलें",
+  "sendSharedTextKept": "पहले से लिखा गया टेक्स्ट सुरक्षित रखा गया है; साझा किया गया टेक्स्ट उपयोग नहीं किया गया।",
+  "macosServiceSendText": "TotalDrop से टेक्स्ट भेजें",
+  "macosLocalNetworkUsage": "रिले के बिना पास के डिवाइसों के बीच सीधे एन्क्रिप्ट की गई फ़ाइलें भेजने के लिए TotalDrop आपके स्थानीय नेटवर्क का उपयोग करता है।"
 }
