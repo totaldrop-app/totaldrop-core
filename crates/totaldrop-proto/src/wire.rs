@@ -854,8 +854,9 @@ fn decode_wanted_pair(dec: &mut Decoder<'_>) -> Result<(u64, Vec<u8>), WireError
 }
 
 /// A 32-byte wire key (`content_key` in [`Control::Offer`]) that zeroizes on
-/// drop and redacts its bytes in [`core::fmt::Debug`] output (#767).
-#[derive(Clone, PartialEq, Eq)]
+/// drop, compares in constant time, and redacts its bytes in
+/// [`core::fmt::Debug`] output (#767).
+#[derive(Clone, Eq)]
 pub struct WireKey([u8; 32]);
 
 impl WireKey {
@@ -904,9 +905,17 @@ impl AsRef<[u8]> for WireKey {
     }
 }
 
+impl PartialEq for WireKey {
+    fn eq(&self, other: &Self) -> bool {
+        use subtle::ConstantTimeEq as _;
+        bool::from(self.0.ct_eq(&other.0))
+    }
+}
+
 impl PartialEq<[u8; 32]> for WireKey {
     fn eq(&self, other: &[u8; 32]) -> bool {
-        self.0 == *other
+        use subtle::ConstantTimeEq as _;
+        bool::from(self.0.ct_eq(other))
     }
 }
 
@@ -2770,7 +2779,10 @@ mod tests {
 
         let key = WireKey::new([0x5au8; 32]);
         assert_eq!(format!("{key:?}"), "WireKey(..)");
-        assert_eq!(key.as_ref(), &[0x5au8; 32]);
+        assert_eq!(key, WireKey::new([0x5au8; 32]));
+        assert_ne!(key, WireKey::new([0x5bu8; 32]));
         assert_eq!(key, [0x5au8; 32]);
+        assert_ne!(key, [0x5bu8; 32]);
+        assert_eq!(key.as_ref(), &[0x5au8; 32]);
     }
 }

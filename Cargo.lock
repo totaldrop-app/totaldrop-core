@@ -1761,6 +1761,8 @@ name = "totaldrop-core"
 version = "0.2.0-beta.6"
 dependencies = [
  "blake3",
+ "chacha20poly1305",
+ "curve25519-dalek",
  "fs4",
  "futures-util",
  "getrandom 0.4.3",
@@ -1817,6 +1819,7 @@ dependencies = [
  "bip39",
  "ciborium",
  "getrandom 0.4.3",
+ "subtle",
  "unicode-normalization",
  "url",
  "zeroize",

@@ -5,10 +5,15 @@
 //! Noise XXpsk3 with the PSK from CPace, then the ML-KEM-768 hybrid step,
 //! then key confirmation under the new keys.
 
+use chacha20poly1305::aead::AeadInOut as _;
+use chacha20poly1305::{ChaCha20Poly1305, KeyInit as _};
+use curve25519_dalek::montgomery::MontgomeryPoint;
+use snow::resolvers::{CryptoResolver, DefaultResolver};
+use snow::types::{Cipher, Dh, Hash, Random};
 use totaldrop_crypto::channel::{MAX_SESSION_MESSAGE, Opener, Sealer, session, session_keys};
 use totaldrop_crypto::identity::{DeviceKeys, kem_encapsulate};
 use totaldrop_proto::wire::{Certificate, Control, MAX_FRAME};
-use zeroize::{Zeroize, Zeroizing};
+use zeroize::{Zeroize, ZeroizeOnDrop, Zeroizing};
 
 use crate::error::{Error, Result};
 use crate::framing::{expect_frame, write_frame};
@@ -17,6 +22,316 @@ const NOISE_XXPSK3: &str = "Noise_XXpsk3_25519_ChaChaPoly_BLAKE2b";
 const NOISE_MAX: usize = 65535;
 /// Hard ceiling for the post-QUIC Noise + ML-KEM + key confirmation handshake (#767).
 const HANDSHAKE_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(30);
+
+const NOISE_TAG_LEN: usize = 16;
+const NOISE_KEY_LEN: usize = 32;
+const NOISE_MAX_HASH_LEN: usize = 64;
+const NOISE_MAX_BLOCK_LEN: usize = 128;
+
+/// Custom `snow` resolver whose DH private keys, AEAD keys, and HMAC/HKDF
+/// intermediate buffers are scrubbed on overwrite and drop.
+struct ZeroizingNoiseResolver;
+
+impl CryptoResolver for ZeroizingNoiseResolver {
+    fn resolve_rng(&self) -> Option<Box<dyn Random>> {
+        DefaultResolver.resolve_rng()
+    }
+
+    fn resolve_dh(&self, choice: &snow::params::DHChoice) -> Option<Box<dyn Dh>> {
+        match *choice {
+            snow::params::DHChoice::Curve25519 => Some(Box::<ZeroizingDh25519>::default()),
+            _ => None,
+        }
+    }
+
+    fn resolve_hash(&self, choice: &snow::params::HashChoice) -> Option<Box<dyn Hash>> {
+        DefaultResolver
+            .resolve_hash(choice)
+            .map(|inner| Box::new(ZeroizingHashWrapper(inner)) as Box<dyn Hash>)
+    }
+
+    fn resolve_cipher(&self, choice: &snow::params::CipherChoice) -> Option<Box<dyn Cipher>> {
+        match *choice {
+            snow::params::CipherChoice::ChaChaPoly => Some(Box::<ZeroizingChaChaPoly>::default()),
+            _ => None,
+        }
+    }
+}
+
+#[derive(Default, Zeroize, ZeroizeOnDrop)]
+struct ZeroizingDh25519 {
+    privkey: [u8; 32],
+    #[zeroize(skip)]
+    pubkey: [u8; 32],
+}
+
+impl ZeroizingDh25519 {
+    fn derive_pubkey(&mut self) {
+        self.pubkey = MontgomeryPoint::mul_base_clamped(self.privkey).to_bytes();
+    }
+}
+
+impl Dh for ZeroizingDh25519 {
+    fn name(&self) -> &'static str {
+        "25519"
+    }
+
+    fn pub_len(&self) -> usize {
+        32
+    }
+
+    fn priv_len(&self) -> usize {
+        32
+    }
+
+    fn set(&mut self, privkey: &[u8]) {
+        self.privkey.zeroize();
+        let copy_len = privkey.len().min(self.privkey.len());
+        if let (Some(dst), Some(src)) = (self.privkey.get_mut(..copy_len), privkey.get(..copy_len))
+        {
+            dst.copy_from_slice(src);
+        }
+        self.derive_pubkey();
+    }
+
+    fn generate(&mut self, rng: &mut dyn Random) -> core::result::Result<(), snow::Error> {
+        let mut bytes = Zeroizing::new([0u8; 32]);
+        rng.try_fill_bytes(&mut *bytes)?;
+        self.privkey.zeroize();
+        self.privkey.copy_from_slice(&*bytes);
+        self.derive_pubkey();
+        Ok(())
+    }
+
+    fn pubkey(&self) -> &[u8] {
+        &self.pubkey
+    }
+
+    fn privkey(&self) -> &[u8] {
+        &self.privkey
+    }
+
+    fn dh(&self, pubkey: &[u8], out: &mut [u8]) -> core::result::Result<(), snow::Error> {
+        let peer_bytes: [u8; 32] = pubkey
+            .get(..32)
+            .and_then(|s| s.try_into().ok())
+            .ok_or(snow::Error::Dh)?;
+        let dst = out.get_mut(..32).ok_or(snow::Error::Dh)?;
+        let mut result = MontgomeryPoint(peer_bytes)
+            .mul_clamped(self.privkey)
+            .to_bytes();
+        dst.copy_from_slice(&result);
+        result.zeroize();
+        Ok(())
+    }
+}
+
+#[derive(Default, Zeroize, ZeroizeOnDrop)]
+struct ZeroizingChaChaPoly {
+    key: [u8; NOISE_KEY_LEN],
+}
+
+impl Cipher for ZeroizingChaChaPoly {
+    fn name(&self) -> &'static str {
+        "ChaChaPoly"
+    }
+
+    fn set(&mut self, key: &[u8; NOISE_KEY_LEN]) {
+        self.key.zeroize();
+        self.key.copy_from_slice(key);
+    }
+
+    fn encrypt(&self, nonce: u64, authtext: &[u8], plaintext: &[u8], out: &mut [u8]) -> usize {
+        let mut nonce_bytes = [0u8; 12];
+        if let Some(dst) = nonce_bytes.get_mut(4..) {
+            dst.copy_from_slice(&nonce.to_le_bytes());
+        }
+        let msg_len = plaintext.len();
+        let Some(total_len) = msg_len.checked_add(NOISE_TAG_LEN) else {
+            return 0;
+        };
+        let Some(buf) = out.get_mut(..total_len) else {
+            return 0;
+        };
+        let (msg_out, tag_out) = buf.split_at_mut(msg_len);
+        msg_out.copy_from_slice(plaintext);
+        let aead = ChaCha20Poly1305::new((&self.key).into());
+        let Ok(tag) = aead.encrypt_inout_detached(&nonce_bytes.into(), authtext, msg_out.into())
+        else {
+            msg_out.zeroize();
+            return 0;
+        };
+        tag_out.copy_from_slice(tag.as_slice());
+        total_len
+    }
+
+    fn decrypt(
+        &self,
+        nonce: u64,
+        authtext: &[u8],
+        ciphertext: &[u8],
+        out: &mut [u8],
+    ) -> core::result::Result<usize, snow::Error> {
+        let mut nonce_bytes = [0u8; 12];
+        if let Some(dst) = nonce_bytes.get_mut(4..) {
+            dst.copy_from_slice(&nonce.to_le_bytes());
+        }
+        let (message, tag) = ciphertext
+            .split_last_chunk::<NOISE_TAG_LEN>()
+            .ok_or(snow::Error::Decrypt)?;
+        let msg_len = message.len();
+        let msg_out = out.get_mut(..msg_len).ok_or(snow::Error::Decrypt)?;
+        msg_out.copy_from_slice(message);
+        let aead = ChaCha20Poly1305::new((&self.key).into());
+        if aead
+            .decrypt_inout_detached(&nonce_bytes.into(), authtext, msg_out.into(), tag.into())
+            .is_err()
+        {
+            msg_out.zeroize();
+            return Err(snow::Error::Decrypt);
+        }
+        Ok(msg_len)
+    }
+
+    fn rekey(&mut self) {
+        let mut ciphertext = Zeroizing::new([0u8; NOISE_KEY_LEN + NOISE_TAG_LEN]);
+        let zeros = [0u8; NOISE_KEY_LEN];
+        let written = self.encrypt(u64::MAX, &[], &zeros, &mut *ciphertext);
+        if written == ciphertext.len()
+            && let Some(new_key) = ciphertext.get(..NOISE_KEY_LEN)
+        {
+            self.key.zeroize();
+            self.key.copy_from_slice(new_key);
+        }
+    }
+}
+
+struct ZeroizingHashWrapper(Box<dyn Hash>);
+
+impl Drop for ZeroizingHashWrapper {
+    fn drop(&mut self) {
+        self.0.reset();
+    }
+}
+
+impl Hash for ZeroizingHashWrapper {
+    fn name(&self) -> &'static str {
+        self.0.name()
+    }
+
+    fn block_len(&self) -> usize {
+        self.0.block_len()
+    }
+
+    fn hash_len(&self) -> usize {
+        self.0.hash_len()
+    }
+
+    fn reset(&mut self) {
+        self.0.reset();
+    }
+
+    fn input(&mut self, data: &[u8]) {
+        self.0.input(data);
+    }
+
+    fn result(&mut self, out: &mut [u8]) {
+        self.0.result(out);
+    }
+
+    fn hmac(&mut self, key: &[u8], data: &[u8], out: &mut [u8]) {
+        let block_len = self.block_len().min(NOISE_MAX_BLOCK_LEN);
+        let hash_len = self.hash_len().min(NOISE_MAX_HASH_LEN);
+        let mut hashed_key = Zeroizing::new([0u8; NOISE_MAX_HASH_LEN]);
+        let key_bytes = if key.len() > block_len {
+            self.reset();
+            self.input(key);
+            self.result(&mut *hashed_key);
+            hashed_key.get(..hash_len).unwrap_or(&[])
+        } else {
+            key
+        };
+        let mut ipad = Zeroizing::new([0x36u8; NOISE_MAX_BLOCK_LEN]);
+        let mut opad = Zeroizing::new([0x5cu8; NOISE_MAX_BLOCK_LEN]);
+        for (i, b) in key_bytes.iter().enumerate() {
+            if let (Some(ip), Some(op)) = (ipad.get_mut(i), opad.get_mut(i)) {
+                *ip ^= *b;
+                *op ^= *b;
+            }
+        }
+        self.reset();
+        if let Some(pad) = ipad.get(..block_len) {
+            self.input(pad);
+        }
+        self.input(data);
+        let mut inner_output = Zeroizing::new([0u8; NOISE_MAX_HASH_LEN]);
+        self.result(&mut *inner_output);
+        self.reset();
+        if let Some(pad) = opad.get(..block_len) {
+            self.input(pad);
+        }
+        if let Some(inner) = inner_output.get(..hash_len) {
+            self.input(inner);
+        }
+        if out.len() >= hash_len {
+            self.result(out);
+        } else {
+            let mut full = Zeroizing::new([0u8; NOISE_MAX_HASH_LEN]);
+            self.result(&mut *full);
+            let n = out.len();
+            if let Some(src) = full.get(..n) {
+                out.copy_from_slice(src);
+            }
+        }
+    }
+
+    fn hkdf(
+        &mut self,
+        chaining_key: &[u8],
+        input_key_material: &[u8],
+        outputs: usize,
+        out1: &mut [u8],
+        out2: &mut [u8],
+        out3: &mut [u8],
+    ) {
+        let hash_len = self.hash_len().min(NOISE_MAX_HASH_LEN);
+        let mut temp_key = Zeroizing::new([0u8; NOISE_MAX_HASH_LEN]);
+        self.hmac(chaining_key, input_key_material, &mut *temp_key);
+        self.hmac(&*temp_key, &[1u8], out1);
+        if outputs == 1 {
+            return;
+        }
+        let Some(prev1) = out1.get(..hash_len) else {
+            return;
+        };
+        let mut in2 = Zeroizing::new([0u8; NOISE_MAX_HASH_LEN + 1]);
+        if let Some(dst) = in2.get_mut(..hash_len) {
+            dst.copy_from_slice(prev1);
+        }
+        if let Some(ctr) = in2.get_mut(hash_len) {
+            *ctr = 2;
+        }
+        if let Some(inp) = in2.get(..=hash_len) {
+            self.hmac(&*temp_key, inp, out2);
+        }
+        if outputs == 2 {
+            return;
+        }
+        let Some(prev2) = out2.get(..hash_len) else {
+            return;
+        };
+        let mut in3 = Zeroizing::new([0u8; NOISE_MAX_HASH_LEN + 1]);
+        if let Some(dst) = in3.get_mut(..hash_len) {
+            dst.copy_from_slice(prev2);
+        }
+        if let Some(ctr) = in3.get_mut(hash_len) {
+            *ctr = 3;
+        }
+        if let Some(inp) = in3.get(..=hash_len) {
+            self.hmac(&*temp_key, inp, out3);
+        }
+    }
+}
 
 /// An established secure session.
 pub struct SecureChannel {
@@ -156,7 +471,7 @@ async fn handshake_on_inner(
         .parse()
         .map_err(|_| Error::Protocol("noise parameters"))?;
     let prologue = prologue(&input.mailbox_id);
-    let builder = snow::Builder::new(params)
+    let builder = snow::Builder::with_resolver(params, Box::new(ZeroizingNoiseResolver))
         .local_private_key(input.keys.static_secret())
         .map_err(noise_err)?
         .psk(3, &input.psk)
@@ -408,14 +723,18 @@ mod tests {
         let ka = DeviceKeys::generate().unwrap();
         let kb = DeviceKeys::generate().unwrap();
         let cert_b = issue_certificate(&kb);
+        let mut psk = [0u8; 32];
+        let mut mailbox_id = [0u8; 16];
+        getrandom::fill(&mut psk).unwrap();
+        getrandom::fill(&mut mailbox_id).unwrap();
         // Responder never accepts the control stream or sends Noise bytes.
         let err = handshake_with_timeout(
             &ca,
             HandshakeInput {
                 keys: &ka,
                 peer: &cert_b,
-                psk: [0x55u8; 32],
-                mailbox_id: [0x66u8; 16],
+                psk,
+                mailbox_id,
             },
             true,
             std::time::Duration::from_millis(120),
@@ -423,5 +742,157 @@ mod tests {
         .await
         .unwrap_err();
         assert_eq!(err.cause(), crate::error::Cause::TimedOut);
+    }
+
+    #[test]
+    fn zeroizing_noise_resolver_types_zeroize_on_drop() {
+        fn assert_zeroize_on_drop<T: zeroize::ZeroizeOnDrop>() {}
+        assert_zeroize_on_drop::<ZeroizingDh25519>();
+        assert_zeroize_on_drop::<ZeroizingChaChaPoly>();
+    }
+
+    #[test]
+    fn zeroizing_noise_resolver_matches_default_resolver_byte_for_byte() {
+        let params: snow::params::NoiseParams = NOISE_XXPSK3.parse().unwrap();
+        let mut sk_i = [0u8; 32];
+        let mut sk_r = [0u8; 32];
+        let mut eph_i = [0u8; 32];
+        let mut eph_r = [0u8; 32];
+        let mut psk = [0u8; 32];
+        getrandom::fill(&mut sk_i).unwrap();
+        getrandom::fill(&mut sk_r).unwrap();
+        getrandom::fill(&mut eph_i).unwrap();
+        getrandom::fill(&mut eph_r).unwrap();
+        getrandom::fill(&mut psk).unwrap();
+        let plog = b"totaldrop/0-differential-test";
+
+        let run_pair = |custom: bool| {
+            let make_init = || {
+                if custom {
+                    snow::Builder::with_resolver(params.clone(), Box::new(ZeroizingNoiseResolver))
+                } else {
+                    snow::Builder::new(params.clone())
+                }
+            };
+            let make_resp = || {
+                if custom {
+                    snow::Builder::with_resolver(params.clone(), Box::new(ZeroizingNoiseResolver))
+                } else {
+                    snow::Builder::new(params.clone())
+                }
+            };
+            let mut init = make_init()
+                .local_private_key(&sk_i)
+                .unwrap()
+                .fixed_ephemeral_key_for_testing_only(&eph_i)
+                .psk(3, &psk)
+                .unwrap()
+                .prologue(plog)
+                .unwrap()
+                .build_initiator()
+                .unwrap();
+            let mut resp = make_resp()
+                .local_private_key(&sk_r)
+                .unwrap()
+                .fixed_ephemeral_key_for_testing_only(&eph_r)
+                .psk(3, &psk)
+                .unwrap()
+                .prologue(plog)
+                .unwrap()
+                .build_responder()
+                .unwrap();
+
+            let mut m1 = vec![0u8; NOISE_MAX];
+            let mut m2 = vec![0u8; NOISE_MAX];
+            let mut m3 = vec![0u8; NOISE_MAX];
+            let mut out = vec![0u8; NOISE_MAX];
+
+            let n1 = init.write_message(&[], &mut m1).unwrap();
+            m1.truncate(n1);
+            assert_eq!(resp.read_message(&m1, &mut out).unwrap(), 0);
+
+            let n2 = resp.write_message(&[], &mut m2).unwrap();
+            m2.truncate(n2);
+            assert_eq!(init.read_message(&m2, &mut out).unwrap(), 0);
+
+            let n3 = init.write_message(&[], &mut m3).unwrap();
+            m3.truncate(n3);
+            assert_eq!(resp.read_message(&m3, &mut out).unwrap(), 0);
+
+            let h_i = init.get_handshake_hash().to_vec();
+            let h_r = resp.get_handshake_hash().to_vec();
+            assert_eq!(h_i, h_r);
+
+            let mut t_i = init.into_transport_mode().unwrap();
+            let mut t_r = resp.into_transport_mode().unwrap();
+            let mut ct = vec![0u8; 256];
+            let n_ct = t_i
+                .write_message(b"hybrid-kem-ciphertext", &mut ct)
+                .unwrap();
+            ct.truncate(n_ct);
+            let n_pt = t_r.read_message(&ct, &mut out).unwrap();
+            assert_eq!(out.get(..n_pt), Some(b"hybrid-kem-ciphertext".as_slice()));
+
+            t_i.rekey_outgoing();
+            t_r.rekey_incoming();
+            let mut ct2 = vec![0u8; 256];
+            let n_ct2 = t_i.write_message(b"post-rekey", &mut ct2).unwrap();
+            ct2.truncate(n_ct2);
+            let n_pt2 = t_r.read_message(&ct2, &mut out).unwrap();
+            assert_eq!(out.get(..n_pt2), Some(b"post-rekey".as_slice()));
+
+            (m1, m2, m3, h_i, ct, ct2)
+        };
+
+        assert_eq!(run_pair(true), run_pair(false));
+    }
+
+    #[test]
+    fn zeroizing_dh_and_cipher_reject_invalid_inputs_and_scrub_on_reset() {
+        use snow::types::{Cipher as _, Dh as _};
+
+        let mut dh = ZeroizingDh25519::default();
+        let mut dh_priv = [0u8; 32];
+        getrandom::fill(&mut dh_priv).unwrap();
+        dh.set(&dh_priv);
+        assert_eq!(dh.privkey(), &dh_priv);
+        // Bad peer public key length fails cleanly instead of panicking.
+        let mut out = [0u8; 32];
+        assert!(matches!(dh.dh(&[0u8; 31], &mut out), Err(snow::Error::Dh)));
+        // Short output buffer fails cleanly.
+        let mut short_out = [0u8; 16];
+        assert!(matches!(
+            dh.dh(&[0x09; 32], &mut short_out),
+            Err(snow::Error::Dh)
+        ));
+        // Setting a shorter/different key scrubs prior bytes first.
+        let short_key: [u8; 8] = core::array::from_fn(|i| 0x01u8.wrapping_add(i as u8));
+        dh.set(&short_key);
+        assert_eq!(dh.privkey().get(..8), Some(short_key.as_slice()));
+        assert_eq!(dh.privkey().get(8..), Some([0u8; 24].as_slice()));
+
+        let mut cipher = ZeroizingChaChaPoly::default();
+        let mut aead_key = [0u8; 32];
+        getrandom::fill(&mut aead_key).unwrap();
+        cipher.set(&aead_key);
+        let mut ct = [0u8; 32];
+        let n = cipher.encrypt(0, b"ad", b"hello", &mut ct);
+        assert_eq!(n, 21);
+        let ct_slice = ct.get(..n).unwrap();
+        let mut pt = [0u8; 32];
+        assert_eq!(cipher.decrypt(0, b"ad", ct_slice, &mut pt).unwrap(), 5);
+        assert_eq!(pt.get(..5), Some(b"hello".as_slice()));
+        assert!(matches!(
+            cipher.decrypt(0, b"bad", ct_slice, &mut pt),
+            Err(snow::Error::Decrypt)
+        ));
+        assert!(matches!(
+            cipher.decrypt(0, b"ad", &[0u8; 3], &mut pt),
+            Err(snow::Error::Decrypt)
+        ));
+        let mut before = [0u8; 32];
+        cipher.rekey();
+        let n2 = cipher.encrypt(0, b"ad", b"hello", &mut before);
+        assert_ne!(ct.get(..n), before.get(..n2));
     }
 }
