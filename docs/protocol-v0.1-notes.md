@@ -533,13 +533,25 @@ treated as final.
 
 ## Known limits, to be closed before 1.0
 
-- The rendezvous server has no per-client rate limiting yet. Adding it
-  without logging addresses needs a design: short-lived in-memory counters.
-- One control message of up to 16 MiB can cost about 1 GiB of memory while
-  it is decoded. Only a peer that holds the code can send it. A streaming
-  manifest format for v0.1 would remove this.
-- Secrets inside library types (snow's handshake state, ML-KEM's shared key
-  type) are wiped only as far as those libraries do it.
+- One control message of up to 16 MiB no longer builds a ~1 GiB
+  `ciborium::Value` DOM: `totaldrop-proto` decodes wire control frames
+  (`wire.rs`), offline store records (`store.rs`), and signed relay
+  directories (`relay_directory.rs`) via the zero-DOM streaming CBOR decoder
+  (`cbor.rs`), and `ciborium` is a `dev-dependency` only. A maximum-size
+  `Offer` with 100,000 multi-segment entries still materializes flat `Entry`
+  structs and path strings (~30+ MiB worst case) pending a streaming manifest
+  frame format.
+- Secret zeroization covers `totaldrop-crypto` (`ml-kem`, `ml-dsa`,
+  `chacha20poly1305`, `ed25519-dalek`, `CPace` digests) and
+  `totaldrop-core`'s custom `ZeroizingNoiseResolver` (DH private keys, AEAD
+  keys, `rekey()` temporaries, and HMAC/HKDF scratch buffers, plus calling
+  `reset()` on the wrapped hasher on drop). Inside `snow 0.10.3`, neither
+  `SymmetricStateData` (`h`, `ck`, duplicate `cipher_key`) nor
+  `HandshakeState` (`psks`) implements `Drop` or `Zeroize`, so those buffers
+  remain unzeroized even after drop; `snow` also does not enable `blake2`'s
+  `zeroize` feature, `curve25519-dalek`'s internal clamped scalar temporary
+  lacks `Drop`, and `ml-kem`'s `KeyInit::new(&seed)` copies `*seed` where
+  `Seed` is `Copy` without `ZeroizeOnDrop`.
 
 ## Not in this slice yet
 

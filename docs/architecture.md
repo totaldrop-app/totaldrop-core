@@ -8,10 +8,10 @@ see [accounts.md](accounts.md)).
 Related specifications:
 - Wire & cryptographic protocol notes: [protocol-v0.1-notes.md](protocol-v0.1-notes.md)
 - Threat model & security boundaries: [threat-model.md](threat-model.md)
-- Decision records (`0001–0020`): [decisions/README.md](decisions/README.md)
+- Decision records (full ADR index): [decisions/README.md](decisions/README.md)
 - Engineering & release workflow: [process.md](process.md) and [development.md](development.md)
 
-## 1. Modular 11-Repository Ecosystem
+## 1. Modular 13-Repository Ecosystem
 
 | Repository | Responsibility | License |
 | --- | --- | --- |
@@ -27,7 +27,7 @@ Related specifications:
 | `totaldrop-ipados` | SwiftUI 6 iPadOS adaptive app (Stage Manager, Split View, Drag & Drop) + 3 units (`ipados-ipa`) | `GPL-3.0-or-later` |
 | `totaldrop-tvos` | SwiftUI 6 tvOS living-room app + Siri Remote focus UX + 3 units (`tvos-ipa`) | `GPL-3.0-or-later` |
 | `totaldrop-cli-bsd` | Terminal CLI (`totaldrop`) + 9 units (`static-tar-gz`, `freebsd-pkg`, `openbsd-pkg` × `x86_64`, `arm64`, `riscv64`) | `MIT OR Apache-2.0` |
-| `totaldrop-web-wasm` | Zero-framework Rust/WASM browser peer (`wasm32-simd128` + `wasm32-baseline`) | `GPL-3.0-or-later` |
+| `totaldrop-web-wasm` | **Reserved / Shelved (`Not planned`, `totaldrop-app/totaldrop#30`)** — browser `Origin` WebSocket upgrades are intentionally rejected with HTTP `403` on rendezvous and relay servers (`totaldrop-app/totaldrop#450`); `wasm32-simd128` cross-compilation of `totaldrop-crypto`, `totaldrop-proto`, and `totaldrop-l10n` is retained as a portability gate | `GPL-3.0-or-later` |
 
 *(Legacy combined repository `totaldrop-ios-tvos` remains non-destructively open until remaining PRs/issues close or transfer.)*
 
@@ -42,8 +42,7 @@ Related specifications:
    temporary UPnP/NAT-PMP/PCP router mappings, and one-time Ed25519 QUIC keys.
 3. **Hybrid Post-Quantum Session (`Noise XXpsk3` + `ML-KEM-768`):** Peers race
    direct UDP/QUIC (`IPv4 + IPv6 Happy Eyeballs`) against the Cloudflare Durable
-   Object WebSocket Relay (`relay.totaldrop.app`); Web peers stream the exact
-   same E2EE protocol over `RelayStreamTransport` / `WebTransport`.
+   Object WebSocket Relay (`relay.totaldrop.app`).
 4. **Chunked Authenticated Streaming (`STREAM` + `BLAKE3`):** File manifests and
    chunks are authenticated end-to-end, written strictly inside the target
    receive directory without path traversal or silent overwrites, and verified
