@@ -148,6 +148,73 @@ pub fn verification_indices(handshake_hash: &[u8], kem_secret: &[u8; 32]) -> [u1
     out
 }
 
+/// Size of the `Noise_XXpsk3_25519_ChaChaPoly_BLAKE2b` handshake hash `h`.
+pub const NOISE_HASH_SIZE: usize = 64;
+
+fn td1_transcript(
+    handshake_hash: &[u8],
+    kem_public: &[u8],
+    kem_ciphertext: &[u8],
+    kem_secret: &[u8; 32],
+) -> Result<zeroize::Zeroizing<Vec<u8>>, Error> {
+    if handshake_hash.len() != NOISE_HASH_SIZE
+        || kem_public.len() != crate::identity::KEM_PUBLIC_SIZE
+        || kem_ciphertext.len() != crate::identity::KEM_CIPHERTEXT_SIZE
+    {
+        return Err(Error::Malformed);
+    }
+    let total = NOISE_HASH_SIZE
+        .saturating_add(crate::identity::KEM_PUBLIC_SIZE)
+        .saturating_add(crate::identity::KEM_CIPHERTEXT_SIZE)
+        .saturating_add(32);
+    let mut material = zeroize::Zeroizing::new(Vec::with_capacity(total));
+    material.extend_from_slice(handshake_hash);
+    material.extend_from_slice(kem_public);
+    material.extend_from_slice(kem_ciphertext);
+    material.extend_from_slice(kem_secret);
+    Ok(material)
+}
+
+/// Protocol `v1` (`TD1`) session keys bound to the full Noise and `ML-KEM-768`
+/// transcript (`ADR 0033`):
+/// `h (64 B) || kem_public (1184 B) || kem_ciphertext (1088 B) || kem_secret (32 B)`.
+pub fn session_keys_v1(
+    handshake_hash: &[u8],
+    kem_public: &[u8],
+    kem_ciphertext: &[u8],
+    kem_secret: &[u8; 32],
+) -> Result<([u8; 32], [u8; 32]), Error> {
+    let material = td1_transcript(handshake_hash, kem_public, kem_ciphertext, kem_secret)?;
+    Ok((
+        derive_key(Purpose::Td1SessionI2R, &material),
+        derive_key(Purpose::Td1SessionR2I, &material),
+    ))
+}
+
+/// Protocol `v1` (`TD1`) verification words bound to the full Noise and
+/// `ML-KEM-768` transcript (`ADR 0033`).
+pub fn verification_indices_v1(
+    handshake_hash: &[u8],
+    kem_public: &[u8],
+    kem_ciphertext: &[u8],
+    kem_secret: &[u8; 32],
+) -> Result<[u16; 4], Error> {
+    let material = td1_transcript(handshake_hash, kem_public, kem_ciphertext, kem_secret)?;
+    let mut sas = derive_key(Purpose::Td1Sas, &material);
+    let mut bits = 0u64;
+    for byte in sas.get(..6).unwrap_or(&[]) {
+        bits = (bits << 8) | u64::from(*byte);
+    }
+    sas.zeroize();
+    bits >>= 4;
+    let mut out = [0u16; 4];
+    for (i, slot) in out.iter_mut().enumerate() {
+        let shift = 33u32.saturating_sub(11u32.saturating_mul(u32::try_from(i).unwrap_or(0)));
+        *slot = u16::try_from((bits >> shift) & 0x7ff).unwrap_or(0);
+    }
+    Ok(out)
+}
+
 /// Largest message on the secure session: an `offer` may carry a manifest
 /// of up to 16 MiB (spec section 11), plus 1 KiB of headroom.
 pub const MAX_SESSION_MESSAGE: usize = (16 << 20) + 1024;
@@ -326,5 +393,112 @@ mod tests {
         for i in 0..4 {
             assert_eq!(u64::from(got[i]), expect[i]);
         }
+    }
+
+    #[test]
+    fn td1_kdf_validates_lengths_separates_domains_and_binds_every_component() {
+        let h: [u8; NOISE_HASH_SIZE] = core::array::from_fn(|i| 0x10u8.wrapping_add(i as u8));
+        let pk: Vec<u8> = (0..crate::identity::KEM_PUBLIC_SIZE)
+            .map(|i| 0x30u8.wrapping_add((i & 0xff) as u8))
+            .collect();
+        let ct: Vec<u8> = (0..crate::identity::KEM_CIPHERTEXT_SIZE)
+            .map(|i| 0x50u8.wrapping_add((i & 0xff) as u8))
+            .collect();
+        let ss: [u8; 32] = core::array::from_fn(|i| 0x70u8.wrapping_add(i as u8));
+
+        let (k_i2r, k_r2i) = session_keys_v1(&h, &pk, &ct, &ss).unwrap();
+        assert_ne!(k_i2r, k_r2i);
+        // Deterministic repeat.
+        assert_eq!((k_i2r, k_r2i), session_keys_v1(&h, &pk, &ct, &ss).unwrap());
+        let sas = verification_indices_v1(&h, &pk, &ct, &ss).unwrap();
+        assert!(sas.iter().all(|w| *w < 2048));
+        assert_eq!(sas, verification_indices_v1(&h, &pk, &ct, &ss).unwrap());
+
+        // Independently recomputed expected digests from raw transcript bytes.
+        let mut expected_mat = Vec::with_capacity(h.len() + pk.len() + ct.len() + ss.len());
+        expected_mat.extend_from_slice(&h);
+        expected_mat.extend_from_slice(&pk);
+        expected_mat.extend_from_slice(&ct);
+        expected_mat.extend_from_slice(&ss);
+        assert_eq!(expected_mat.len(), 2368);
+        assert_eq!(
+            k_i2r,
+            blake3::derive_key("totaldrop TD1 session i2r", &expected_mat)
+        );
+        assert_eq!(
+            k_r2i,
+            blake3::derive_key("totaldrop TD1 session r2i", &expected_mat)
+        );
+        let expected_sas_bytes = blake3::derive_key("totaldrop TD1 sas", &expected_mat);
+        let expected_bits: u64 = expected_sas_bytes[..6]
+            .iter()
+            .fold(0, |acc, b| (acc << 8) | u64::from(*b));
+        assert_eq!(
+            sas,
+            [
+                ((expected_bits >> 37) & 0x7ff) as u16,
+                ((expected_bits >> 26) & 0x7ff) as u16,
+                ((expected_bits >> 15) & 0x7ff) as u16,
+                ((expected_bits >> 4) & 0x7ff) as u16,
+            ]
+        );
+
+        // Domain separation vs TD0 session_keys.
+        let (v0_i2r, v0_r2i) = session_keys(&h, &ss);
+        assert_ne!(k_i2r, v0_i2r);
+        assert_ne!(k_r2i, v0_r2i);
+
+        // Exact length checks.
+        assert_eq!(
+            session_keys_v1(&h[..NOISE_HASH_SIZE - 1], &pk, &ct, &ss),
+            Err(Error::Malformed)
+        );
+        assert_eq!(
+            session_keys_v1(&[0u8; NOISE_HASH_SIZE + 1], &pk, &ct, &ss),
+            Err(Error::Malformed)
+        );
+        assert_eq!(
+            session_keys_v1(&h, &pk[..pk.len() - 1], &ct, &ss),
+            Err(Error::Malformed)
+        );
+        assert_eq!(
+            session_keys_v1(&h, &vec![0u8; pk.len() + 1], &ct, &ss),
+            Err(Error::Malformed)
+        );
+        assert_eq!(
+            session_keys_v1(&h, &pk, &ct[..ct.len() - 1], &ss),
+            Err(Error::Malformed)
+        );
+        assert_eq!(
+            session_keys_v1(&h, &pk, &vec![0u8; ct.len() + 1], &ss),
+            Err(Error::Malformed)
+        );
+        assert_eq!(
+            verification_indices_v1(&h[..10], &pk, &ct, &ss),
+            Err(Error::Malformed)
+        );
+
+        // 1-bit flip in ANY of h, kem_public, kem_ciphertext, or kem_secret changes keys and SAS.
+        let mut h2 = h;
+        h2[0] ^= 1;
+        assert_ne!(session_keys_v1(&h2, &pk, &ct, &ss).unwrap(), (k_i2r, k_r2i));
+        assert_ne!(verification_indices_v1(&h2, &pk, &ct, &ss).unwrap(), sas);
+
+        let mut pk2 = pk.clone();
+        let pk_last = pk2.len() - 1;
+        pk2[pk_last] ^= 1;
+        assert_ne!(session_keys_v1(&h, &pk2, &ct, &ss).unwrap(), (k_i2r, k_r2i));
+        assert_ne!(verification_indices_v1(&h, &pk2, &ct, &ss).unwrap(), sas);
+
+        let mut ct2 = ct.clone();
+        let ct_mid = ct2.len() / 2;
+        ct2[ct_mid] ^= 1;
+        assert_ne!(session_keys_v1(&h, &pk, &ct2, &ss).unwrap(), (k_i2r, k_r2i));
+        assert_ne!(verification_indices_v1(&h, &pk, &ct2, &ss).unwrap(), sas);
+
+        let mut ss2 = ss;
+        ss2[31] ^= 1;
+        assert_ne!(session_keys_v1(&h, &pk, &ct, &ss2).unwrap(), (k_i2r, k_r2i));
+        assert_ne!(verification_indices_v1(&h, &pk, &ct, &ss2).unwrap(), sas);
     }
 }

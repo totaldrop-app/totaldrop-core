@@ -399,6 +399,40 @@ fn prologue(mailbox_id: &[u8; 16]) -> Vec<u8> {
     p
 }
 
+/// Domain-separation prefix for the Protocol `v1` (`TD1`) Noise prologue.
+pub const PROLOGUE_V1_PREFIX: &[u8; 11] = b"totaldrop/1";
+/// Fixed byte length of [`prologue_v1`] (`11 + 16 + 32 + 32 = 91`).
+pub const PROLOGUE_V1_SIZE: usize = 91;
+
+/// Build the Protocol `v1` (`TD1`) Noise `XXpsk3` prologue binding the mailbox
+/// ID and the BLAKE3 hashes of both peers' full encoded certificates in fixed
+/// initiator-then-responder order (`ADR 0033`).
+///
+/// Callers must pass deterministic re-encoded CBOR (`cert.encode()`), never
+/// raw unnormalized wire bytes, so both peers hash identical representations.
+pub fn prologue_v1(
+    mailbox_id: &[u8; 16],
+    initiator_cert_encoded: &[u8],
+    responder_cert_encoded: &[u8],
+) -> [u8; PROLOGUE_V1_SIZE] {
+    let init_hash = blake3::hash(initiator_cert_encoded);
+    let resp_hash = blake3::hash(responder_cert_encoded);
+    let mut out = [0u8; PROLOGUE_V1_SIZE];
+    if let Some(dst) = out.get_mut(..11) {
+        dst.copy_from_slice(PROLOGUE_V1_PREFIX);
+    }
+    if let Some(dst) = out.get_mut(11..27) {
+        dst.copy_from_slice(mailbox_id);
+    }
+    if let Some(dst) = out.get_mut(27..59) {
+        dst.copy_from_slice(init_hash.as_bytes());
+    }
+    if let Some(dst) = out.get_mut(59..91) {
+        dst.copy_from_slice(resp_hash.as_bytes());
+    }
+    out
+}
+
 fn noise_err(_: snow::Error) -> Error {
     // Any failure here means the peer does not hold the code or the keys.
     Error::WrongCode
@@ -900,5 +934,88 @@ mod tests {
         cipher.rekey();
         let n2 = cipher.encrypt(nonce, b"ad", b"hello", &mut before);
         assert_ne!(ct.get(..n), before.get(..n2));
+    }
+
+    #[test]
+    fn prologue_v1_binds_roles_and_full_certificates_in_noise_xxpsk3() {
+        let mailbox_id: [u8; 16] = core::array::from_fn(|i| 0x20u8.wrapping_add(i as u8));
+        let id_i = totaldrop_crypto::identity::IdentityKeys::generate().unwrap();
+        let id_r = totaldrop_crypto::identity::IdentityKeys::generate().unwrap();
+        let eph_kem_i = totaldrop_crypto::identity::EphemeralKem::generate().unwrap();
+        let eph_kem_r = totaldrop_crypto::identity::EphemeralKem::generate().unwrap();
+        let mut static_i = [0u8; 32];
+        let mut static_r = [0u8; 32];
+        getrandom::fill(&mut static_i).unwrap();
+        getrandom::fill(&mut static_r).unwrap();
+        let cert_i =
+            crate::pairing::issue_ephemeral_v1_certificate(&id_i, static_i, &eph_kem_i).unwrap();
+        let cert_r =
+            crate::pairing::issue_ephemeral_v1_certificate(&id_r, static_r, &eph_kem_r).unwrap();
+        let enc_i = cert_i.encode();
+        let enc_r = cert_r.encode();
+
+        let p = prologue_v1(&mailbox_id, &enc_i, &enc_r);
+        assert_eq!(p.len(), PROLOGUE_V1_SIZE);
+        assert_eq!(p.get(..11), Some(PROLOGUE_V1_PREFIX.as_slice()));
+        assert_eq!(p.get(11..27), Some(mailbox_id.as_slice()));
+        assert_eq!(
+            p.get(27..59),
+            Some(blake3::hash(&enc_i).as_bytes().as_slice())
+        );
+        assert_eq!(
+            p.get(59..91),
+            Some(blake3::hash(&enc_r).as_bytes().as_slice())
+        );
+
+        // Role asymmetry: swapping initiator and responder certificates changes the prologue.
+        let p_swapped = prologue_v1(&mailbox_id, &enc_r, &enc_i);
+        assert_ne!(p, p_swapped);
+
+        // 1-bit mutation in either encoded certificate changes the prologue and breaks Noise XXpsk3.
+        let mut tampered_r = enc_r.clone();
+        if let Some(last) = tampered_r.last_mut() {
+            *last ^= 0x01;
+        }
+        let p_bad = prologue_v1(&mailbox_id, &enc_i, &tampered_r);
+        assert_ne!(p, p_bad);
+
+        let params: snow::params::NoiseParams = NOISE_XXPSK3.parse().unwrap();
+        let mut sk_i = [0u8; 32];
+        let mut sk_r = [0u8; 32];
+        let mut psk = [0u8; 32];
+        getrandom::fill(&mut sk_i).unwrap();
+        getrandom::fill(&mut sk_r).unwrap();
+        getrandom::fill(&mut psk).unwrap();
+
+        let mut init =
+            snow::Builder::with_resolver(params.clone(), Box::new(ZeroizingNoiseResolver))
+                .local_private_key(&sk_i)
+                .unwrap()
+                .psk(3, &psk)
+                .unwrap()
+                .prologue(&p)
+                .unwrap()
+                .build_initiator()
+                .unwrap();
+        let mut resp = snow::Builder::with_resolver(params, Box::new(ZeroizingNoiseResolver))
+            .local_private_key(&sk_r)
+            .unwrap()
+            .psk(3, &psk)
+            .unwrap()
+            .prologue(&p_bad)
+            .unwrap()
+            .build_responder()
+            .unwrap();
+
+        let mut m1 = vec![0u8; NOISE_MAX];
+        let mut out = vec![0u8; NOISE_MAX];
+        let n1 = init.write_message(&[], &mut m1).unwrap();
+        m1.truncate(n1);
+        // With `psk(3)` configured in `snow`'s `XXpsk3` state, message 1 already
+        // authenticates the handshake hash `h` (including `prologue_v1`).
+        assert!(matches!(
+            resp.read_message(&m1, &mut out),
+            Err(snow::Error::Decrypt)
+        ));
     }
 }

@@ -27,6 +27,7 @@ TotalDrop is recorded here in English ([0019](0019-english-by-default.md)).
 | [0020](0020-modular-subplatform-matrix.md) | 11 modular repositories (`53` active sub-platform × CPU units + `1` reserved repository; `12` / `57` pending [0029](0029-google-wear-os.md)) | Accepted |
 | [0029](0029-google-wear-os.md) | Native Google Wear OS client (`totaldrop-wearos`) sharing the `app.totaldrop` Play listing | Proposed |
 | [0032](0032-one-platform-one-repository-split.md) | One-platform-one-repository split and wearable/spatial platform repositories | Proposed |
+| [0033](0033-protocol-v1-pqc-handshake-and-ephemeral-kem.md) | Protocol v1 (`TD1`) post-quantum handshake, hedged ML-DSA-65, and ephemeral ML-KEM-768 | Proposed |
 
 To propose a new decision, open an English pull request adding `NNNN-short-name.md`
 and append a row to the table above.

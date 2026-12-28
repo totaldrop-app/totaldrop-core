@@ -99,6 +99,37 @@ pub fn negotiate_version(local: &[u64], peer: &[u64]) -> Option<u64> {
     local.iter().copied().filter(|v| peer.contains(v)).max()
 }
 
+/// Pick the highest common protocol version that is at least `min_version`
+/// (`ADR 0033`). Used by Saved Contacts and Ghost Ring devices to reject
+/// silent downgrades below `v1`.
+pub fn negotiate_version_min(local: &[u64], peer: &[u64], min_version: u64) -> Option<u64> {
+    negotiate_version(local, peer).filter(|&v| v >= min_version)
+}
+
+/// Issue a `CERT_VERSION_V1` hybrid certificate binding long-term
+/// [`IdentityKeys`] to a single-use [`EphemeralKem`] public key using hedged
+/// FIPS 204 `ML-DSA-65` signing (`ADR 0033`).
+pub fn issue_ephemeral_v1_certificate(
+    identity: &IdentityKeys,
+    static_public: [u8; 32],
+    ephemeral_kem: &EphemeralKem,
+) -> Result<Certificate> {
+    let mut cert = Certificate {
+        version: CERT_VERSION_V1,
+        signing_key: identity.signing_public(),
+        static_key: static_public,
+        kem_key: ephemeral_kem.public(),
+        created: now_unix_secs(),
+        signature: [0u8; 64],
+        pq_signing_key: Some(identity.pq_signing_public()),
+        pq_signature: None,
+    };
+    let (ed_sig, pq_sig) = identity.sign_hybrid_hedged(&cert.signed_bytes())?;
+    cert.signature = ed_sig;
+    cert.pq_signature = Some(pq_sig);
+    Ok(cert)
+}
+
 /// Check a peer's certificate signature(s) over its own fields.
 ///
 /// For v0 certificates, verifies the Ed25519 signature and rejects any
@@ -257,7 +288,7 @@ async fn run(
     })
 }
 
-pub use totaldrop_crypto::identity::DeviceKeys;
+pub use totaldrop_crypto::identity::{DeviceKeys, EphemeralKem, IdentityKeys};
 
 #[cfg(test)]
 #[allow(clippy::unwrap_used, clippy::indexing_slicing)]
@@ -475,5 +506,33 @@ mod tests {
         let decoded = Certificate::decode(&enc).unwrap();
         assert_eq!(decoded, a);
         verify_certificate_for_version(&decoded, CERT_VERSION_V1).unwrap();
+    }
+
+    #[test]
+    fn negotiate_version_min_blocks_downgrade_below_floor() {
+        assert_eq!(VERSIONS, [0]);
+        assert_eq!(negotiate_version_min(&[1, 0], &[0], 1), None);
+        assert_eq!(negotiate_version_min(&[1, 0], &[1, 0], 1), Some(1));
+        assert_eq!(negotiate_version_min(&[1, 0], &[0], 0), Some(0));
+        assert_eq!(negotiate_version_min(&[2, 1, 0], &[1, 0], 1), Some(1));
+    }
+
+    #[test]
+    fn issue_ephemeral_v1_certificate_round_trips_and_consumes_kem() {
+        let identity = IdentityKeys::generate().unwrap();
+        let eph = EphemeralKem::generate().unwrap();
+        let mut static_pub = [0u8; 32];
+        getrandom::fill(&mut static_pub).unwrap();
+
+        let cert = issue_ephemeral_v1_certificate(&identity, static_pub, &eph).unwrap();
+        assert_eq!(cert.version, CERT_VERSION_V1);
+        let enc = cert.encode();
+        assert!(enc.len() + 16 <= MAX_MAILBOX_BODY);
+        let decoded = Certificate::decode(&enc).unwrap();
+        verify_certificate_for_version(&decoded, CERT_VERSION_V1).unwrap();
+
+        let (ct, ss_enc) = totaldrop_crypto::identity::kem_encapsulate(&decoded.kem_key).unwrap();
+        let ss_dec = eph.decapsulate(&ct).unwrap();
+        assert_eq!(ss_enc, ss_dec);
     }
 }

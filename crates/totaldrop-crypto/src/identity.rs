@@ -290,6 +290,213 @@ pub fn device_id(signing_public: &[u8; 32]) -> [u8; 32] {
     *blake3::hash(signing_public).as_bytes()
 }
 
+/// Thin `rand_core` adapter over OS `getrandom::fill` for hedged FIPS 204
+/// `ML-DSA-65` signing (`ADR 0033`).
+struct OsCryptoRng {
+    failed: bool,
+}
+
+impl OsCryptoRng {
+    fn new() -> Self {
+        Self { failed: false }
+    }
+}
+
+impl ml_dsa::common::rand_core::TryRng for OsCryptoRng {
+    type Error = Error;
+
+    fn try_next_u32(&mut self) -> Result<u32, Self::Error> {
+        let mut buf = [0u8; 4];
+        self.try_fill_bytes(&mut buf)?;
+        Ok(u32::from_le_bytes(buf))
+    }
+
+    fn try_next_u64(&mut self) -> Result<u64, Self::Error> {
+        let mut buf = [0u8; 8];
+        self.try_fill_bytes(&mut buf)?;
+        Ok(u64::from_le_bytes(buf))
+    }
+
+    fn try_fill_bytes(&mut self, dst: &mut [u8]) -> Result<(), Self::Error> {
+        getrandom::fill(dst).map_err(|_| {
+            self.failed = true;
+            Error::Random
+        })
+    }
+}
+
+impl ml_dsa::common::rand_core::TryCryptoRng for OsCryptoRng {}
+
+/// Single-use ephemeral `ML-KEM-768` key pair separated from persistent
+/// keystore identity keys for post-quantum forward secrecy (`ADR 0033`).
+///
+/// Not `Clone`; [`EphemeralKem::decapsulate`] consumes `self` so an ephemeral
+/// seed cannot be accidentally reused across sessions.
+#[derive(Zeroize, ZeroizeOnDrop)]
+pub struct EphemeralKem {
+    kem_seed: [u8; 64],
+}
+
+impl core::fmt::Debug for EphemeralKem {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        f.write_str("EphemeralKem(..)")
+    }
+}
+
+impl EphemeralKem {
+    /// Generate a fresh ephemeral `ML-KEM-768` key pair from the OS CSPRNG.
+    pub fn generate() -> Result<Self, Error> {
+        let mut kem_seed = [0u8; 64];
+        getrandom::fill(&mut kem_seed).map_err(|_| Error::Random)?;
+        Ok(Self { kem_seed })
+    }
+
+    /// Reconstruct an ephemeral `ML-KEM-768` key pair from a 64-byte seed
+    /// (intended for deterministic known-answer tests only; never persist
+    /// ephemeral KEM seeds in a keystore).
+    pub fn from_seed(kem_seed: [u8; 64]) -> Self {
+        Self { kem_seed }
+    }
+
+    fn decapsulation_key(&self) -> ml_kem::DecapsulationKey<MlKem768> {
+        let seed = Zeroizing::new(Seed::from(self.kem_seed));
+        <ml_kem::DecapsulationKey<MlKem768> as ml_kem::KeyInit>::new(&seed)
+    }
+
+    /// The 1184-byte `ML-KEM-768` encapsulation (public) key.
+    pub fn public(&self) -> Vec<u8> {
+        self.decapsulation_key()
+            .encapsulation_key()
+            .to_bytes()
+            .to_vec()
+    }
+
+    /// Consume this ephemeral key to decapsulate `ciphertext` and recover the
+    /// 32-byte shared secret.
+    pub fn decapsulate(self, ciphertext: &[u8]) -> Result<[u8; 32], Error> {
+        if ciphertext.len() != KEM_CIPHERTEXT_SIZE {
+            return Err(Error::Malformed);
+        }
+        let ss = Zeroizing::new(
+            self.decapsulation_key()
+                .decapsulate_slice(ciphertext)
+                .map_err(|_| Error::Malformed)?,
+        );
+        let mut out = [0u8; 32];
+        out.copy_from_slice(&ss);
+        Ok(out)
+    }
+}
+
+/// Long-term keystore device identity keys (`Ed25519 + ML-DSA-65`, `ADR 0033`).
+///
+/// Deliberately excludes `X25519` static secrets and `ML-KEM-768` decapsulation
+/// seeds so compromised keystores cannot retroactively decrypt past sessions.
+#[derive(Zeroize, ZeroizeOnDrop)]
+pub struct IdentityKeys {
+    signing_seed: [u8; 32],
+    pq_signing_seed: [u8; 32],
+}
+
+impl core::fmt::Debug for IdentityKeys {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        f.write_str("IdentityKeys(..)")
+    }
+}
+
+impl IdentityKeys {
+    /// Generate fresh identity signing keys from the OS CSPRNG.
+    pub fn generate() -> Result<Self, Error> {
+        let mut keys = Self {
+            signing_seed: [0u8; 32],
+            pq_signing_seed: [0u8; 32],
+        };
+        getrandom::fill(&mut keys.signing_seed).map_err(|_| Error::Random)?;
+        getrandom::fill(&mut keys.pq_signing_seed).map_err(|_| Error::Random)?;
+        Ok(keys)
+    }
+
+    /// Reconstruct identity signing keys from their raw seeds.
+    pub fn from_seeds(signing_seed: [u8; 32], pq_signing_seed: [u8; 32]) -> Self {
+        Self {
+            signing_seed,
+            pq_signing_seed,
+        }
+    }
+
+    fn signing_key(&self) -> SigningKey {
+        SigningKey::from_bytes(&self.signing_seed)
+    }
+
+    fn pq_signing_key(&self) -> ml_dsa::SigningKey<MlDsa65> {
+        let seed = Zeroizing::new(ml_dsa::Seed::from(self.pq_signing_seed));
+        ml_dsa::SigningKey::<MlDsa65>::from_seed(&seed)
+    }
+
+    /// The Ed25519 public key.
+    pub fn signing_public(&self) -> [u8; 32] {
+        self.signing_key().verifying_key().to_bytes()
+    }
+
+    /// The 1952-byte FIPS 204 `ML-DSA-65` verifying key.
+    pub fn pq_signing_public(&self) -> Vec<u8> {
+        let sk = self.pq_signing_key();
+        let vk: &ml_dsa::VerifyingKey<MlDsa65> = sk.as_ref();
+        vk.encode().to_vec()
+    }
+
+    /// Sign `message` with the device's Ed25519 key.
+    pub fn sign_ed25519(&self, message: &[u8]) -> [u8; 64] {
+        self.signing_key().sign(message).to_bytes()
+    }
+
+    /// Sign `message` with both `Ed25519` and hedged FIPS 204 `ML-DSA-65`
+    /// (mixing fresh OS CSPRNG randomness per signature per FIPS 204 Algorithm 2).
+    pub fn sign_hybrid_hedged(&self, message: &[u8]) -> Result<([u8; 64], Vec<u8>), Error> {
+        let ed_public = self.signing_public();
+        let pq_sk = self.pq_signing_key();
+        let pq_vk: &ml_dsa::VerifyingKey<MlDsa65> = pq_sk.as_ref();
+        let pq_public = pq_vk.encode();
+        let ed_msg = hybrid_ed_message(&ed_public, &pq_public, message);
+        let pq_msg = hybrid_pq_message(&ed_public, message);
+        let ed_sig = self.sign_ed25519(&ed_msg);
+        let mut rng = OsCryptoRng::new();
+        let pq_sig = pq_sk
+            .expanded_key()
+            .sign_randomized(&pq_msg, HYBRID_CERT_CONTEXT, &mut rng)
+            .map(|sig| sig.encode().to_vec())
+            .map_err(|_| {
+                if rng.failed {
+                    Error::Random
+                } else {
+                    Error::Malformed
+                }
+            })?;
+        Ok((ed_sig, pq_sig))
+    }
+
+    /// Sign `message` with both `Ed25519` and deterministic FIPS 204 `ML-DSA-65`
+    /// (matches [`DeviceKeys::sign_hybrid`] byte-for-byte for identical seeds).
+    ///
+    /// Intended for reproducible known-answer tests only; production signing
+    /// should use [`IdentityKeys::sign_hybrid_hedged`] (`ADR 0033`).
+    pub fn sign_hybrid_deterministic(&self, message: &[u8]) -> Result<([u8; 64], Vec<u8>), Error> {
+        let ed_public = self.signing_public();
+        let pq_sk = self.pq_signing_key();
+        let pq_vk: &ml_dsa::VerifyingKey<MlDsa65> = pq_sk.as_ref();
+        let pq_public = pq_vk.encode();
+        let ed_msg = hybrid_ed_message(&ed_public, &pq_public, message);
+        let pq_msg = hybrid_pq_message(&ed_public, message);
+        let ed_sig = self.sign_ed25519(&ed_msg);
+        let pq_sig = pq_sk
+            .expanded_key()
+            .sign_deterministic(&pq_msg, HYBRID_CERT_CONTEXT)
+            .map(|sig| sig.encode().to_vec())
+            .map_err(|_| Error::Malformed)?;
+        Ok((ed_sig, pq_sig))
+    }
+}
+
 #[cfg(test)]
 #[allow(clippy::unwrap_used, clippy::indexing_slicing)]
 mod tests {
@@ -609,6 +816,61 @@ mod tests {
         assert_zeroize_on_drop::<ml_dsa::SigningKey<MlDsa65>>();
         assert_zeroize_on_drop::<ml_dsa::ExpandedSigningKey<MlDsa65>>();
         assert_zeroize_on_drop::<DeviceKeys>();
+        assert_zeroize_on_drop::<EphemeralKem>();
+        assert_zeroize_on_drop::<IdentityKeys>();
+    }
+
+    #[test]
+    fn ephemeral_kem_round_trip_and_redacted_debug() {
+        let kem = EphemeralKem::generate().unwrap();
+        assert_eq!(format!("{kem:?}"), "EphemeralKem(..)");
+        let pk = kem.public();
+        assert_eq!(pk.len(), KEM_PUBLIC_SIZE);
+        let (ct, ss) = kem_encapsulate(&pk).unwrap();
+        assert_eq!(ct.len(), KEM_CIPHERTEXT_SIZE);
+        assert_eq!(kem.decapsulate(&ct).unwrap(), ss);
+
+        let bad_kem =
+            EphemeralKem::from_seed(core::array::from_fn(|i| 0x20u8.wrapping_add(i as u8)));
+        assert_eq!(bad_kem.decapsulate(&[0u8; 10]), Err(Error::Malformed));
+    }
+
+    #[test]
+    fn identity_keys_hedged_and_deterministic_hybrid_signatures() {
+        let signing_seed: [u8; 32] = core::array::from_fn(|i| 0x10u8.wrapping_add(i as u8));
+        let pq_signing_seed: [u8; 32] = core::array::from_fn(|i| 0x40u8.wrapping_add(i as u8));
+        let id = IdentityKeys::from_seeds(signing_seed, pq_signing_seed);
+        assert_eq!(format!("{id:?}"), "IdentityKeys(..)");
+
+        let ed_pk = id.signing_public();
+        let pq_pk = id.pq_signing_public();
+        let msg = b"totaldrop hybrid certificate kat v1";
+
+        // Deterministic variant matches DeviceKeys::sign_hybrid byte-for-byte.
+        let dev = kat_keys();
+        assert_eq!(
+            id.sign_hybrid_deterministic(msg).unwrap(),
+            dev.sign_hybrid(msg).unwrap()
+        );
+
+        // Hedged variant uses fresh OS CSPRNG randomness per call while both verify.
+        let (ed_a, pq_a) = id.sign_hybrid_hedged(msg).unwrap();
+        let (ed_b, pq_b) = id.sign_hybrid_hedged(msg).unwrap();
+        assert_ne!(pq_a, pq_b, "hedged ML-DSA-65 signatures must differ");
+        verify_hybrid_signature(&ed_pk, &pq_pk, msg, &ed_a, &pq_a).unwrap();
+        verify_hybrid_signature(&ed_pk, &pq_pk, msg, &ed_b, &pq_b).unwrap();
+
+        // Generated identity keys also round-trip cleanly.
+        let fresh = IdentityKeys::generate().unwrap();
+        let (ed_f, pq_f) = fresh.sign_hybrid_hedged(msg).unwrap();
+        verify_hybrid_signature(
+            &fresh.signing_public(),
+            &fresh.pq_signing_public(),
+            msg,
+            &ed_f,
+            &pq_f,
+        )
+        .unwrap();
     }
 
     #[test]
