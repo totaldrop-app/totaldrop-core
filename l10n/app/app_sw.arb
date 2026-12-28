@@ -201,7 +201,7 @@
   "settingsSendToBody": "Huongeza TotalDrop kwenye menyu ya kubofya kulia ya 'Tuma kwa' katika File Explorer ili uweze kutuma faili moja kwa moja kutoka kwenye folda yoyote.",
   "receiveFilenameHidden": "Jina la faili lina herufi zilizofichwa, zinazoonyeshwa kama U+…. Likague kwa makini kabla ya kukubali.",
   "shareOpenAppManually": "Fungua TotalDrop ili kuendelea kutuma vipengee ulivyoshiriki.",
-  "errorRelayLimitExceeded": "Uhamisho huu unazidi kikomo cha ukubwa cha kipokezi kilichopangishwa. Zima hali ya faragha kwa uhamisho wa moja kwa moja, au tumia kipokezi unachopangisha mwenyewe.",
+  "errorRelayLimitExceeded": "Uhamisho huu unazidi kikomo cha ukubwa cha seva ya kati iliyopangishwa. Zima hali ya faragha kwa uhamisho wa moja kwa moja, au tumia seva ya kati unayopangisha mwenyewe.",
   "sendClipboardFilesKept": "Faili zilizokwisha chaguliwa zimebaki; ubao wa kunakili haukutumika.",
   "sendFlatpakUnreadable": "Baadhi ya vipengee haviwezi kusomwa kutoka Flatpak. Vichague kupitia Ongeza faili, au funga dirisha hili kisha ujaribu tena.",
   "settingsShortcut": "Njia ya mkato ya kibodi",

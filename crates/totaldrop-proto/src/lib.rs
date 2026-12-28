@@ -38,6 +38,9 @@ pub mod limits {
     pub const HOSTED_RELAY_MAX_BYTES: u64 = 2 * 1024 * 1024 * 1024;
     /// Default hosted relay session cap in seconds (2 hours, ADR 0027).
     pub const HOSTED_RELAY_MAX_SECS: u64 = 2 * 60 * 60;
+    /// Per-file `DataHeader` STREAM framing overhead upper bound: 4-byte frame
+    /// length plus up to 40-byte canonical CBOR map (`{1: bstr(16), 2: u64, 3: u64}`).
+    pub const FILE_HEADER_WIRE_OVERHEAD: u64 = 44;
     /// Per-chunk STREAM framing overhead: 4-byte frame length plus 16-byte AEAD tag.
     pub const CHUNK_WIRE_OVERHEAD: u64 = 20;
     /// Conservative percentage margin (10%) covering per-datagram relay + QUIC
@@ -61,10 +64,10 @@ pub fn chunk_count(size: u64) -> Option<u64> {
 }
 
 /// Conservative estimate of total relay wire bytes for a set of file sizes
-/// (excluding directories, which send zero chunks), including per-chunk STREAM
-/// framing, per-datagram relay+QUIC framing, ACKs, retransmits, and session
-/// handshake headroom. Returns `None` on overflow or if any file exceeds
-/// [`limits::MAX_CHUNKS`].
+/// (excluding directories, which send zero chunks), including per-file
+/// `DataHeader` framing, per-chunk STREAM framing, per-datagram relay+QUIC
+/// framing, ACKs, retransmits, and session handshake headroom. Returns `None`
+/// on overflow or if any file exceeds [`limits::MAX_CHUNKS`].
 pub fn estimated_wire_bytes(file_sizes: impl IntoIterator<Item = u64>) -> Option<u64> {
     let mut framed = 0u64;
     let mut any = false;
@@ -72,7 +75,10 @@ pub fn estimated_wire_bytes(file_sizes: impl IntoIterator<Item = u64>) -> Option
         any = true;
         let chunks = chunk_count(size)?;
         let overhead = chunks.checked_mul(limits::CHUNK_WIRE_OVERHEAD)?;
-        framed = framed.checked_add(size)?.checked_add(overhead)?;
+        framed = framed
+            .checked_add(size)?
+            .checked_add(limits::FILE_HEADER_WIRE_OVERHEAD)?
+            .checked_add(overhead)?;
     }
     if !any {
         return Some(0);
@@ -1127,27 +1133,60 @@ mod tests {
                 + framed.div_ceil(100 / limits::RELAY_WIRE_OVERHEAD_PCT)
                 + limits::RELAY_SESSION_OVERHEAD
         };
-        // Empty file sends 1 empty chunk -> CHUNK_WIRE_OVERHEAD + transport/session headroom.
+        // Empty file sends DataHeader + 1 empty chunk -> FILE_HEADER_WIRE_OVERHEAD + CHUNK_WIRE_OVERHEAD.
         assert_eq!(
             estimated_wire_bytes([0]),
-            Some(expected(limits::CHUNK_WIRE_OVERHEAD))
+            Some(expected(
+                limits::FILE_HEADER_WIRE_OVERHEAD + limits::CHUNK_WIRE_OVERHEAD
+            ))
         );
         // 1 MiB exact -> 1 chunk.
         assert_eq!(
             estimated_wire_bytes([limits::CHUNK_SIZE]),
-            Some(expected(limits::CHUNK_SIZE + limits::CHUNK_WIRE_OVERHEAD))
+            Some(expected(
+                limits::CHUNK_SIZE
+                    + limits::FILE_HEADER_WIRE_OVERHEAD
+                    + limits::CHUNK_WIRE_OVERHEAD
+            ))
         );
         // 1 MiB + 1 -> 2 chunks.
         assert_eq!(
             estimated_wire_bytes([limits::CHUNK_SIZE + 1]),
             Some(expected(
-                limits::CHUNK_SIZE + 1 + 2 * limits::CHUNK_WIRE_OVERHEAD
+                limits::CHUNK_SIZE
+                    + 1
+                    + limits::FILE_HEADER_WIRE_OVERHEAD
+                    + 2 * limits::CHUNK_WIRE_OVERHEAD
             ))
         );
         // Multiple files accumulate cleanly.
         assert_eq!(
             estimated_wire_bytes([100, 200]),
-            Some(expected(300 + 2 * limits::CHUNK_WIRE_OVERHEAD))
+            Some(expected(
+                300 + 2 * limits::FILE_HEADER_WIRE_OVERHEAD + 2 * limits::CHUNK_WIRE_OVERHEAD
+            ))
+        );
+        // Exact upper-bound check against worst-case encoded DataHeader frame.
+        let max_hdr = wire::DataHeader {
+            transfer_id: [0xff; 16],
+            entry: u64::MAX,
+            first_chunk: u64::MAX,
+        };
+        assert!(4 + (max_hdr.encode().len() as u64) <= limits::FILE_HEADER_WIRE_OVERHEAD);
+        // Regression test for 100,000 empty files: estimate must exceed actual header + chunk frames.
+        let actual_empty_frames: u64 = (0..limits::MAX_ENTRIES)
+            .map(|i| {
+                let hdr = wire::DataHeader {
+                    transfer_id: [0; 16],
+                    entry: i as u64,
+                    first_chunk: 0,
+                };
+                4 + hdr.encode().len() as u64 + limits::CHUNK_WIRE_OVERHEAD
+            })
+            .sum();
+        assert!(
+            estimated_wire_bytes(core::iter::repeat_n(0, limits::MAX_ENTRIES)).unwrap()
+                >= actual_empty_frames
         );
         // A ~1.9 GiB file would exceed the 2 GiB relay cap once per-datagram
         // relay+QUIC framing (~6.5%) and ACKs are counted, so pre-flight rejects it.
