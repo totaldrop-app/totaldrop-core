@@ -211,5 +211,7 @@
   "openLoginItemsSettings": "打开登录项",
   "sendSharedTextKept": "已输入的文本保持不变，未使用共享的文本。",
   "macosServiceSendText": "用 TotalDrop 发送文本",
-  "macosLocalNetworkUsage": "TotalDrop 使用你的本地网络在附近的设备之间直接发送加密文件，无需经过中继。"
+  "macosLocalNetworkUsage": "TotalDrop 使用你的本地网络在附近的设备之间直接发送加密文件，无需经过中继。",
+  "quitCleanupPendingTitle": "清理仍在进行中",
+  "quitCleanupPendingBody": "TotalDrop 仍在完成已停止传输的清理工作。请稍候或立即退出。"
 }

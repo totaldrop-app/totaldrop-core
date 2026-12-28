@@ -211,5 +211,7 @@
   "openLoginItemsSettings": "開啟登入項目",
   "sendSharedTextKept": "已輸入的文字保持不變，未使用分享的文字。",
   "macosServiceSendText": "用 TotalDrop 傳送文字",
-  "macosLocalNetworkUsage": "TotalDrop 使用您的區域網路在附近的裝置之間直接傳送加密檔案，無需透過中繼。"
+  "macosLocalNetworkUsage": "TotalDrop 使用您的區域網路在附近的裝置之間直接傳送加密檔案，無需透過中繼。",
+  "quitCleanupPendingTitle": "清理仍在進行中",
+  "quitCleanupPendingBody": "TotalDrop 仍在完成已停止傳輸的清理工作。請稍候或立即結束。"
 }

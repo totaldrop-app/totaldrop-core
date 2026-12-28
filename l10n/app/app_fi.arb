@@ -211,5 +211,7 @@
   "openLoginItemsSettings": "Avaa kirjautumiskohteet",
   "sendSharedTextKept": "Jo kirjoitettu teksti säilytettiin; jaettua tekstiä ei käytetty.",
   "macosServiceSendText": "Lähetä teksti TotalDropilla",
-  "macosLocalNetworkUsage": "TotalDrop käyttää lähiverkkoasi salattujen tiedostojen lähettämiseen suoraan lähellä olevien laitteiden välillä ilman välityspalvelinta."
+  "macosLocalNetworkUsage": "TotalDrop käyttää lähiverkkoasi salattujen tiedostojen lähettämiseen suoraan lähellä olevien laitteiden välillä ilman välityspalvelinta.",
+  "quitCleanupPendingTitle": "Siivous on yhä kesken",
+  "quitCleanupPendingBody": "TotalDrop viimeistelee yhä pysäytetyn siirron siivousta. Odota hetki tai lopeta nyt."
 }

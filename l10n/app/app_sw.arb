@@ -211,5 +211,7 @@
   "openLoginItemsSettings": "Fungua Vipengee vya Kuingia",
   "sendSharedTextKept": "Maandishi yaliyoandikwa tayari yamehifadhiwa; maandishi yaliyoshirikiwa hayakutumika.",
   "macosServiceSendText": "Tuma maandishi kwa TotalDrop",
-  "macosLocalNetworkUsage": "TotalDrop hutumia mtandao wako wa ndani kutuma faili zilizosimbwa moja kwa moja kati ya vifaa vilivyo karibu bila kupitia kituo cha kati."
+  "macosLocalNetworkUsage": "TotalDrop hutumia mtandao wako wa ndani kutuma faili zilizosimbwa moja kwa moja kati ya vifaa vilivyo karibu bila kupitia kituo cha kati.",
+  "quitCleanupPendingTitle": "Usafishaji bado unaendelea",
+  "quitCleanupPendingBody": "TotalDrop bado inakamilisha usafishaji wa uhamisho uliosimamishwa. Subiri kidogo au funga sasa."
 }

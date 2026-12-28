@@ -211,5 +211,7 @@
   "openLoginItemsSettings": "Åbn Loginemner",
   "sendSharedTextKept": "Den allerede indtastede tekst beholdes; den delte tekst blev ikke brugt.",
   "macosServiceSendText": "Send tekst med TotalDrop",
-  "macosLocalNetworkUsage": "TotalDrop bruger dit lokale netværk til at sende krypterede filer direkte mellem enheder i nærheden uden et relæ."
+  "macosLocalNetworkUsage": "TotalDrop bruger dit lokale netværk til at sende krypterede filer direkte mellem enheder i nærheden uden et relæ.",
+  "quitCleanupPendingTitle": "Oprydning er stadig i gang",
+  "quitCleanupPendingBody": "TotalDrop er stadig ved at afslutte oprydningen efter en stoppet overførsel. Vent et øjeblik, eller afslut nu."
 }

@@ -694,5 +694,13 @@
   "macosLocalNetworkUsage": "TotalDrop uses your local network to send encrypted files directly between nearby devices without going through a relay.",
   "@macosLocalNetworkUsage": {
     "description": "macOS Local Network permission prompt explaining why TotalDrop accesses nearby devices"
+  },
+  "quitCleanupPendingTitle": "Cleanup still running",
+  "@quitCleanupPendingTitle": {
+    "description": "macOS quit warning alert title shown when teardown times out or a late destroy-ack watcher is still active"
+  },
+  "quitCleanupPendingBody": "TotalDrop is still finishing cleanup for a stopped transfer. Wait a moment or quit now.",
+  "@quitCleanupPendingBody": {
+    "description": "macOS quit warning alert body explaining that cleanup for an already stopped transfer is still finishing"
   }
 }

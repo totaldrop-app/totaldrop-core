@@ -211,5 +211,7 @@
   "openLoginItemsSettings": "Oturum Açma Öğelerini aç",
   "sendSharedTextKept": "Yazılmış metin korundu; paylaşılan metin kullanılmadı.",
   "macosServiceSendText": "TotalDrop ile metin gönder",
-  "macosLocalNetworkUsage": "TotalDrop, şifrelenmiş dosyaları aktarma sunucusu kullanmadan yakındaki cihazlar arasında doğrudan göndermek için yerel ağınızı kullanır."
+  "macosLocalNetworkUsage": "TotalDrop, şifrelenmiş dosyaları aktarma sunucusu kullanmadan yakındaki cihazlar arasında doğrudan göndermek için yerel ağınızı kullanır.",
+  "quitCleanupPendingTitle": "Temizlik hâlâ sürüyor",
+  "quitCleanupPendingBody": "TotalDrop durdurulan bir aktarımın temizliğini hâlâ tamamlıyor. Biraz bekleyin veya şimdi çıkın."
 }

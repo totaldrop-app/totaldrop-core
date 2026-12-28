@@ -211,5 +211,7 @@
   "openLoginItemsSettings": "Buka Item Log Masuk",
   "sendSharedTextKept": "Teks yang telah ditaip dikekalkan; teks yang dikongsi tidak digunakan.",
   "macosServiceSendText": "Hantar teks dengan TotalDrop",
-  "macosLocalNetworkUsage": "TotalDrop menggunakan rangkaian setempat anda untuk menghantar fail disulitkan secara terus antara peranti berdekatan tanpa melalui geganti."
+  "macosLocalNetworkUsage": "TotalDrop menggunakan rangkaian setempat anda untuk menghantar fail disulitkan secara terus antara peranti berdekatan tanpa melalui geganti.",
+  "quitCleanupPendingTitle": "Pembersihan masih berjalan",
+  "quitCleanupPendingBody": "TotalDrop masih menyelesaikan pembersihan untuk pemindahan yang dihentikan. Tunggu sebentar atau keluar sekarang."
 }

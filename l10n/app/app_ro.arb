@@ -211,5 +211,7 @@
   "openLoginItemsSettings": "Deschide Lansare la login",
   "sendSharedTextKept": "Textul deja introdus a fost păstrat; textul partajat nu a fost folosit.",
   "macosServiceSendText": "Trimite text cu TotalDrop",
-  "macosLocalNetworkUsage": "TotalDrop folosește rețeaua locală pentru a trimite fișiere criptate direct între dispozitivele apropiate, fără releu."
+  "macosLocalNetworkUsage": "TotalDrop folosește rețeaua locală pentru a trimite fișiere criptate direct între dispozitivele apropiate, fără releu.",
+  "quitCleanupPendingTitle": "Curățarea este încă în desfășurare",
+  "quitCleanupPendingBody": "TotalDrop finalizează încă curățarea unui transfer oprit. Așteptați un moment sau ieșiți acum."
 }
