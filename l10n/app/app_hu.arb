@@ -200,5 +200,14 @@
   "settingsSendTo": "Fájlkezelő „Küldés” menüje",
   "settingsSendToBody": "Hozzáadja a TotalDropot a Fájlkezelő jobb gombos „Küldés” menüjéhez, hogy bármely mappából közvetlenül küldhessen fájlokat.",
   "receiveFilenameHidden": "Egy fájlnév rejtett karaktereket tartalmaz, amelyek U+… alakban látszanak. Elfogadás előtt alaposan ellenőrizze.",
-  "shareOpenAppManually": "Nyissa meg a TotalDropot a megosztott elemek küldésének folytatásához."
+  "shareOpenAppManually": "Nyissa meg a TotalDropot a megosztott elemek küldésének folytatásához.",
+  "errorRelayLimitExceeded": "Ez az átvitel meghaladja a hosztolt továbbító méretkorlátját. Közvetlen átvitelhez kapcsold ki az adatvédelmi módot, vagy használj saját továbbítót.",
+  "sendClipboardFilesKept": "A már kiválasztott fájlok megmaradtak, a vágólap nem lett felhasználva.",
+  "sendFlatpakUnreadable": "Néhány elem nem olvasható be a Flatpakból. Válassza ki őket a Fájlok hozzáadása gombbal, vagy zárja be ezt az ablakot, és próbálja újra.",
+  "settingsShortcut": "Gyorsbillentyű",
+  "settingsShortcutBody": "Nyissa meg bárhonnan a TotalDropot a vágólap küldésre kész szövegével. Semmi sem indul el, amíg kódot nem hoz létre.",
+  "settingsShortcutChange": "Gyorsbillentyű módosítása",
+  "settingsShortcutManual": "Ez az asztali környezet nem állít be innen alkalmazás-gyorsbillentyűket. Rendeljen billentyűt az asztali környezet vagy az ablakkezelő beállításaiban ehhez:",
+  "settingsShortcutSet": "Gyorsbillentyű megadása",
+  "settingsShortcutUnset": "Nincs megadva"
 }

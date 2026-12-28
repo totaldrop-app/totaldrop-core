@@ -200,5 +200,14 @@
   "settingsSendTo": "Menú «Enviar a» del Explorador de archivos",
   "settingsSendToBody": "Añade TotalDrop al menú contextual «Enviar a» del Explorador de archivos para enviar archivos directamente desde cualquier carpeta.",
   "receiveFilenameHidden": "Un nombre de archivo contiene caracteres ocultos, que se muestran como U+…. Revísalo con cuidado antes de aceptar.",
-  "shareOpenAppManually": "Abre TotalDrop para continuar enviando tus elementos compartidos."
+  "shareOpenAppManually": "Abre TotalDrop para continuar enviando tus elementos compartidos.",
+  "errorRelayLimitExceeded": "Esta transferencia supera el límite de tamaño del repetidor alojado. Desactiva el modo de privacidad para una transferencia directa o usa un repetidor propio.",
+  "sendClipboardFilesKept": "Se conservan los archivos ya seleccionados; no se usó el portapapeles.",
+  "sendFlatpakUnreadable": "Algunos elementos no se pueden leer desde el Flatpak. Elíjalos con Añadir archivos o cierre esta ventana y vuelva a intentarlo.",
+  "settingsShortcut": "Atajo de teclado",
+  "settingsShortcutBody": "Abre TotalDrop desde cualquier lugar con el texto del portapapeles listo para enviar. No se envía nada hasta que crees un código.",
+  "settingsShortcutChange": "Cambiar atajo",
+  "settingsShortcutManual": "Este escritorio no configura atajos de aplicaciones desde aquí. Asigna una tecla en los ajustes de tu escritorio o gestor de ventanas a:",
+  "settingsShortcutSet": "Asignar atajo",
+  "settingsShortcutUnset": "Sin asignar"
 }

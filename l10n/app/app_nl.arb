@@ -200,5 +200,14 @@
   "settingsSendTo": "Menu 'Kopiëren naar' in Verkenner",
   "settingsSendToBody": "Voegt TotalDrop toe aan het rechtermuisknopmenu 'Kopiëren naar' in Verkenner, zodat je bestanden direct vanuit elke map kunt versturen.",
   "receiveFilenameHidden": "Een bestandsnaam bevat verborgen tekens, getoond als U+…. Controleer de naam zorgvuldig voordat je accepteert.",
-  "shareOpenAppManually": "Open TotalDrop om door te gaan met het verzenden van je gedeelde items."
+  "shareOpenAppManually": "Open TotalDrop om door te gaan met het verzenden van je gedeelde items.",
+  "errorRelayLimitExceeded": "Deze overdracht overschrijdt de groottelimiet van de gehoste relay. Schakel de privacymodus uit voor een directe overdracht of gebruik een zelfgehoste relay.",
+  "sendClipboardFilesKept": "De al geselecteerde bestanden zijn bewaard; het klembord is niet gebruikt.",
+  "sendFlatpakUnreadable": "Sommige items kunnen niet vanuit de Flatpak worden gelezen. Kies ze met Bestanden toevoegen, of sluit dit venster en probeer het opnieuw.",
+  "settingsShortcut": "Sneltoets",
+  "settingsShortcutBody": "Open TotalDrop overal met de tekst van het klembord klaar om te versturen. Er wordt niets verstuurd totdat je een code aanmaakt.",
+  "settingsShortcutChange": "Sneltoets wijzigen",
+  "settingsShortcutManual": "Deze werkomgeving stelt hier geen programmasneltoetsen in. Koppel in de instellingen van je werkomgeving of vensterbeheerder een toets aan:",
+  "settingsShortcutSet": "Sneltoets instellen",
+  "settingsShortcutUnset": "Niet ingesteld"
 }

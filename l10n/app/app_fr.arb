@@ -200,5 +200,14 @@
   "settingsSendTo": "Menu « Envoyer vers » de l’Explorateur de fichiers",
   "settingsSendToBody": "Ajoute TotalDrop au menu contextuel « Envoyer vers » de l’Explorateur de fichiers pour envoyer des fichiers directement depuis n’importe quel dossier.",
   "receiveFilenameHidden": "Un nom de fichier contient des caractères cachés, affichés sous la forme U+…. Vérifiez-le attentivement avant d’accepter.",
-  "shareOpenAppManually": "Ouvrez TotalDrop pour continuer l’envoi de vos éléments partagés."
+  "shareOpenAppManually": "Ouvrez TotalDrop pour continuer l’envoi de vos éléments partagés.",
+  "errorRelayLimitExceeded": "Ce transfert dépasse la limite de taille du relais hébergé. Désactivez le mode confidentialité pour un transfert direct ou utilisez un relais auto-hébergé.",
+  "sendClipboardFilesKept": "Les fichiers déjà sélectionnés sont conservés ; le presse-papiers n’a pas été utilisé.",
+  "sendFlatpakUnreadable": "Impossible de lire certains éléments depuis le Flatpak. Choisissez-les avec Ajouter des fichiers, ou fermez cette fenêtre et réessayez.",
+  "settingsShortcut": "Raccourci clavier",
+  "settingsShortcutBody": "Ouvrez TotalDrop de n'importe où avec le texte du presse-papiers prêt à être envoyé. Rien n'est envoyé tant que vous ne créez pas de code.",
+  "settingsShortcutChange": "Modifier le raccourci",
+  "settingsShortcutManual": "Ce bureau ne configure pas les raccourcis d'application d'ici. Associez une touche dans les paramètres de votre bureau ou gestionnaire de fenêtres à :",
+  "settingsShortcutSet": "Définir un raccourci",
+  "settingsShortcutUnset": "Non défini"
 }

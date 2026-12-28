@@ -200,5 +200,14 @@
   "settingsSendTo": "Resurssienhallinnan Lähetä kohteeseen -valikko",
   "settingsSendToBody": "Lisää TotalDropin Resurssienhallinnan hiiren kakkospainikkeen Lähetä kohteeseen -valikkoon, jotta voit lähettää tiedostoja suoraan mistä tahansa kansiosta.",
   "receiveFilenameHidden": "Tiedostonimessä on piilomerkkejä, jotka näytetään muodossa U+…. Tarkista se huolellisesti ennen hyväksymistä.",
-  "shareOpenAppManually": "Avaa TotalDrop jatkaaksesi jakamiesi kohteiden lähettämistä."
+  "shareOpenAppManually": "Avaa TotalDrop jatkaaksesi jakamiesi kohteiden lähettämistä.",
+  "errorRelayLimitExceeded": "Tämä siirto ylittää ylläpidetyn välityspalvelimen kokorajan. Poista yksityisyystila käytöstä suoraa siirtoa varten tai käytä itse ylläpidettyä välityspalvelinta.",
+  "sendClipboardFilesKept": "Jo valitut tiedostot säilytettiin, leikepöytää ei käytetty.",
+  "sendFlatpakUnreadable": "Joitakin kohteita ei voi lukea Flatpakista. Valitse ne kohdasta Lisää tiedostoja tai sulje tämä ikkuna ja yritä uudelleen.",
+  "settingsShortcut": "Pikanäppäin",
+  "settingsShortcutBody": "Avaa TotalDrop mistä tahansa leikepöydän teksti valmiina lähetettäväksi. Mitään ei lähetetä ennen kuin luot koodin.",
+  "settingsShortcutChange": "Vaihda pikanäppäin",
+  "settingsShortcutManual": "Tämä työpöytä ei aseta sovellusten pikanäppäimiä täältä. Sido näppäin työpöydän tai ikkunointiohjelman asetuksissa komentoon:",
+  "settingsShortcutSet": "Aseta pikanäppäin",
+  "settingsShortcutUnset": "Ei asetettu"
 }

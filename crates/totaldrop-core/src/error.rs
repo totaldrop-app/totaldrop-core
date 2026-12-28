@@ -15,6 +15,8 @@ pub enum Error {
     PeerLeft,
     /// The rendezvous server refused a request or could not be reached.
     Rendezvous(String),
+    /// A write to the rendezvous server did not finish in time.
+    RendezvousTimeout,
     /// No network path to the other device worked.
     Connect(String),
     /// The other side broke the protocol.
@@ -33,6 +35,15 @@ pub enum Error {
     Code(totaldrop_proto::CodeError),
     /// The operating system's random number generator failed.
     Random,
+    /// The transfer exceeds the hosted relay size limit before connecting
+    /// (ADR 0027). Direct peer-to-peer transfers and custom self-hosted relays
+    /// are not blocked by this limit.
+    RelayLimitExceeded {
+        /// Estimated wire bytes to send.
+        bytes: u64,
+        /// Hosted relay cap in bytes.
+        limit: u64,
+    },
 }
 
 impl core::fmt::Display for Error {
@@ -43,6 +54,7 @@ impl core::fmt::Display for Error {
             ),
             Error::PeerLeft => f.write_str("the other side left"),
             Error::Rendezvous(m) => write!(f, "rendezvous server: {m}"),
+            Error::RendezvousTimeout => f.write_str("rendezvous server: timed out"),
             Error::Connect(m) => write!(f, "could not connect to the other device: {m}"),
             Error::Protocol(m) => write!(f, "protocol error: {m}"),
             Error::InvalidOffer(m) => write!(f, "invalid offer: {m}"),
@@ -52,6 +64,10 @@ impl core::fmt::Display for Error {
             Error::Io(e) => write!(f, "{e}"),
             Error::Code(e) => write!(f, "{e}"),
             Error::Random => f.write_str("the random number generator failed"),
+            Error::RelayLimitExceeded { bytes, limit } => write!(
+                f,
+                "transfer exceeds the hosted relay limit ({bytes} > {limit} bytes); send directly or use a self-hosted relay"
+            ),
         }
     }
 }
@@ -206,7 +222,9 @@ impl Error {
     pub fn cause(&self) -> Cause {
         use std::io::ErrorKind as K;
         match self {
+            Error::RendezvousTimeout => Cause::TimedOut,
             Error::Connect(m) => connect_cause(m),
+            Error::RelayLimitExceeded { .. } => Cause::Relay,
             Error::Protocol(m) => protocol_cause(m),
             Error::Io(e) => match e.kind() {
                 K::StorageFull | K::QuotaExceeded => Cause::DiskFull,
@@ -408,6 +426,13 @@ mod tests {
             Error::Rendezvous("connection refused".into()).cause(),
             Cause::Unknown
         );
+        assert_eq!(Error::RendezvousTimeout.cause(), Cause::TimedOut);
+        assert_eq!(
+            Error::RendezvousTimeout.to_string(),
+            "rendezvous server: timed out"
+        );
+        assert!(!Error::RendezvousTimeout.is_code_not_in_use());
+        assert!(!Error::RendezvousTimeout.is_bad_server_address());
         assert_eq!(
             Error::Protocol("undecodable message").cause(),
             Cause::Protocol
@@ -443,5 +468,15 @@ mod tests {
         assert_eq!(limited.cause(), Cause::Unknown);
         assert!(!Error::Rendezvous("connection refused".into()).is_rate_limited());
         assert!(!Error::Connect("too many requests".into()).is_rate_limited());
+    }
+
+    #[test]
+    fn relay_limit_exceeded_cause_and_display() {
+        let limit_err = Error::RelayLimitExceeded {
+            bytes: 3 * 1024 * 1024 * 1024,
+            limit: 2 * 1024 * 1024 * 1024,
+        };
+        assert_eq!(limit_err.cause(), Cause::Relay);
+        assert!(limit_err.to_string().contains("hosted relay limit"));
     }
 }

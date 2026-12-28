@@ -200,5 +200,14 @@
   "settingsSendTo": "Nabídka Odeslat v Průzkumníku souborů",
   "settingsSendToBody": "Přidá TotalDrop do kontextové nabídky Odeslat v Průzkumníku souborů, abyste mohli posílat soubory přímo z libovolné složky.",
   "receiveFilenameHidden": "Název souboru obsahuje skryté znaky, zobrazené jako U+…. Před přijetím jej pečlivě zkontrolujte.",
-  "shareOpenAppManually": "Pro pokračování v odesílání sdílených položek otevřete TotalDrop."
+  "shareOpenAppManually": "Pro pokračování v odesílání sdílených položek otevřete TotalDrop.",
+  "errorRelayLimitExceeded": "Tento přenos překračuje limit velikosti hostovaného přenašeče. Pro přímý přenos vypněte režim soukromí nebo použijte vlastní přenašeč.",
+  "sendClipboardFilesKept": "Vybrané soubory zůstaly, schránka nebyla použita.",
+  "sendFlatpakUnreadable": "Některé položky nelze z Flatpaku přečíst. Vyberte je pomocí Přidat soubory, nebo toto okno zavřete a zkuste to znovu.",
+  "settingsShortcut": "Klávesová zkratka",
+  "settingsShortcutBody": "Otevřete TotalDrop odkudkoli s textem ze schránky připraveným k odeslání. Nic se neodešle, dokud nevytvoříte kód.",
+  "settingsShortcutChange": "Změnit zkratku",
+  "settingsShortcutManual": "Toto prostředí nenastavuje zkratky aplikací odtud. Přiřaďte klávesu v nastavení prostředí nebo správce oken příkazu:",
+  "settingsShortcutSet": "Nastavit zkratku",
+  "settingsShortcutUnset": "Nenastaveno"
 }

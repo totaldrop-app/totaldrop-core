@@ -200,5 +200,14 @@
   "settingsSendTo": "תפריט 'שלח אל' בסייר הקבצים",
   "settingsSendToBody": "מוסיף את TotalDrop לתפריט הלחיצה הימנית 'שלח אל' בסייר הקבצים כדי לשלוח קבצים ישירות מכל תיקייה.",
   "receiveFilenameHidden": "שם קובץ מכיל תווים נסתרים, המוצגים כ־U+…. יש לבדוק אותו בקפידה לפני האישור.",
-  "shareOpenAppManually": "פתח את TotalDrop כדי להמשיך בשליחת הפריטים ששותפו."
+  "shareOpenAppManually": "פתח את TotalDrop כדי להמשיך בשליחת הפריטים ששותפו.",
+  "errorRelayLimitExceeded": "העברה זו חורגת ממגבלת הגודל של הממסר המתארח. כבו את מצב הפרטיות להעברה ישירה, או השתמשו בממסר באירוח עצמי.",
+  "sendClipboardFilesKept": "הקבצים שכבר נבחרו נשמרו; הלוח לא שימש.",
+  "sendFlatpakUnreadable": "לא ניתן לקרוא חלק מהפריטים מ־Flatpak. בחרו אותם דרך הוספת קבצים, או סגרו את החלון הזה ונסו שוב.",
+  "settingsShortcut": "קיצור מקלדת",
+  "settingsShortcutBody": "פתיחת TotalDrop מכל מקום כשהטקסט מהלוח מוכן לשליחה. דבר אינו נשלח עד ליצירת קוד.",
+  "settingsShortcutChange": "שינוי קיצור",
+  "settingsShortcutManual": "שולחן עבודה זה אינו מגדיר מכאן קיצורי יישומים. יש לשייך מקש בהגדרות שולחן העבודה או מנהל החלונות לפקודה:",
+  "settingsShortcutSet": "הגדרת קיצור",
+  "settingsShortcutUnset": "לא הוגדר"
 }

@@ -200,5 +200,14 @@
   "settingsSendTo": "Menyu ya 'Tuma kwa' ya File Explorer",
   "settingsSendToBody": "Huongeza TotalDrop kwenye menyu ya kubofya kulia ya 'Tuma kwa' katika File Explorer ili uweze kutuma faili moja kwa moja kutoka kwenye folda yoyote.",
   "receiveFilenameHidden": "Jina la faili lina herufi zilizofichwa, zinazoonyeshwa kama U+…. Likague kwa makini kabla ya kukubali.",
-  "shareOpenAppManually": "Fungua TotalDrop ili kuendelea kutuma vipengee ulivyoshiriki."
+  "shareOpenAppManually": "Fungua TotalDrop ili kuendelea kutuma vipengee ulivyoshiriki.",
+  "errorRelayLimitExceeded": "Uhamisho huu unazidi kikomo cha ukubwa cha kipokezi kilichopangishwa. Zima hali ya faragha kwa uhamisho wa moja kwa moja, au tumia kipokezi unachopangisha mwenyewe.",
+  "sendClipboardFilesKept": "Faili zilizokwisha chaguliwa zimebaki; ubao wa kunakili haukutumika.",
+  "sendFlatpakUnreadable": "Baadhi ya vipengee haviwezi kusomwa kutoka Flatpak. Vichague kupitia Ongeza faili, au funga dirisha hili kisha ujaribu tena.",
+  "settingsShortcut": "Njia ya mkato ya kibodi",
+  "settingsShortcutBody": "Fungua TotalDrop popote ukiwa na maandishi ya ubao wa kunakili tayari kutumwa. Hakuna kinachotumwa hadi uunde msimbo.",
+  "settingsShortcutChange": "Badilisha njia ya mkato",
+  "settingsShortcutManual": "Eneo-kazi hili haliweki njia za mkato za programu kutokea hapa. Unganisha kitufe katika mipangilio ya eneo-kazi au kidhibiti madirisha na amri:",
+  "settingsShortcutSet": "Weka njia ya mkato",
+  "settingsShortcutUnset": "Haijawekwa"
 }

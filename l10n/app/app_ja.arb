@@ -200,5 +200,14 @@
   "settingsSendTo": "エクスプローラーの「送る」メニュー",
   "settingsSendToBody": "エクスプローラーの右クリック「送る」メニューに TotalDrop を追加し、どのフォルダーからでも直接ファイルを送信できるようにします。",
   "receiveFilenameHidden": "ファイル名に見えない文字が含まれており、U+… の形で表示しています。受け取る前によく確認してください。",
-  "shareOpenAppManually": "共有した項目の送信を続けるには、TotalDrop を開いてください。"
+  "shareOpenAppManually": "共有した項目の送信を続けるには、TotalDrop を開いてください。",
+  "errorRelayLimitExceeded": "この転送はホスト型リレーのサイズ上限を超えています。直接転送するためにプライバシーモードをオフにするか、セルフホスト型リレーを使用してください。",
+  "sendClipboardFilesKept": "選択済みのファイルはそのままです。クリップボードは使われていません。",
+  "sendFlatpakUnreadable": "一部の項目は Flatpak 版からは読み取れません。「ファイルを追加」で選ぶか、このウィンドウを閉じてやり直してください。",
+  "settingsShortcut": "キーボードショートカット",
+  "settingsShortcutBody": "どこからでもクリップボードのテキストを送信できる状態で TotalDrop を開きます。コードを作成するまで何も送信されません。",
+  "settingsShortcutChange": "ショートカットを変更",
+  "settingsShortcutManual": "このデスクトップではここからアプリのショートカットを設定できません。デスクトップまたはウィンドウマネージャーの設定でキーを次のコマンドに割り当ててください：",
+  "settingsShortcutSet": "ショートカットを設定",
+  "settingsShortcutUnset": "未設定"
 }

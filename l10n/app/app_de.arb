@@ -200,5 +200,14 @@
   "settingsSendTo": "„Senden an“-Menü im Datei-Explorer",
   "settingsSendToBody": "Fügt TotalDrop zum Kontextmenü „Senden an“ im Datei-Explorer hinzu, damit Sie Dateien direkt aus jedem Ordner senden können.",
   "receiveFilenameHidden": "Ein Dateiname enthält versteckte Zeichen, angezeigt als U+…. Prüfen Sie ihn sorgfältig, bevor Sie annehmen.",
-  "shareOpenAppManually": "Öffnen Sie TotalDrop, um das Senden Ihrer geteilten Elemente fortzusetzen."
+  "shareOpenAppManually": "Öffnen Sie TotalDrop, um das Senden Ihrer geteilten Elemente fortzusetzen.",
+  "errorRelayLimitExceeded": "Diese Übertragung überschreitet das Größenlimit des gehosteten Relays. Deaktiviere den Datenschutzmodus für eine direkte Übertragung oder verwende ein selbst gehostetes Relay.",
+  "sendClipboardFilesKept": "Die bereits ausgewählten Dateien bleiben erhalten; die Zwischenablage wurde nicht verwendet.",
+  "sendFlatpakUnreadable": "Einige Elemente können aus dem Flatpak nicht gelesen werden. Wählen Sie sie über Dateien hinzufügen aus, oder schließen Sie dieses Fenster und versuchen Sie es erneut.",
+  "settingsShortcut": "Tastenkürzel",
+  "settingsShortcutBody": "TotalDrop von überall mit dem Text aus der Zwischenablage versandbereit öffnen. Nichts wird gesendet, bevor Sie einen Code erstellen.",
+  "settingsShortcutChange": "Tastenkürzel ändern",
+  "settingsShortcutManual": "Diese Arbeitsumgebung richtet App-Tastenkürzel nicht von hier aus ein. Weisen Sie in den Einstellungen Ihrer Arbeitsumgebung oder Ihres Fenstermanagers diesem Befehl eine Taste zu:",
+  "settingsShortcutSet": "Tastenkürzel festlegen",
+  "settingsShortcutUnset": "Nicht festgelegt"
 }
