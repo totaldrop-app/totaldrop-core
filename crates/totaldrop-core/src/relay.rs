@@ -153,7 +153,7 @@ pub fn check_url(url: &str) -> Result<()> {
 /// at, and one loop reads every answer and matches it to its request by
 /// server address and transaction id: two readers on one socket would
 /// take each other's answers. Once one server has answered, the other
-/// gets [`AFTER_ANSWER`] more; a second round asks again only when
+/// gets `AFTER_ANSWER` more; a second round asks again only when
 /// nothing answered. Empty when nothing answers (for example when UDP is
 /// blocked). IPv6 is asked only where a dial would go out from an
 /// announced address, so the hardware (EUI-64) address never reaches a
@@ -471,7 +471,7 @@ impl Link {
 
     /// Reconnect to the relay at once when `change` signals that the
     /// system's active network changed (#32, decision 0018): a WebSocket
-    /// bound to the old route stalls silently until [`SILENCE`], whereas a
+    /// bound to the old route stalls silently until `SILENCE`, whereas a
     /// fresh sign-in with the same key replaces it immediately (#190).
     pub fn reconnect_on(&self, change: &crate::path::NetworkChange) {
         let rx = change.subscribe();
@@ -497,11 +497,11 @@ impl Drop for Link {
 /// pause (#185): both relays end the other side's connection when one
 /// side's closes, and QUIC rides out a short gap. The relay lets a new
 /// sign-in with the same key replace a socket that died unnoticed (#190).
-/// After [`Limits::refused`] tries in a row that carried nothing from the
+/// After `Limits::refused` tries in a row that carried nothing from the
 /// peer, the link gives up. Failures are otherwise silent: the relay is only
 /// one of the paths. A connection that dies without either end noticing
 /// is given up once datagrams go out and nothing comes back for 10 seconds
-/// ([`SILENCE`]).
+/// (`SILENCE`).
 pub fn spawn(
     url: String,
     own: Arc<EndpointKey>,

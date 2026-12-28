@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 The TotalDrop Contributors
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
+# OSV-Scanner (used by OpenSSF Scorecard's Vulnerabilities check). Keep this
+# list identical to [advisories].ignore in deny.toml; CI verifies parity via
+# tools/check_advisory_ignores.py.
+#
+# No advisory is ignored. Any ignore requires a reason and removal condition.
+IgnoredVulns = []

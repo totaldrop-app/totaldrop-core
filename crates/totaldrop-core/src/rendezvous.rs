@@ -351,7 +351,7 @@ impl Mailbox {
     ///
     /// The server ends the connection once it has handled `CLOSE`, so this
     /// waits for that before hanging up itself; the whole call takes at
-    /// most [`CLOSE_WAIT`]. Against the production server, hanging up at
+    /// most `CLOSE_WAIT`. Against the production server, hanging up at
     /// once sometimes cost both the last `ADD` and the `CLOSE`: the other
     /// side got a `lonely` `peer_closed` without our hints (#191). Probably
     /// the socket was dropped with unread data, so it was reset and frames

@@ -52,6 +52,12 @@ jobs:
         env:
           TOTALDROP_REQUIRE_IPV6: "1"
         run: cargo test --workspace --locked
+      - name: Rustdoc
+        if: runner.os == 'Linux'
+        shell: bash
+        env:
+          RUSTDOCFLAGS: -D warnings
+        run: cargo doc --workspace --no-deps --locked
       - name: Build & test hardened Windows x86-64 profile (CFG/CET/static CRT)
         if: matrix.os == 'windows-latest'
         shell: bash
@@ -64,11 +70,15 @@ jobs:
         env:
           TOTALDROP_REQUIRE_IPV6: "1"
         run: ./targets/build-arch.sh windows-aarch64 --test --locked
-      - name: Test upstream delta, 35-language codegen & cloud sync tools
+      - name: Test crate layering, advisory parity, upstream delta, 35-language codegen & cloud sync tools
         if: runner.os == 'Linux'
         shell: bash
         run: |
-          python3 -m py_compile tools/sync_upstream_delta.py tools/test_sync_upstream_delta.py tools/sync_gdrive_cloud.py tools/l10n_codegen.py tools/test_l10n_codegen.py
+          python3 -m py_compile tools/check_layers.py tools/test_check_layers.py tools/check_advisory_ignores.py tools/test_check_advisory_ignores.py tools/sync_upstream_delta.py tools/test_sync_upstream_delta.py tools/sync_gdrive_cloud.py tools/l10n_codegen.py tools/test_l10n_codegen.py
+          python3 tools/check_layers.py
+          python3 tools/test_check_layers.py -v
+          python3 tools/check_advisory_ignores.py
+          python3 tools/test_check_advisory_ignores.py -v
           python3 tools/test_sync_upstream_delta.py -v
           python3 tools/l10n_codegen.py --check
           python3 tools/test_l10n_codegen.py -v
