@@ -200,5 +200,14 @@
   "settingsSendTo": "檔案總管「傳送到」功能表",
   "settingsSendToBody": "將 TotalDrop 加入檔案總管右鍵「傳送到」功能表，以便直接從任何資料夾傳送檔案。",
   "receiveFilenameHidden": "檔案名稱中含有隱藏字元，顯示為 U+…。接受前請仔細檢查。",
-  "shareOpenAppManually": "請開啟 TotalDrop 以繼續傳送您分享的項目。"
+  "shareOpenAppManually": "請開啟 TotalDrop 以繼續傳送您分享的項目。",
+  "errorRelayLimitExceeded": "此次傳輸超出了託管中繼的大小限制。請關閉隱私模式以進行直連傳輸，或使用自建中繼。",
+  "sendClipboardFilesKept": "已選的檔案保持不變，未使用剪貼簿。",
+  "sendFlatpakUnreadable": "無法從 Flatpak 讀取某些項目。請透過「新增檔案」選擇它們，或關閉此視窗後再試一次。",
+  "settingsShortcut": "鍵盤快捷鍵",
+  "settingsShortcutBody": "在任何位置開啟 TotalDrop，剪貼簿中的文字已準備好傳送。在你建立代碼前不會傳送任何內容。",
+  "settingsShortcutChange": "變更快捷鍵",
+  "settingsShortcutManual": "目前桌面不支援在此處設定應用程式快捷鍵。請在桌面或視窗管理員設定中將按鍵綁定到：",
+  "settingsShortcutSet": "設定快捷鍵",
+  "settingsShortcutUnset": "未設定"
 }

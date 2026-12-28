@@ -11,8 +11,8 @@
     "en",
     "tr"
   ],
-  "appTemplateKeys": 190,
-  "cliTemplateKeys": 77,
+  "appTemplateKeys": 201,
+  "cliTemplateKeys": 78,
   "criticalKeys": [
     "cliErrInvalidOffer",
     "cliErrWrongCode",
@@ -32,280 +32,280 @@
       "autonym": "العربية",
       "dir": "rtl",
       "reviewed": false,
-      "appTranslatedKeys": 190,
-      "cliTranslatedKeys": 77
+      "appTranslatedKeys": 201,
+      "cliTranslatedKeys": 78
     },
     {
       "tag": "bn",
       "autonym": "বাংলা",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 190,
-      "cliTranslatedKeys": 77
+      "appTranslatedKeys": 201,
+      "cliTranslatedKeys": 78
     },
     {
       "tag": "cs",
       "autonym": "Čeština",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 190,
-      "cliTranslatedKeys": 77
+      "appTranslatedKeys": 201,
+      "cliTranslatedKeys": 78
     },
     {
       "tag": "da",
       "autonym": "Dansk",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 190,
-      "cliTranslatedKeys": 77
+      "appTranslatedKeys": 201,
+      "cliTranslatedKeys": 78
     },
     {
       "tag": "de",
       "autonym": "Deutsch",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 190,
-      "cliTranslatedKeys": 77
+      "appTranslatedKeys": 201,
+      "cliTranslatedKeys": 78
     },
     {
       "tag": "el",
       "autonym": "Ελληνικά",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 190,
-      "cliTranslatedKeys": 77
+      "appTranslatedKeys": 201,
+      "cliTranslatedKeys": 78
     },
     {
       "tag": "en",
       "autonym": "English",
       "dir": "ltr",
       "reviewed": true,
-      "appTranslatedKeys": 190,
-      "cliTranslatedKeys": 77
+      "appTranslatedKeys": 201,
+      "cliTranslatedKeys": 78
     },
     {
       "tag": "es",
       "autonym": "Español",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 190,
-      "cliTranslatedKeys": 77
+      "appTranslatedKeys": 201,
+      "cliTranslatedKeys": 78
     },
     {
       "tag": "fa",
       "autonym": "فارسی",
       "dir": "rtl",
       "reviewed": false,
-      "appTranslatedKeys": 190,
-      "cliTranslatedKeys": 77
+      "appTranslatedKeys": 201,
+      "cliTranslatedKeys": 78
     },
     {
       "tag": "fi",
       "autonym": "Suomi",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 190,
-      "cliTranslatedKeys": 77
+      "appTranslatedKeys": 201,
+      "cliTranslatedKeys": 78
     },
     {
       "tag": "fr",
       "autonym": "Français",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 190,
-      "cliTranslatedKeys": 77
+      "appTranslatedKeys": 201,
+      "cliTranslatedKeys": 78
     },
     {
       "tag": "he",
       "autonym": "עברית",
       "dir": "rtl",
       "reviewed": false,
-      "appTranslatedKeys": 190,
-      "cliTranslatedKeys": 77
+      "appTranslatedKeys": 201,
+      "cliTranslatedKeys": 78
     },
     {
       "tag": "hi",
       "autonym": "हिन्दी",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 190,
-      "cliTranslatedKeys": 77
+      "appTranslatedKeys": 201,
+      "cliTranslatedKeys": 78
     },
     {
       "tag": "hu",
       "autonym": "Magyar",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 190,
-      "cliTranslatedKeys": 77
+      "appTranslatedKeys": 201,
+      "cliTranslatedKeys": 78
     },
     {
       "tag": "id",
       "autonym": "Bahasa Indonesia",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 190,
-      "cliTranslatedKeys": 77
+      "appTranslatedKeys": 201,
+      "cliTranslatedKeys": 78
     },
     {
       "tag": "it",
       "autonym": "Italiano",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 190,
-      "cliTranslatedKeys": 77
+      "appTranslatedKeys": 201,
+      "cliTranslatedKeys": 78
     },
     {
       "tag": "ja",
       "autonym": "日本語",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 190,
-      "cliTranslatedKeys": 77
+      "appTranslatedKeys": 201,
+      "cliTranslatedKeys": 78
     },
     {
       "tag": "ko",
       "autonym": "한국어",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 190,
-      "cliTranslatedKeys": 77
+      "appTranslatedKeys": 201,
+      "cliTranslatedKeys": 78
     },
     {
       "tag": "ms",
       "autonym": "Bahasa Melayu",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 190,
-      "cliTranslatedKeys": 77
+      "appTranslatedKeys": 201,
+      "cliTranslatedKeys": 78
     },
     {
       "tag": "nb",
       "autonym": "Norsk bokmål",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 190,
-      "cliTranslatedKeys": 77
+      "appTranslatedKeys": 201,
+      "cliTranslatedKeys": 78
     },
     {
       "tag": "nl",
       "autonym": "Nederlands",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 190,
-      "cliTranslatedKeys": 77
+      "appTranslatedKeys": 201,
+      "cliTranslatedKeys": 78
     },
     {
       "tag": "pl",
       "autonym": "Polski",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 190,
-      "cliTranslatedKeys": 77
+      "appTranslatedKeys": 201,
+      "cliTranslatedKeys": 78
     },
     {
       "tag": "pt-BR",
       "autonym": "Português (Brasil)",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 190,
-      "cliTranslatedKeys": 77
+      "appTranslatedKeys": 201,
+      "cliTranslatedKeys": 78
     },
     {
       "tag": "pt-PT",
       "autonym": "Português (Portugal)",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 190,
-      "cliTranslatedKeys": 77
+      "appTranslatedKeys": 201,
+      "cliTranslatedKeys": 78
     },
     {
       "tag": "ro",
       "autonym": "Română",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 190,
-      "cliTranslatedKeys": 77
+      "appTranslatedKeys": 201,
+      "cliTranslatedKeys": 78
     },
     {
       "tag": "ru",
       "autonym": "Русский",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 190,
-      "cliTranslatedKeys": 77
+      "appTranslatedKeys": 201,
+      "cliTranslatedKeys": 78
     },
     {
       "tag": "sv",
       "autonym": "Svenska",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 190,
-      "cliTranslatedKeys": 77
+      "appTranslatedKeys": 201,
+      "cliTranslatedKeys": 78
     },
     {
       "tag": "sw",
       "autonym": "Kiswahili",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 190,
-      "cliTranslatedKeys": 77
+      "appTranslatedKeys": 201,
+      "cliTranslatedKeys": 78
     },
     {
       "tag": "th",
       "autonym": "ไทย",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 190,
-      "cliTranslatedKeys": 77
+      "appTranslatedKeys": 201,
+      "cliTranslatedKeys": 78
     },
     {
       "tag": "tr",
       "autonym": "Türkçe",
       "dir": "ltr",
       "reviewed": true,
-      "appTranslatedKeys": 190,
-      "cliTranslatedKeys": 77
+      "appTranslatedKeys": 201,
+      "cliTranslatedKeys": 78
     },
     {
       "tag": "uk",
       "autonym": "Українська",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 190,
-      "cliTranslatedKeys": 77
+      "appTranslatedKeys": 201,
+      "cliTranslatedKeys": 78
     },
     {
       "tag": "ur",
       "autonym": "اردو",
       "dir": "rtl",
       "reviewed": false,
-      "appTranslatedKeys": 190,
-      "cliTranslatedKeys": 77
+      "appTranslatedKeys": 201,
+      "cliTranslatedKeys": 78
     },
     {
       "tag": "vi",
       "autonym": "Tiếng Việt",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 190,
-      "cliTranslatedKeys": 77
+      "appTranslatedKeys": 201,
+      "cliTranslatedKeys": 78
     },
     {
       "tag": "zh-Hans",
       "autonym": "简体中文",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 190,
-      "cliTranslatedKeys": 77
+      "appTranslatedKeys": 201,
+      "cliTranslatedKeys": 78
     },
     {
       "tag": "zh-Hant",
       "autonym": "繁體中文",
       "dir": "ltr",
       "reviewed": false,
-      "appTranslatedKeys": 190,
-      "cliTranslatedKeys": 77
+      "appTranslatedKeys": 201,
+      "cliTranslatedKeys": 78
     }
   ]
 }

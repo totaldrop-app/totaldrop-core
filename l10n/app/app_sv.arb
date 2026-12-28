@@ -200,5 +200,14 @@
   "settingsSendTo": "Menyn Skicka till i Utforskaren",
   "settingsSendToBody": "Lägger till TotalDrop i högerklicksmenyn Skicka till i Utforskaren så att du kan skicka filer direkt från valfri mapp.",
   "receiveFilenameHidden": "Ett filnamn innehåller dolda tecken, som visas som U+…. Kontrollera det noggrant innan du accepterar.",
-  "shareOpenAppManually": "Öppna TotalDrop för att fortsätta skicka dina delade objekt."
+  "shareOpenAppManually": "Öppna TotalDrop för att fortsätta skicka dina delade objekt.",
+  "errorRelayLimitExceeded": "Den här överföringen överskrider storleksgränsen för det värdbaserade reläet. Stäng av integritetsläget för direktöverföring eller använd ett eget relä.",
+  "sendClipboardFilesKept": "De filer som redan valts behölls; urklippet användes inte.",
+  "sendFlatpakUnreadable": "Vissa objekt kan inte läsas från Flatpak. Välj dem med Lägg till filer, eller stäng det här fönstret och försök igen.",
+  "settingsShortcut": "Kortkommando",
+  "settingsShortcutBody": "Öppna TotalDrop var som helst med texten från urklipp redo att skickas. Ingenting skickas förrän du skapar en kod.",
+  "settingsShortcutChange": "Ändra kortkommando",
+  "settingsShortcutManual": "Det här skrivbordet ställer inte in programgenvägar härifrån. Knyt en tangent i inställningarna för ditt skrivbord eller din fönsterhanterare till:",
+  "settingsShortcutSet": "Ange kortkommando",
+  "settingsShortcutUnset": "Inte inställt"
 }

@@ -200,5 +200,14 @@
   "settingsSendTo": "Send til-menyen i Filutforsker",
   "settingsSendToBody": "Legger til TotalDrop i høyreklikkmenyen «Send til» i Filutforsker slik at du kan sende filer direkte fra enhver mappe.",
   "receiveFilenameHidden": "Et filnavn inneholder skjulte tegn, som vises som U+…. Kontroller det nøye før du godtar.",
-  "shareOpenAppManually": "Åpne TotalDrop for å fortsette sendingen av de delte elementene dine."
+  "shareOpenAppManually": "Åpne TotalDrop for å fortsette sendingen av de delte elementene dine.",
+  "errorRelayLimitExceeded": "Denne overføringen overstiger størrelsesgrensen for det vertsbaserte reléet. Slå av personvernmodus for direkte overføring, eller bruk et eget relé.",
+  "sendClipboardFilesKept": "Filene som alt er valgt, er beholdt; utklippstavlen ble ikke brukt.",
+  "sendFlatpakUnreadable": "Noen elementer kan ikke leses fra Flatpak. Velg dem med Legg til filer, eller lukk dette vinduet og prøv igjen.",
+  "settingsShortcut": "Tastatursnarvei",
+  "settingsShortcutBody": "Åpne TotalDrop hvor som helst med teksten på utklippstavlen klar til å sendes. Ingenting sendes før du lager en kode.",
+  "settingsShortcutChange": "Endre snarvei",
+  "settingsShortcutManual": "Dette skrivebordet setter ikke appsnarveier herfra. Knytt en tast i innstillingene for skrivebordet eller vindusbehandleren til:",
+  "settingsShortcutSet": "Velg snarvei",
+  "settingsShortcutUnset": "Ikke satt"
 }

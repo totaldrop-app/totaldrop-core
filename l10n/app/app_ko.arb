@@ -200,5 +200,14 @@
   "settingsSendTo": "파일 탐색기 '보내기' 메뉴",
   "settingsSendToBody": "파일 탐색기의 마우스 오른쪽 버튼 '보내기' 메뉴에 TotalDrop을 추가하여 어떤 폴더에서든 바로 파일을 보낼 수 있습니다.",
   "receiveFilenameHidden": "파일 이름에 숨겨진 문자가 있어 U+… 형태로 표시합니다. 수락하기 전에 주의 깊게 확인하세요.",
-  "shareOpenAppManually": "공유한 항목을 계속 보내려면 TotalDrop을 여세요."
+  "shareOpenAppManually": "공유한 항목을 계속 보내려면 TotalDrop을 여세요.",
+  "errorRelayLimitExceeded": "이 전송은 호스팅 릴레이 크기 제한을 초과합니다. 직접 전송하려면 개인정보 보호 모드를 끄거나 자체 호스팅 릴레이를 사용하세요.",
+  "sendClipboardFilesKept": "이미 선택한 파일은 그대로 두었으며 클립보드는 사용하지 않았습니다.",
+  "sendFlatpakUnreadable": "Flatpak에서는 일부 항목을 읽을 수 없습니다. 파일 추가로 선택하거나 이 창을 닫고 다시 시도하세요.",
+  "settingsShortcut": "키보드 단축키",
+  "settingsShortcutBody": "어디서든 클립보드의 텍스트를 바로 보낼 수 있게 채운 상태로 TotalDrop을 엽니다. 코드를 만들기 전까지는 아무것도 전송되지 않습니다.",
+  "settingsShortcutChange": "단축키 변경",
+  "settingsShortcutManual": "이 데스크톱에서는 여기서 앱 단축키를 설정할 수 없습니다. 데스크톱이나 창 관리자 설정에서 다음 명령에 키를 지정하세요:",
+  "settingsShortcutSet": "단축키 설정",
+  "settingsShortcutUnset": "설정 안 됨"
 }

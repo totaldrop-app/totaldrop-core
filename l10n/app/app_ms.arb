@@ -200,5 +200,14 @@
   "settingsSendTo": "Menu 'Hantar ke' File Explorer",
   "settingsSendToBody": "Menambah TotalDrop pada menu klik kanan 'Hantar ke' dalam File Explorer supaya anda boleh menghantar fail terus dari mana-mana folder.",
   "receiveFilenameHidden": "Nama fail mengandungi aksara tersembunyi yang dipaparkan sebagai U+…. Semak dengan teliti sebelum menerima.",
-  "shareOpenAppManually": "Buka TotalDrop untuk meneruskan penghantaran item yang dikongsi."
+  "shareOpenAppManually": "Buka TotalDrop untuk meneruskan penghantaran item yang dikongsi.",
+  "errorRelayLimitExceeded": "Pemindahan ini melebihi had saiz geganti yang dihoskan. Matikan mod privasi untuk pemindahan terus, atau gunakan geganti hos sendiri.",
+  "sendClipboardFilesKept": "Fail yang sudah dipilih dikekalkan; papan keratan tidak digunakan.",
+  "sendFlatpakUnreadable": "Sesetengah item tidak dapat dibaca daripada Flatpak. Pilihnya melalui Tambah fail, atau tutup tetingkap ini dan cuba lagi.",
+  "settingsShortcut": "Pintasan papan kekunci",
+  "settingsShortcutBody": "Buka TotalDrop dari mana-mana sahaja dengan teks papan keratan sedia untuk dihantar. Tiada apa-apa dihantar sehingga anda mencipta kod.",
+  "settingsShortcutChange": "Tukar pintasan",
+  "settingsShortcutManual": "Desktop ini tidak menetapkan pintasan aplikasi dari sini. Ikat kekunci dalam tetapan desktop atau pengurus tetingkap anda kepada:",
+  "settingsShortcutSet": "Tetapkan pintasan",
+  "settingsShortcutUnset": "Belum ditetapkan"
 }

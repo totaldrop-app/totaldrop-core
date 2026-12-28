@@ -200,5 +200,14 @@
   "settingsSendTo": "Menu «Invia a» di Esplora file",
   "settingsSendToBody": "Aggiunge TotalDrop al menu contestuale «Invia a» di Esplora file per inviare file direttamente da qualsiasi cartella.",
   "receiveFilenameHidden": "Un nome di file contiene caratteri nascosti, mostrati come U+…. Controllalo attentamente prima di accettare.",
-  "shareOpenAppManually": "Apri TotalDrop per continuare a inviare gli elementi condivisi."
+  "shareOpenAppManually": "Apri TotalDrop per continuare a inviare gli elementi condivisi.",
+  "errorRelayLimitExceeded": "Questo trasferimento supera il limite di dimensione del relay ospitato. Disattiva la modalità privacy per un trasferimento diretto o usa un relay ospitato in proprio.",
+  "sendClipboardFilesKept": "I file già selezionati sono stati mantenuti; gli appunti non sono stati usati.",
+  "sendFlatpakUnreadable": "Alcuni elementi non possono essere letti dal Flatpak. Sceglili con Aggiungi file, oppure chiudi questa finestra e riprova.",
+  "settingsShortcut": "Scorciatoia da tastiera",
+  "settingsShortcutBody": "Apri TotalDrop da qualsiasi punto con il testo degli appunti pronto da inviare. Non viene inviato nulla finché non crei un codice.",
+  "settingsShortcutChange": "Cambia scorciatoia",
+  "settingsShortcutManual": "Questo desktop non imposta da qui le scorciatoie delle applicazioni. Associa un tasto nelle impostazioni del desktop o del gestore di finestre a:",
+  "settingsShortcutSet": "Imposta scorciatoia",
+  "settingsShortcutUnset": "Non impostata"
 }

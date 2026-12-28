@@ -200,5 +200,14 @@
   "settingsSendTo": "Menu 'Gửi tới' trong File Explorer",
   "settingsSendToBody": "Thêm TotalDrop vào menu chuột phải 'Gửi tới' trong File Explorer để gửi tệp trực tiếp từ bất kỳ thư mục nào.",
   "receiveFilenameHidden": "Tên tệp có ký tự ẩn, được hiển thị dưới dạng U+…. Hãy kiểm tra kỹ trước khi chấp nhận.",
-  "shareOpenAppManually": "Mở TotalDrop để tiếp tục gửi các mục bạn đã chia sẻ."
+  "shareOpenAppManually": "Mở TotalDrop để tiếp tục gửi các mục bạn đã chia sẻ.",
+  "errorRelayLimitExceeded": "Lần truyền này vượt quá giới hạn dung lượng của máy chủ chuyển tiếp được lưu trữ. Hãy tắt chế độ riêng tư để truyền trực tiếp hoặc dùng máy chủ chuyển tiếp tự lưu trữ.",
+  "sendClipboardFilesKept": "Các tệp đã chọn được giữ nguyên; không dùng bảng nhớ tạm.",
+  "sendFlatpakUnreadable": "Không thể đọc một số mục từ bản Flatpak. Hãy chọn chúng bằng Thêm tệp, hoặc đóng cửa sổ này rồi thử lại.",
+  "settingsShortcut": "Phím tắt",
+  "settingsShortcutBody": "Mở TotalDrop từ bất cứ đâu với văn bản trong khay nhớ tạm sẵn sàng để gửi. Không có gì được gửi cho đến khi bạn tạo mã.",
+  "settingsShortcutChange": "Đổi phím tắt",
+  "settingsShortcutManual": "Môi trường màn hình này không đặt phím tắt ứng dụng từ đây. Hãy gán một phím trong cài đặt màn hình hoặc trình quản lý cửa sổ cho lệnh:",
+  "settingsShortcutSet": "Đặt phím tắt",
+  "settingsShortcutUnset": "Chưa đặt"
 }

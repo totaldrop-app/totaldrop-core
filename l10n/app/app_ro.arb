@@ -200,5 +200,14 @@
   "settingsSendTo": "Meniul «Trimiteți la» din Explorer",
   "settingsSendToBody": "Adaugă TotalDrop în meniul contextual «Trimiteți la» din Explorer, pentru a trimite fișiere direct din orice folder.",
   "receiveFilenameHidden": "Un nume de fișier conține caractere ascunse, afișate ca U+…. Verificați-l cu atenție înainte de a accepta.",
-  "shareOpenAppManually": "Deschideți TotalDrop pentru a continua trimiterea elementelor partajate."
+  "shareOpenAppManually": "Deschideți TotalDrop pentru a continua trimiterea elementelor partajate.",
+  "errorRelayLimitExceeded": "Acest transfer depășește limita de dimensiune a releului găzduit. Dezactivează modul de confidențialitate pentru un transfer direct sau folosește un releu găzduit propriu.",
+  "sendClipboardFilesKept": "Fișierele deja selectate au fost păstrate; clipboardul nu a fost folosit.",
+  "sendFlatpakUnreadable": "Unele elemente nu pot fi citite din Flatpak. Alegeți-le cu Adaugă fișiere sau închideți această fereastră și încercați din nou.",
+  "settingsShortcut": "Scurtătură de tastatură",
+  "settingsShortcutBody": "Deschideți TotalDrop de oriunde cu textul din clipboard pregătit pentru trimitere. Nimic nu se trimite până nu creați un cod.",
+  "settingsShortcutChange": "Schimbă scurtătura",
+  "settingsShortcutManual": "Acest mediu desktop nu setează scurtături de aplicații de aici. Asociați o tastă în setările mediului desktop sau ale gestionarului de ferestre cu:",
+  "settingsShortcutSet": "Setează scurtătura",
+  "settingsShortcutUnset": "Nesetată"
 }

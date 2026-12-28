@@ -200,5 +200,14 @@
   "settingsSendTo": "Menu „Wyślij do” w Eksploratorze plików",
   "settingsSendToBody": "Dodaje TotalDrop do menu kontekstowego „Wyślij do” w Eksploratorze plików, aby wysyłać pliki bezpośrednio z dowolnego folderu.",
   "receiveFilenameHidden": "Nazwa pliku zawiera ukryte znaki, wyświetlane jako U+…. Sprawdź ją dokładnie przed zaakceptowaniem.",
-  "shareOpenAppManually": "Otwórz TotalDrop, aby kontynuować wysyłanie udostępnionych elementów."
+  "shareOpenAppManually": "Otwórz TotalDrop, aby kontynuować wysyłanie udostępnionych elementów.",
+  "errorRelayLimitExceeded": "Ten transfer przekracza limit rozmiaru hostowanego przekaźnika. Wyłącz tryb prywatności, aby przesyłać bezpośrednio, lub użyj własnego przekaźnika.",
+  "sendClipboardFilesKept": "Wybrane pliki zostały zachowane, schowek nie został użyty.",
+  "sendFlatpakUnreadable": "Nie można odczytać niektórych elementów z Flatpaka. Wybierz je przyciskiem Dodaj pliki albo zamknij to okno i spróbuj ponownie.",
+  "settingsShortcut": "Skrót klawiszowy",
+  "settingsShortcutBody": "Otwórz TotalDrop z dowolnego miejsca z tekstem ze schowka gotowym do wysłania. Nic nie zostanie wysłane, dopóki nie utworzysz kodu.",
+  "settingsShortcutChange": "Zmień skrót",
+  "settingsShortcutManual": "To środowisko nie ustawia tutaj skrótów aplikacji. Przypisz klawisz w ustawieniach środowiska lub menedżera okien do polecenia:",
+  "settingsShortcutSet": "Ustaw skrót",
+  "settingsShortcutUnset": "Nie ustawiono"
 }

@@ -200,5 +200,14 @@
   "settingsSendTo": "Menu 'Kirim ke' di File Explorer",
   "settingsSendToBody": "Menambahkan TotalDrop ke menu klik kanan 'Kirim ke' di File Explorer agar Anda dapat mengirim file langsung dari folder mana pun.",
   "receiveFilenameHidden": "Nama file berisi karakter tersembunyi yang ditampilkan sebagai U+…. Periksa dengan cermat sebelum menerima.",
-  "shareOpenAppManually": "Buka TotalDrop untuk melanjutkan pengiriman item yang Anda bagikan."
+  "shareOpenAppManually": "Buka TotalDrop untuk melanjutkan pengiriman item yang Anda bagikan.",
+  "errorRelayLimitExceeded": "Transfer ini melebihi batas ukuran relai yang dihosting. Matikan mode privasi untuk transfer langsung, atau gunakan relai yang dihosting sendiri.",
+  "sendClipboardFilesKept": "File yang sudah dipilih tetap disimpan; papan klip tidak digunakan.",
+  "sendFlatpakUnreadable": "Beberapa item tidak dapat dibaca dari Flatpak. Pilih lewat Tambahkan file, atau tutup jendela ini lalu coba lagi.",
+  "settingsShortcut": "Pintasan papan ketik",
+  "settingsShortcutBody": "Buka TotalDrop dari mana saja dengan teks papan klip siap dikirim. Tidak ada yang dikirim sampai Anda membuat kode.",
+  "settingsShortcutChange": "Ubah pintasan",
+  "settingsShortcutManual": "Desktop ini tidak mengatur pintasan aplikasi dari sini. Tetapkan tombol di pengaturan desktop atau pengelola jendela Anda ke:",
+  "settingsShortcutSet": "Atur pintasan",
+  "settingsShortcutUnset": "Belum diatur"
 }

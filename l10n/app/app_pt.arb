@@ -200,5 +200,14 @@
   "settingsSendTo": "Menu 'Enviar para' do Explorador de Arquivos",
   "settingsSendToBody": "Adiciona o TotalDrop ao menu de contexto 'Enviar para' do Explorador de Arquivos para enviar arquivos diretamente de qualquer pasta.",
   "receiveFilenameHidden": "Um nome de arquivo contém caracteres ocultos, exibidos como U+…. Verifique-o com atenção antes de aceitar.",
-  "shareOpenAppManually": "Abra o TotalDrop para continuar enviando seus itens compartilhados."
+  "shareOpenAppManually": "Abra o TotalDrop para continuar enviando seus itens compartilhados.",
+  "errorRelayLimitExceeded": "Esta transferência excede o limite de tamanho do retransmissor hospedado. Desative o modo de privacidade para uma transferência direta ou use um retransmissor próprio.",
+  "sendClipboardFilesKept": "Os arquivos já selecionados foram mantidos; a área de transferência não foi usada.",
+  "sendFlatpakUnreadable": "Alguns itens não podem ser lidos pelo Flatpak. Escolha-os em Adicionar arquivos ou feche esta janela e tente novamente.",
+  "settingsShortcut": "Atalho de teclado",
+  "settingsShortcutBody": "Abra o TotalDrop de qualquer lugar com o texto da área de transferência pronto para enviar. Nada é enviado até você criar um código.",
+  "settingsShortcutChange": "Alterar atalho",
+  "settingsShortcutManual": "Este ambiente não define atalhos de aplicativos por aqui. Associe uma tecla nas configurações do seu ambiente ou gerenciador de janelas a:",
+  "settingsShortcutSet": "Definir atalho",
+  "settingsShortcutUnset": "Não definido"
 }

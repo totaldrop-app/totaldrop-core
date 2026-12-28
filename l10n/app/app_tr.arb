@@ -200,5 +200,14 @@
   "settingsSendTo": "Dosya Gezgini 'Gönder' menüsü",
   "settingsSendToBody": "Herhangi bir klasörde dosyalara sağ tıklayıp Gönder menüsünden doğrudan TotalDrop ile paylaşmak için kısayol ekler.",
   "receiveFilenameHidden": "Bir dosya adında gizli karakterler var, U+… olarak gösteriliyor. Kabul etmeden önce dikkatlice kontrol edin.",
-  "shareOpenAppManually": "Paylaştığınız öğeleri göndermeye devam etmek için TotalDrop'u açın."
+  "shareOpenAppManually": "Paylaştığınız öğeleri göndermeye devam etmek için TotalDrop'u açın.",
+  "errorRelayLimitExceeded": "Bu aktarım, barındırılan aktarma sunucusunun boyut sınırını aşıyor. Doğrudan aktarım için gizlilik modunu kapatın veya kendi barındırdığınız bir aktarma sunucusu kullanın.",
+  "sendClipboardFilesKept": "Seçili dosyalar korundu, pano kullanılmadı.",
+  "sendFlatpakUnreadable": "Bazı öğeler Flatpak'ten okunamıyor. Dosya ekle ile seçin ya da bu pencereyi kapatıp yeniden deneyin.",
+  "settingsShortcut": "Klavye kısayolu",
+  "settingsShortcutBody": "Panodaki metin göndermeye hazır biçimde TotalDrop'u her yerden açın. Siz kod oluşturana kadar hiçbir şey gönderilmez.",
+  "settingsShortcutChange": "Kısayolu değiştir",
+  "settingsShortcutManual": "Bu masaüstü uygulama kısayollarını buradan ayarlamaz. Masaüstü veya pencere yöneticisi ayarlarınızda bir tuşu şu komuta bağlayın:",
+  "settingsShortcutSet": "Kısayol ayarla",
+  "settingsShortcutUnset": "Ayarlanmadı"
 }
