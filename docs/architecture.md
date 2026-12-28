@@ -8,7 +8,7 @@ see [accounts.md](accounts.md)).
 Related specifications:
 - Wire & cryptographic protocol notes: [protocol-v0.1-notes.md](protocol-v0.1-notes.md)
 - Threat model & security boundaries: [threat-model.md](threat-model.md)
-- Decision records (`0001–0020`): [decisions/README.md](decisions/README.md)
+- Decision records (`0001–0020`, `0029`, `0032`): [decisions/README.md](decisions/README.md)
 - Engineering & release workflow: [process.md](process.md) and [development.md](development.md)
 
 ## 1. Modular Repository Ecosystem
@@ -26,8 +26,8 @@ Related specifications:
 | `totaldrop-ios` | SwiftUI 6 iOS app + Share Extension + `BGContinuedProcessingTask` + 3 units (`ios-ipa`) | `GPL-3.0-or-later` |
 | `totaldrop-ipados` | SwiftUI 6 iPadOS adaptive app (Stage Manager, Split View, Drag & Drop) + 3 units (`ipados-ipa`) | `GPL-3.0-or-later` |
 | `totaldrop-tvos` | SwiftUI 6 tvOS living-room app + Siri Remote focus UX + 3 units (`tvos-ipa`) | `GPL-3.0-or-later` |
-| `totaldrop-cli-bsd` | Terminal CLI (`totaldrop`) + 9 units (`static-tar-gz`, `freebsd-pkg`, `openbsd-pkg` × `x86_64`, `arm64`, `riscv64`) | `GPL-3.0-or-later` (`cli`); `MIT OR Apache-2.0` (`core` crates) |
-| `totaldrop-web-wasm` | _Reserved / shelved_ — no browser peer planned (`totaldrop#30`, threat model `T9`) | `GPL-3.0-or-later` |
+| `totaldrop-cli-bsd` | Terminal CLI (`totaldrop`) + 9 units (`static-tar-gz`, `freebsd-pkg`, `openbsd-pkg` × `x86_64`, `arm64`, `riscv64`) | `GPL-3.0-or-later` (`cli`); `MIT OR Apache-2.0` (`core` crates); dev-only `AGPL-3.0-or-later` (`server/`, `[dev-dependencies]` only) |
+| `totaldrop-web-wasm` | _Reserved / shelved_ — no browser peer planned (`totaldrop#30`; see [decisions/0020-modular-subplatform-matrix.md](decisions/0020-modular-subplatform-matrix.md)) | `GPL-3.0-or-later` |
 
 *(Legacy combined repository `totaldrop-ios-tvos` remains non-destructively open until remaining PRs/issues close or transfer.)*
 
