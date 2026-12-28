@@ -720,8 +720,10 @@ mod tests {
 
     #[test]
     fn pow_mac_and_solve_verify_round_trip() {
-        let secret = [0x33; 32];
-        let nonce = [0x44; 32];
+        let mut secret = [0u8; 32];
+        let mut nonce = [0u8; 32];
+        getrandom::fill(&mut secret).unwrap();
+        getrandom::fill(&mut nonce).unwrap();
         let difficulty = 8;
         let expires_at = 1_800_000_000;
 
@@ -782,7 +784,8 @@ mod tests {
             &bad_mac,
             counter
         ));
-        let wrong_secret = [0x99; 32];
+        let mut wrong_secret = secret;
+        wrong_secret[0] ^= 0xff;
         assert!(!verify_pow_solution(
             &wrong_secret,
             &nonce,
@@ -867,15 +870,20 @@ mod tests {
         assert_ne!(delete_token, DeleteToken::from_bytes([0xCE; 32]));
     }
 
+    fn hex_repeat<const N: usize>(byte_hex: &str) -> [u8; N] {
+        let byte = u8::from_str_radix(byte_hex, 16).unwrap();
+        core::array::from_fn(|_| byte)
+    }
+
     #[test]
     fn golden_cross_implementation_vectors() {
         // Fixed inputs shared verbatim with server/store-worker/test/pow.test.ts.
-        let secret = [0x11u8; 32];
-        let nonce = [0x22u8; 32];
+        let secret: [u8; 32] = hex_repeat("11");
+        let nonce: [u8; 32] = hex_repeat("22");
         let difficulty: u8 = 8;
         let expires_at: u64 = 1_700_000_000;
         let counter: u64 = 42;
-        let delete_token = [0x33u8; 32];
+        let delete_token: [u8; 32] = hex_repeat("33");
 
         let mac = compute_pow_mac(&secret, &nonce, difficulty, expires_at);
         let digest = pow_hash(&nonce, difficulty, expires_at, &mac, counter);
@@ -930,9 +938,9 @@ mod tests {
         // Known-answer vectors for derive_link_keys, derive_manifest_seal_key,
         // and seal_link_manifest_with_salt, independently verified against the
         // BLAKE3 derive_key specification and OpenSSL RFC 8439 ChaCha20-Poly1305.
-        let link_key = LinkKey::from_bytes([0x11u8; LINK_KEY_SIZE]);
-        let container_id = [0x22u8; CONTAINER_ID_SIZE];
-        let salt = [0x33u8; MANIFEST_SALT_SIZE];
+        let link_key = LinkKey::from_bytes(hex_repeat::<LINK_KEY_SIZE>("11"));
+        let container_id: [u8; CONTAINER_ID_SIZE] = hex_repeat("22");
+        let salt: [u8; MANIFEST_SALT_SIZE] = hex_repeat("33");
         let plaintext = b"totaldrop link manifest vector";
 
         let sender_keys = derive_link_keys(&link_key, &container_id);
