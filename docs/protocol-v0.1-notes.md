@@ -549,3 +549,18 @@ These parts of v0 are not implemented yet:
 - the parts of privacy mode beyond relay only: Tor and size padding;
 - resuming a transfer (the `accept` bitmaps are always empty);
 - links and offline delivery, saved contacts and accounts.
+
+## Protocol `v1` (`TD1`) — proposed, not on the wire
+
+[ADR 0033](decisions/0033-protocol-v1-pqc-handshake-and-ephemeral-kem.md)
+specifies the planned `TD1` upgrade: dedicated `/v1/mailbox/<nameplate>`
+pre-`confirm` negotiation with sealed-`hints` `(a4)` anti-downgrade checking,
+`min_version = 1` for Saved Contacts and Ghost Ring, key separation
+(`IdentityKeys`, `EphemeralStaticPublic`, `EphemeralKem`), hedged FIPS 204
+`ML-DSA-65` signing, certificate-bound `prologue_v1`, and inline `m2`/`m3`
+mutual ephemeral `ML-KEM-768` (4,672-byte `session_keys_v1` transcript).
+`pairing::VERSIONS` remains `[0]` until all four ADR 0033 gates complete:
+`/v1/mailbox/<nameplate>` capability framing with `(a4)` sealed-hints checks,
+inline `m2`/`m3` mutual `ML-KEM-768` integration checking `get_remote_static()`,
+the Tamarin `TD1` formal model (plus `cargo-fuzz` targets), and an independent
+human cryptographic review.

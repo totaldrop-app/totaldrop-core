@@ -344,17 +344,19 @@ impl core::fmt::Debug for EphemeralKem {
 }
 
 impl EphemeralKem {
-    /// Generate a fresh ephemeral `ML-KEM-768` key pair from the OS CSPRNG.
+    /// Generate a fresh ephemeral `ML-KEM-768` key pair in place from the OS CSPRNG.
     pub fn generate() -> Result<Self, Error> {
-        let mut kem_seed = [0u8; 64];
-        getrandom::fill(&mut kem_seed).map_err(|_| Error::Random)?;
-        Ok(Self { kem_seed })
+        let mut kem = Self {
+            kem_seed: [0u8; 64],
+        };
+        getrandom::fill(&mut kem.kem_seed).map_err(|_| Error::Random)?;
+        Ok(kem)
     }
 
     /// Reconstruct an ephemeral `ML-KEM-768` key pair from a 64-byte seed
-    /// (intended for deterministic known-answer tests only; never persist
-    /// ephemeral KEM seeds in a keystore).
-    pub fn from_seed(kem_seed: [u8; 64]) -> Self {
+    /// (unit tests only; never expose or persist ephemeral KEM seeds).
+    #[cfg(test)]
+    pub(crate) fn from_seed(kem_seed: [u8; 64]) -> Self {
         Self { kem_seed }
     }
 
@@ -372,8 +374,13 @@ impl EphemeralKem {
     }
 
     /// Consume this ephemeral key to decapsulate `ciphertext` and recover the
-    /// 32-byte shared secret.
-    pub fn decapsulate(self, ciphertext: &[u8]) -> Result<[u8; 32], Error> {
+    /// 32-byte shared secret wrapped in [`Zeroizing`].
+    ///
+    /// Note: `ML-KEM-768` uses implicit rejection, so a corrupted ciphertext of
+    /// length [`KEM_CIPHERTEXT_SIZE`] returns `Ok` with a pseudorandom unrelated
+    /// secret. Callers MUST rely on subsequent key confirmation (AEAD tag /
+    /// transcript MAC) to detect ciphertext tampering.
+    pub fn decapsulate(self, ciphertext: &[u8]) -> Result<Zeroizing<[u8; 32]>, Error> {
         if ciphertext.len() != KEM_CIPHERTEXT_SIZE {
             return Err(Error::Malformed);
         }
@@ -382,7 +389,7 @@ impl EphemeralKem {
                 .decapsulate_slice(ciphertext)
                 .map_err(|_| Error::Malformed)?,
         );
-        let mut out = [0u8; 32];
+        let mut out = Zeroizing::new([0u8; 32]);
         out.copy_from_slice(&ss);
         Ok(out)
     }
@@ -478,9 +485,12 @@ impl IdentityKeys {
     /// Sign `message` with both `Ed25519` and deterministic FIPS 204 `ML-DSA-65`
     /// (matches [`DeviceKeys::sign_hybrid`] byte-for-byte for identical seeds).
     ///
-    /// Intended for reproducible known-answer tests only; production signing
-    /// should use [`IdentityKeys::sign_hybrid_hedged`] (`ADR 0033`).
-    pub fn sign_hybrid_deterministic(&self, message: &[u8]) -> Result<([u8; 64], Vec<u8>), Error> {
+    /// Unit tests only; production signing uses [`IdentityKeys::sign_hybrid_hedged`].
+    #[cfg(test)]
+    pub(crate) fn sign_hybrid_deterministic(
+        &self,
+        message: &[u8],
+    ) -> Result<([u8; 64], Vec<u8>), Error> {
         let ed_public = self.signing_public();
         let pq_sk = self.pq_signing_key();
         let pq_vk: &ml_dsa::VerifyingKey<MlDsa65> = pq_sk.as_ref();
@@ -821,17 +831,26 @@ mod tests {
     }
 
     #[test]
-    fn ephemeral_kem_round_trip_and_redacted_debug() {
+    fn ephemeral_kem_round_trip_implicit_rejection_and_redacted_debug() {
         let kem = EphemeralKem::generate().unwrap();
         assert_eq!(format!("{kem:?}"), "EphemeralKem(..)");
         let pk = kem.public();
         assert_eq!(pk.len(), KEM_PUBLIC_SIZE);
         let (ct, ss) = kem_encapsulate(&pk).unwrap();
         assert_eq!(ct.len(), KEM_CIPHERTEXT_SIZE);
-        assert_eq!(kem.decapsulate(&ct).unwrap(), ss);
+        let dec = kem.decapsulate(&ct).unwrap();
+        assert_eq!(*dec, ss);
 
-        let bad_kem =
-            EphemeralKem::from_seed(core::array::from_fn(|i| 0x20u8.wrapping_add(i as u8)));
+        // ML-KEM-768 uses implicit rejection: flipping 1 bit in a valid-length
+        // ciphertext succeeds with an unrelated pseudorandom secret rather than Err.
+        let seed: [u8; 64] = core::array::from_fn(|i| 0x20u8.wrapping_add(i as u8));
+        let good_kem = EphemeralKem::from_seed(seed);
+        let (mut bad_ct, good_ss) = kem_encapsulate(&good_kem.public()).unwrap();
+        bad_ct[0] ^= 0x01;
+        let rej_ss = good_kem.decapsulate(&bad_ct).unwrap();
+        assert_ne!(*rej_ss, good_ss);
+
+        let bad_kem = EphemeralKem::from_seed(seed);
         assert_eq!(bad_kem.decapsulate(&[0u8; 10]), Err(Error::Malformed));
     }
 

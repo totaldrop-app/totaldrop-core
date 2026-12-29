@@ -151,55 +151,68 @@ pub fn verification_indices(handshake_hash: &[u8], kem_secret: &[u8; 32]) -> [u1
 /// Size of the `Noise_XXpsk3_25519_ChaChaPoly_BLAKE2b` handshake hash `h`.
 pub const NOISE_HASH_SIZE: usize = 64;
 
-fn td1_transcript(
-    handshake_hash: &[u8],
-    kem_public: &[u8],
-    kem_ciphertext: &[u8],
-    kem_secret: &[u8; 32],
-) -> Result<zeroize::Zeroizing<Vec<u8>>, Error> {
-    if handshake_hash.len() != NOISE_HASH_SIZE
-        || kem_public.len() != crate::identity::KEM_PUBLIC_SIZE
-        || kem_ciphertext.len() != crate::identity::KEM_CIPHERTEXT_SIZE
+/// Fixed byte length of the `TD1` mutual-KEM transcript (`ADR 0033` Option A):
+/// `64 + 2 * (1184 + 1088 + 32) = 4672`.
+pub const TD1_TRANSCRIPT_SIZE: usize = 4672;
+
+/// Mutual ephemeral `ML-KEM-768` transcript inputs for Protocol `v1` (`TD1`,
+/// `ADR 0033` Option A, inline `m2`/`m3` encapsulation):
+/// `h (64 B) || pk_I (1184 B) || ct_r2i (1088 B) || ss_r2i (32 B) || pk_R (1184 B) || ct_i2r (1088 B) || ss_i2r (32 B)`.
+pub struct Td1Transcript<'a> {
+    /// Final Noise `XXpsk3` handshake hash `h` (64 bytes).
+    pub handshake_hash: &'a [u8],
+    /// Initiator's (receiver's) ephemeral `ML-KEM-768` public key (1184 bytes).
+    pub initiator_kem_public: &'a [u8],
+    /// Ciphertext encapsulated by the responder to `initiator_kem_public` (1088 bytes, carried in Noise `m2`).
+    pub r2i_ciphertext: &'a [u8],
+    /// Shared secret for `r2i_ciphertext` (32 bytes).
+    pub r2i_secret: &'a [u8; 32],
+    /// Responder's (sender's) ephemeral `ML-KEM-768` public key (1184 bytes).
+    pub responder_kem_public: &'a [u8],
+    /// Ciphertext encapsulated by the initiator to `responder_kem_public` (1088 bytes, carried in Noise `m3`).
+    pub i2r_ciphertext: &'a [u8],
+    /// Shared secret for `i2r_ciphertext` (32 bytes).
+    pub i2r_secret: &'a [u8; 32],
+}
+
+fn td1_transcript(tx: &Td1Transcript<'_>) -> Result<zeroize::Zeroizing<Vec<u8>>, Error> {
+    if tx.handshake_hash.len() != NOISE_HASH_SIZE
+        || tx.initiator_kem_public.len() != crate::identity::KEM_PUBLIC_SIZE
+        || tx.r2i_ciphertext.len() != crate::identity::KEM_CIPHERTEXT_SIZE
+        || tx.responder_kem_public.len() != crate::identity::KEM_PUBLIC_SIZE
+        || tx.i2r_ciphertext.len() != crate::identity::KEM_CIPHERTEXT_SIZE
     {
         return Err(Error::Malformed);
     }
-    let total = NOISE_HASH_SIZE
-        .saturating_add(crate::identity::KEM_PUBLIC_SIZE)
-        .saturating_add(crate::identity::KEM_CIPHERTEXT_SIZE)
-        .saturating_add(32);
-    let mut material = zeroize::Zeroizing::new(Vec::with_capacity(total));
-    material.extend_from_slice(handshake_hash);
-    material.extend_from_slice(kem_public);
-    material.extend_from_slice(kem_ciphertext);
-    material.extend_from_slice(kem_secret);
+    let mut material = zeroize::Zeroizing::new(Vec::with_capacity(TD1_TRANSCRIPT_SIZE));
+    material.extend_from_slice(tx.handshake_hash);
+    material.extend_from_slice(tx.initiator_kem_public);
+    material.extend_from_slice(tx.r2i_ciphertext);
+    material.extend_from_slice(tx.r2i_secret);
+    material.extend_from_slice(tx.responder_kem_public);
+    material.extend_from_slice(tx.i2r_ciphertext);
+    material.extend_from_slice(tx.i2r_secret);
     Ok(material)
 }
 
-/// Protocol `v1` (`TD1`) session keys bound to the full Noise and `ML-KEM-768`
-/// transcript (`ADR 0033`):
-/// `h (64 B) || kem_public (1184 B) || kem_ciphertext (1088 B) || kem_secret (32 B)`.
-pub fn session_keys_v1(
-    handshake_hash: &[u8],
-    kem_public: &[u8],
-    kem_ciphertext: &[u8],
-    kem_secret: &[u8; 32],
-) -> Result<([u8; 32], [u8; 32]), Error> {
-    let material = td1_transcript(handshake_hash, kem_public, kem_ciphertext, kem_secret)?;
+/// Directional `TD1` session key pair `(k_i2r, k_r2i)` wrapped in [`zeroize::Zeroizing`].
+pub type Td1SessionKeys = (zeroize::Zeroizing<[u8; 32]>, zeroize::Zeroizing<[u8; 32]>);
+
+/// Protocol `v1` (`TD1`) session keys bound to the Noise hash and mutual
+/// ephemeral `ML-KEM-768` transcript (`ADR 0033` Option A, 4,672 B), wrapped
+/// in [`zeroize::Zeroizing`].
+pub fn session_keys_v1(tx: &Td1Transcript<'_>) -> Result<Td1SessionKeys, Error> {
+    let material = td1_transcript(tx)?;
     Ok((
-        derive_key(Purpose::Td1SessionI2R, &material),
-        derive_key(Purpose::Td1SessionR2I, &material),
+        zeroize::Zeroizing::new(derive_key(Purpose::Td1SessionI2R, &material)),
+        zeroize::Zeroizing::new(derive_key(Purpose::Td1SessionR2I, &material)),
     ))
 }
 
-/// Protocol `v1` (`TD1`) verification words bound to the full Noise and
-/// `ML-KEM-768` transcript (`ADR 0033`).
-pub fn verification_indices_v1(
-    handshake_hash: &[u8],
-    kem_public: &[u8],
-    kem_ciphertext: &[u8],
-    kem_secret: &[u8; 32],
-) -> Result<[u16; 4], Error> {
-    let material = td1_transcript(handshake_hash, kem_public, kem_ciphertext, kem_secret)?;
+/// Protocol `v1` (`TD1`) verification words bound to the Noise hash and mutual
+/// ephemeral `ML-KEM-768` transcript (`ADR 0033` Option A, 4,672 B).
+pub fn verification_indices_v1(tx: &Td1Transcript<'_>) -> Result<[u16; 4], Error> {
+    let material = td1_transcript(tx)?;
     let mut sas = derive_key(Purpose::Td1Sas, &material);
     let mut bits = 0u64;
     for byte in sas.get(..6).unwrap_or(&[]) {
@@ -398,107 +411,201 @@ mod tests {
     #[test]
     fn td1_kdf_validates_lengths_separates_domains_and_binds_every_component() {
         let h: [u8; NOISE_HASH_SIZE] = core::array::from_fn(|i| 0x10u8.wrapping_add(i as u8));
-        let pk: Vec<u8> = (0..crate::identity::KEM_PUBLIC_SIZE)
-            .map(|i| 0x30u8.wrapping_add((i & 0xff) as u8))
+        let pk_i: Vec<u8> = (0..crate::identity::KEM_PUBLIC_SIZE)
+            .map(|i| 0x20u8.wrapping_add((i & 0xff) as u8))
             .collect();
-        let ct: Vec<u8> = (0..crate::identity::KEM_CIPHERTEXT_SIZE)
-            .map(|i| 0x50u8.wrapping_add((i & 0xff) as u8))
+        let ct_r2i: Vec<u8> = (0..crate::identity::KEM_CIPHERTEXT_SIZE)
+            .map(|i| 0x40u8.wrapping_add((i & 0xff) as u8))
             .collect();
-        let ss: [u8; 32] = core::array::from_fn(|i| 0x70u8.wrapping_add(i as u8));
+        let ss_r2i: [u8; 32] = core::array::from_fn(|i| 0x60u8.wrapping_add(i as u8));
+        let pk_r: Vec<u8> = (0..crate::identity::KEM_PUBLIC_SIZE)
+            .map(|i| 0x80u8.wrapping_add((i & 0xff) as u8))
+            .collect();
+        let ct_i2r: Vec<u8> = (0..crate::identity::KEM_CIPHERTEXT_SIZE)
+            .map(|i| 0xa0u8.wrapping_add((i & 0xff) as u8))
+            .collect();
+        let ss_i2r: [u8; 32] = core::array::from_fn(|i| 0xc0u8.wrapping_add(i as u8));
 
-        let (k_i2r, k_r2i) = session_keys_v1(&h, &pk, &ct, &ss).unwrap();
-        assert_ne!(k_i2r, k_r2i);
-        // Deterministic repeat.
-        assert_eq!((k_i2r, k_r2i), session_keys_v1(&h, &pk, &ct, &ss).unwrap());
-        let sas = verification_indices_v1(&h, &pk, &ct, &ss).unwrap();
+        let tx = Td1Transcript {
+            handshake_hash: &h,
+            initiator_kem_public: &pk_i,
+            r2i_ciphertext: &ct_r2i,
+            r2i_secret: &ss_r2i,
+            responder_kem_public: &pk_r,
+            i2r_ciphertext: &ct_i2r,
+            i2r_secret: &ss_i2r,
+        };
+        assert_eq!(td1_transcript(&tx).unwrap().len(), TD1_TRANSCRIPT_SIZE);
+
+        let (k_i2r, k_r2i) = session_keys_v1(&tx).unwrap();
+        assert_ne!(*k_i2r, *k_r2i);
+        let sas = verification_indices_v1(&tx).unwrap();
         assert!(sas.iter().all(|w| *w < 2048));
-        assert_eq!(sas, verification_indices_v1(&h, &pk, &ct, &ss).unwrap());
 
-        // Independently recomputed expected digests from raw transcript bytes.
-        let mut expected_mat = Vec::with_capacity(h.len() + pk.len() + ct.len() + ss.len());
-        expected_mat.extend_from_slice(&h);
-        expected_mat.extend_from_slice(&pk);
-        expected_mat.extend_from_slice(&ct);
-        expected_mat.extend_from_slice(&ss);
-        assert_eq!(expected_mat.len(), 2368);
+        // Pinned literal KATs independently computed with a pure-Python BLAKE3 implementation.
+        let to_hex = |b: &[u8]| b.iter().map(|x| format!("{x:02x}")).collect::<String>();
         assert_eq!(
-            k_i2r,
-            blake3::derive_key("totaldrop TD1 session i2r", &expected_mat)
+            to_hex(&*k_i2r),
+            "e9a33e4de7ebc2e49159d13defa04b8501178cfba1e392b44adb0485e92d77b7"
         );
         assert_eq!(
-            k_r2i,
-            blake3::derive_key("totaldrop TD1 session r2i", &expected_mat)
+            to_hex(&*k_r2i),
+            "fac98486e95705f70aae54f1fa27a8099161e9f3e4d70737f481c6386ccf7ecf"
         );
-        let expected_sas_bytes = blake3::derive_key("totaldrop TD1 sas", &expected_mat);
-        let expected_bits: u64 = expected_sas_bytes[..6]
-            .iter()
-            .fold(0, |acc, b| (acc << 8) | u64::from(*b));
-        assert_eq!(
-            sas,
-            [
-                ((expected_bits >> 37) & 0x7ff) as u16,
-                ((expected_bits >> 26) & 0x7ff) as u16,
-                ((expected_bits >> 15) & 0x7ff) as u16,
-                ((expected_bits >> 4) & 0x7ff) as u16,
-            ]
-        );
+        assert_eq!(sas, [815, 418, 2009, 363]);
 
         // Domain separation vs TD0 session_keys.
-        let (v0_i2r, v0_r2i) = session_keys(&h, &ss);
-        assert_ne!(k_i2r, v0_i2r);
-        assert_ne!(k_r2i, v0_r2i);
+        let (v0_i2r, v0_r2i) = session_keys(&h, &ss_i2r);
+        assert_ne!(*k_i2r, v0_i2r);
+        assert_ne!(*k_r2i, v0_r2i);
 
-        // Exact length checks.
+        // Role asymmetry: swapping initiator and responder triples changes keys and SAS.
+        let swapped = Td1Transcript {
+            handshake_hash: &h,
+            initiator_kem_public: &pk_r,
+            r2i_ciphertext: &ct_i2r,
+            r2i_secret: &ss_i2r,
+            responder_kem_public: &pk_i,
+            i2r_ciphertext: &ct_r2i,
+            i2r_secret: &ss_r2i,
+        };
+        let (sw_i2r, sw_r2i) = session_keys_v1(&swapped).unwrap();
+        assert_ne!(*sw_i2r, *k_i2r);
+        assert_ne!(*sw_r2i, *k_r2i);
+        assert_ne!(verification_indices_v1(&swapped).unwrap(), sas);
+
+        // Exact length checks (both -1 and +1) across all variable-length fields.
+        let mut h_long = h.to_vec();
+        h_long.push(0);
+        let mut pk_i_long = pk_i.clone();
+        pk_i_long.push(0);
+        let mut ct_r2i_long = ct_r2i.clone();
+        ct_r2i_long.push(0);
+        let mut pk_r_long = pk_r.clone();
+        pk_r_long.push(0);
+        let mut ct_i2r_long = ct_i2r.clone();
+        ct_i2r_long.push(0);
+        for bad in [
+            Td1Transcript {
+                handshake_hash: &h[..NOISE_HASH_SIZE - 1],
+                ..tx_clone(&tx)
+            },
+            Td1Transcript {
+                handshake_hash: &h_long,
+                ..tx_clone(&tx)
+            },
+            Td1Transcript {
+                initiator_kem_public: &pk_i[..pk_i.len() - 1],
+                ..tx_clone(&tx)
+            },
+            Td1Transcript {
+                initiator_kem_public: &pk_i_long,
+                ..tx_clone(&tx)
+            },
+            Td1Transcript {
+                r2i_ciphertext: &ct_r2i[..ct_r2i.len() - 1],
+                ..tx_clone(&tx)
+            },
+            Td1Transcript {
+                r2i_ciphertext: &ct_r2i_long,
+                ..tx_clone(&tx)
+            },
+            Td1Transcript {
+                responder_kem_public: &pk_r[..pk_r.len() - 1],
+                ..tx_clone(&tx)
+            },
+            Td1Transcript {
+                responder_kem_public: &pk_r_long,
+                ..tx_clone(&tx)
+            },
+            Td1Transcript {
+                i2r_ciphertext: &ct_i2r[..ct_i2r.len() - 1],
+                ..tx_clone(&tx)
+            },
+            Td1Transcript {
+                i2r_ciphertext: &ct_i2r_long,
+                ..tx_clone(&tx)
+            },
+        ] {
+            assert_eq!(session_keys_v1(&bad).unwrap_err(), Error::Malformed);
+        }
         assert_eq!(
-            session_keys_v1(&h[..NOISE_HASH_SIZE - 1], &pk, &ct, &ss),
+            verification_indices_v1(&Td1Transcript {
+                handshake_hash: &h[..10],
+                ..tx_clone(&tx)
+            }),
             Err(Error::Malformed)
         );
         assert_eq!(
-            session_keys_v1(&[0u8; NOISE_HASH_SIZE + 1], &pk, &ct, &ss),
-            Err(Error::Malformed)
-        );
-        assert_eq!(
-            session_keys_v1(&h, &pk[..pk.len() - 1], &ct, &ss),
-            Err(Error::Malformed)
-        );
-        assert_eq!(
-            session_keys_v1(&h, &vec![0u8; pk.len() + 1], &ct, &ss),
-            Err(Error::Malformed)
-        );
-        assert_eq!(
-            session_keys_v1(&h, &pk, &ct[..ct.len() - 1], &ss),
-            Err(Error::Malformed)
-        );
-        assert_eq!(
-            session_keys_v1(&h, &pk, &vec![0u8; ct.len() + 1], &ss),
-            Err(Error::Malformed)
-        );
-        assert_eq!(
-            verification_indices_v1(&h[..10], &pk, &ct, &ss),
+            verification_indices_v1(&Td1Transcript {
+                handshake_hash: &h_long,
+                ..tx_clone(&tx)
+            }),
             Err(Error::Malformed)
         );
 
-        // 1-bit flip in ANY of h, kem_public, kem_ciphertext, or kem_secret changes keys and SAS.
+        // 1-bit flip in ANY of the 7 inputs changes both session keys and SAS.
         let mut h2 = h;
         h2[0] ^= 1;
-        assert_ne!(session_keys_v1(&h2, &pk, &ct, &ss).unwrap(), (k_i2r, k_r2i));
-        assert_ne!(verification_indices_v1(&h2, &pk, &ct, &ss).unwrap(), sas);
+        let mut pk_i2 = pk_i.clone();
+        pk_i2[pk_i.len() - 1] ^= 1;
+        let mut ct_r2i2 = ct_r2i.clone();
+        ct_r2i2[ct_r2i.len() / 2] ^= 1;
+        let mut ss_r2i2 = ss_r2i;
+        ss_r2i2[0] ^= 1;
+        let mut pk_r2 = pk_r.clone();
+        pk_r2[pk_r.len() - 1] ^= 1;
+        let mut ct_i2r2 = ct_i2r.clone();
+        ct_i2r2[ct_i2r.len() / 2] ^= 1;
+        let mut ss_i2r2 = ss_i2r;
+        ss_i2r2[31] ^= 1;
 
-        let mut pk2 = pk.clone();
-        let pk_last = pk2.len() - 1;
-        pk2[pk_last] ^= 1;
-        assert_ne!(session_keys_v1(&h, &pk2, &ct, &ss).unwrap(), (k_i2r, k_r2i));
-        assert_ne!(verification_indices_v1(&h, &pk2, &ct, &ss).unwrap(), sas);
+        for mutated in [
+            Td1Transcript {
+                handshake_hash: &h2,
+                ..tx_clone(&tx)
+            },
+            Td1Transcript {
+                initiator_kem_public: &pk_i2,
+                ..tx_clone(&tx)
+            },
+            Td1Transcript {
+                r2i_ciphertext: &ct_r2i2,
+                ..tx_clone(&tx)
+            },
+            Td1Transcript {
+                r2i_secret: &ss_r2i2,
+                ..tx_clone(&tx)
+            },
+            Td1Transcript {
+                responder_kem_public: &pk_r2,
+                ..tx_clone(&tx)
+            },
+            Td1Transcript {
+                i2r_ciphertext: &ct_i2r2,
+                ..tx_clone(&tx)
+            },
+            Td1Transcript {
+                i2r_secret: &ss_i2r2,
+                ..tx_clone(&tx)
+            },
+        ] {
+            let (mk_i2r, mk_r2i) = session_keys_v1(&mutated).unwrap();
+            assert_ne!(*mk_i2r, *k_i2r);
+            assert_ne!(*mk_r2i, *k_r2i);
+            assert_ne!(verification_indices_v1(&mutated).unwrap(), sas);
+        }
+    }
 
-        let mut ct2 = ct.clone();
-        let ct_mid = ct2.len() / 2;
-        ct2[ct_mid] ^= 1;
-        assert_ne!(session_keys_v1(&h, &pk, &ct2, &ss).unwrap(), (k_i2r, k_r2i));
-        assert_ne!(verification_indices_v1(&h, &pk, &ct2, &ss).unwrap(), sas);
-
-        let mut ss2 = ss;
-        ss2[31] ^= 1;
-        assert_ne!(session_keys_v1(&h, &pk, &ct, &ss2).unwrap(), (k_i2r, k_r2i));
-        assert_ne!(verification_indices_v1(&h, &pk, &ct, &ss2).unwrap(), sas);
+    fn tx_clone<'a>(tx: &Td1Transcript<'a>) -> Td1Transcript<'a> {
+        Td1Transcript {
+            handshake_hash: tx.handshake_hash,
+            initiator_kem_public: tx.initiator_kem_public,
+            r2i_ciphertext: tx.r2i_ciphertext,
+            r2i_secret: tx.r2i_secret,
+            responder_kem_public: tx.responder_kem_public,
+            i2r_ciphertext: tx.i2r_ciphertext,
+            i2r_secret: tx.i2r_secret,
+        }
     }
 }

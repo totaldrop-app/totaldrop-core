@@ -405,18 +405,20 @@ pub const PROLOGUE_V1_PREFIX: &[u8; 11] = b"totaldrop/1";
 pub const PROLOGUE_V1_SIZE: usize = 91;
 
 /// Build the Protocol `v1` (`TD1`) Noise `XXpsk3` prologue binding the mailbox
-/// ID and the BLAKE3 hashes of both peers' full encoded certificates in fixed
-/// initiator-then-responder order (`ADR 0033`).
+/// ID and the BLAKE3 hashes of both peers' canonically re-encoded certificates
+/// in fixed initiator-then-responder order (`ADR 0033`).
 ///
-/// Callers must pass deterministic re-encoded CBOR (`cert.encode()`), never
-/// raw unnormalized wire bytes, so both peers hash identical representations.
+/// Takes [`totaldrop_proto::wire::Certificate`] directly and calls `.encode()`
+/// internally so callers cannot pass raw unnormalized wire bytes.
 pub fn prologue_v1(
     mailbox_id: &[u8; 16],
-    initiator_cert_encoded: &[u8],
-    responder_cert_encoded: &[u8],
+    initiator_cert: &totaldrop_proto::wire::Certificate,
+    responder_cert: &totaldrop_proto::wire::Certificate,
 ) -> [u8; PROLOGUE_V1_SIZE] {
-    let init_hash = blake3::hash(initiator_cert_encoded);
-    let resp_hash = blake3::hash(responder_cert_encoded);
+    let init_enc = initiator_cert.encode();
+    let resp_enc = responder_cert.encode();
+    let init_hash = blake3::hash(&init_enc);
+    let resp_hash = blake3::hash(&resp_enc);
     let mut out = [0u8; PROLOGUE_V1_SIZE];
     if let Some(dst) = out.get_mut(..11) {
         dst.copy_from_slice(PROLOGUE_V1_PREFIX);
@@ -947,14 +949,22 @@ mod tests {
         let mut static_r = [0u8; 32];
         getrandom::fill(&mut static_i).unwrap();
         getrandom::fill(&mut static_r).unwrap();
-        let cert_i =
-            crate::pairing::issue_ephemeral_v1_certificate(&id_i, static_i, &eph_kem_i).unwrap();
-        let cert_r =
-            crate::pairing::issue_ephemeral_v1_certificate(&id_r, static_r, &eph_kem_r).unwrap();
+        let cert_i = crate::pairing::issue_ephemeral_v1_certificate(
+            &id_i,
+            crate::pairing::EphemeralStaticPublic(static_i),
+            &eph_kem_i,
+        )
+        .unwrap();
+        let cert_r = crate::pairing::issue_ephemeral_v1_certificate(
+            &id_r,
+            crate::pairing::EphemeralStaticPublic(static_r),
+            &eph_kem_r,
+        )
+        .unwrap();
         let enc_i = cert_i.encode();
         let enc_r = cert_r.encode();
 
-        let p = prologue_v1(&mailbox_id, &enc_i, &enc_r);
+        let p = prologue_v1(&mailbox_id, &cert_i, &cert_r);
         assert_eq!(p.len(), PROLOGUE_V1_SIZE);
         assert_eq!(p.get(..11), Some(PROLOGUE_V1_PREFIX.as_slice()));
         assert_eq!(p.get(11..27), Some(mailbox_id.as_slice()));
@@ -968,15 +978,17 @@ mod tests {
         );
 
         // Role asymmetry: swapping initiator and responder certificates changes the prologue.
-        let p_swapped = prologue_v1(&mailbox_id, &enc_r, &enc_i);
+        let p_swapped = prologue_v1(&mailbox_id, &cert_r, &cert_i);
         assert_ne!(p, p_swapped);
 
-        // 1-bit mutation in either encoded certificate changes the prologue and breaks Noise XXpsk3.
-        let mut tampered_r = enc_r.clone();
-        if let Some(last) = tampered_r.last_mut() {
-            *last ^= 0x01;
-        }
-        let p_bad = prologue_v1(&mailbox_id, &enc_i, &tampered_r);
+        // 1-bit mutation in either certificate changes the prologue and breaks Noise XXpsk3.
+        let mut tampered_cert_i = cert_i.clone();
+        tampered_cert_i.created = tampered_cert_i.created.wrapping_add(1);
+        assert_ne!(p, prologue_v1(&mailbox_id, &tampered_cert_i, &cert_r));
+
+        let mut tampered_cert_r = cert_r.clone();
+        tampered_cert_r.created = tampered_cert_r.created.wrapping_add(1);
+        let p_bad = prologue_v1(&mailbox_id, &cert_i, &tampered_cert_r);
         assert_ne!(p, p_bad);
 
         let params: snow::params::NoiseParams = NOISE_XXPSK3.parse().unwrap();
@@ -1011,8 +1023,9 @@ mod tests {
         let mut out = vec![0u8; NOISE_MAX];
         let n1 = init.write_message(&[], &mut m1).unwrap();
         m1.truncate(n1);
-        // With `psk(3)` configured in `snow`'s `XXpsk3` state, message 1 already
-        // authenticates the handshake hash `h` (including `prologue_v1`).
+        // Message 1 detects a prologue mismatch when the handshake hash `h` diverges
+        // (under `snow`'s XXpsk3 state, m1 is keyed from the public ephemeral `e`);
+        // peer authentication occurs only once the PSK is mixed in message 3.
         assert!(matches!(
             resp.read_message(&m1, &mut out),
             Err(snow::Error::Decrypt)
