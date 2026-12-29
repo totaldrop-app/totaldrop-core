@@ -8,9 +8,9 @@ website; `AGPL-3.0-or-later` for the rendezvous, relay, and mail servers; see
 while the **TotalDrop** name, the `app.totaldrop.*`
 application identifiers, `totaldrop.app`, and the **Beam Drop** mark (an
 upright geometric droplet bisected by a 45° diagonal beam, defined in
-[design.md](design.md) and
 [`totaldrop` ADR 0030](https://github.com/totaldrop-app/totaldrop/blob/main/docs/kararlar/0030-monochrome-beam-drop-mark.md),
-superseding the retired **Köşe** mark) identify official releases built and
+superseding the retired **Köşe** mark; `design.md` update tracked in `#29`)
+identify official releases built and
 attested by the TotalDrop project.
 
 ## Permitted Uses Without Special Permission
