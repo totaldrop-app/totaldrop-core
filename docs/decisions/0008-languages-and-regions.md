@@ -107,10 +107,19 @@
   maintainer changes this file, through a PR; a marker inside the
   translation file is not enough. In languages that contain drafts, the
   interface shows a "translation under review" note.
-- **Security-related texts** (verification words, the wrong-code warning,
-  accept/decline questions) are on the "critical" list in `status.json`.
-  Drafts of these keys are not shown; they appear in English until they are
-  reviewed.
+- **Security-related texts** are on the "critical" list in `status.json`.
+  In `totaldrop-core/l10n/status.json`, that list covers verification
+  words, wrong-code and invalid-offer warnings, accept/decline and CLI save
+  prompts, and the CLI yes-word confirmation (`cliYes`). Additional app and
+  CLI security prompts added to `critical` in downstream repositories (such
+  as `totaldrop-android#34`, tracked for `totaldrop-core` sync in
+  `totaldrop-android#37`: damaged-text warnings, share-link open
+  confirmation, hidden-character text warnings, privacy-mode confirmation,
+  and the CLI show-text prompt) follow the same rule. Drafts of critical
+  keys are not shown; they appear in English until they are reviewed.
+  Because surrounding dialog controls (such as Cancel) are not on the
+  critical list, unreviewed languages intentionally show mixed-language
+  security dialogs until a native speaker reviews those keys.
   The description in software centres (`metainfo*`) is not on this list: it
   describes a feature and does not guide a decision during a transfer. So
   its drafts are published too (#324).
