@@ -16,7 +16,7 @@ Related specifications:
 | Repository | Responsibility | License |
 | --- | --- | --- |
 | `totaldrop-core` | Shared Rust crates (`totaldrop-crypto`, `totaldrop-proto`, `totaldrop-core`, `totaldrop-l10n`), 35-language `l10n/` single source of truth, `l10n-codegen`, and canonical `docs/` | `MIT OR Apache-2.0` |
-| `totaldrop-formal-fuzz` | Tamarin Prover symbolic cryptographic models (`formal/`) and `cargo-fuzz` targets (`fuzz/`) | `MIT OR Apache-2.0` (core crates, `totaldrop-windows-bridge`, and `fuzz/` pending `totaldrop-formal-fuzz#36`); `GPL-3.0-or-later` (`formal/`, `totaldrop-macos-bridge`, `totaldrop-apple-mobile-bridge`) |
+| `totaldrop-formal-fuzz` | Tamarin Prover symbolic cryptographic models (`formal/`) and `cargo-fuzz` targets (`fuzz/`) | `MIT OR Apache-2.0` (core crates and `totaldrop-windows-bridge`); `GPL-3.0-or-later` (`formal/`, `fuzz/`, `totaldrop-macos-bridge`, `totaldrop-apple-mobile-bridge`) |
 | `totaldrop-servers` | Cloudflare Workers (`cloudflare-rendezvous`, `cloudflare-relay`) + self-hostable Rust servers | `AGPL-3.0-or-later` (`proto`: `MIT OR Apache-2.0`) |
 | `totaldrop-site` | `totaldrop.app` static site (35 locale URLs, privacy policy, `/r` deep links, Cloudflare Pages) | `GPL-3.0-or-later` |
 | `totaldrop-linux` | Qt 6 / QML Wayland native desktop app + 16 sub-platform × CPU package units (`deb`, `rpm`, `tar.gz`, `arch`, `flatpak`, `appimage`) | `GPL-3.0-or-later` |
