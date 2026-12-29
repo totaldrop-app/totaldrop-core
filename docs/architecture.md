@@ -8,7 +8,7 @@ see [accounts.md](accounts.md)).
 Related specifications:
 - Wire & cryptographic protocol notes: [protocol-v0.1-notes.md](protocol-v0.1-notes.md)
 - Threat model & security boundaries: [threat-model.md](threat-model.md)
-- Decision records (`0001–0020`, `0029`, `0032`): [decisions/README.md](decisions/README.md)
+- Decision records (full ADR index): [decisions/README.md](decisions/README.md)
 - Engineering & release workflow: [process.md](process.md) and [development.md](development.md)
 
 ## 1. Modular Repository Ecosystem
@@ -16,7 +16,7 @@ Related specifications:
 | Repository | Responsibility | License |
 | --- | --- | --- |
 | `totaldrop-core` | Shared Rust crates (`totaldrop-crypto`, `totaldrop-proto`, `totaldrop-core`, `totaldrop-l10n`), 35-language `l10n/` single source of truth, `l10n-codegen`, and canonical `docs/` | `MIT OR Apache-2.0` |
-| `totaldrop-formal-fuzz` | Tamarin Prover symbolic cryptographic models (`formal/`) and `cargo-fuzz` targets (`fuzz/`) | `MIT OR Apache-2.0` (core crates & `totaldrop-windows-bridge`); `GPL-3.0-or-later` (`formal/`, `fuzz/`, `totaldrop-macos-bridge`, `totaldrop-apple-mobile-bridge`) |
+| `totaldrop-formal-fuzz` | Tamarin Prover symbolic cryptographic models (`formal/`) and `cargo-fuzz` targets (`fuzz/`) | `MIT OR Apache-2.0` (core crates, `totaldrop-windows-bridge`, and `fuzz/` pending `totaldrop-formal-fuzz#36`); `GPL-3.0-or-later` (`formal/`, `totaldrop-macos-bridge`, `totaldrop-apple-mobile-bridge`) |
 | `totaldrop-servers` | Cloudflare Workers (`cloudflare-rendezvous`, `cloudflare-relay`) + self-hostable Rust servers | `AGPL-3.0-or-later` (`proto`: `MIT OR Apache-2.0`) |
 | `totaldrop-site` | `totaldrop.app` static site (35 locale URLs, privacy policy, `/r` deep links, Cloudflare Pages) | `GPL-3.0-or-later` |
 | `totaldrop-linux` | Qt 6 / QML Wayland native desktop app + 16 sub-platform × CPU package units (`deb`, `rpm`, `tar.gz`, `arch`, `flatpak`, `appimage`) | `GPL-3.0-or-later` |
@@ -27,7 +27,7 @@ Related specifications:
 | `totaldrop-ipados` | SwiftUI 6 iPadOS adaptive app (Stage Manager, Split View, Drag & Drop) + 3 units (`ipados-ipa`) | `GPL-3.0-or-later` |
 | `totaldrop-tvos` | SwiftUI 6 tvOS living-room app + Siri Remote focus UX + 3 units (`tvos-ipa`) | `GPL-3.0-or-later` |
 | `totaldrop-cli-bsd` | Terminal CLI (`totaldrop`) + 9 units (`static-tar-gz`, `freebsd-pkg`, `openbsd-pkg` × `x86_64`, `arm64`, `riscv64`) | `GPL-3.0-or-later` (`cli`); `MIT OR Apache-2.0` (`core` crates); dev-only `AGPL-3.0-or-later` (`server/`, `[dev-dependencies]` only) |
-| `totaldrop-web-wasm` | _Reserved / shelved_ — no browser peer planned (`totaldrop#30`; see [decisions/0020-modular-subplatform-matrix.md](decisions/0020-modular-subplatform-matrix.md)) | `GPL-3.0-or-later` |
+| `totaldrop-web-wasm` | **Reserved / Shelved (`Not planned`, `totaldrop-app/totaldrop#30`)** — browser `Origin` WebSocket upgrades are intentionally rejected with HTTP `403` on rendezvous and relay servers (`totaldrop-app/totaldrop#450`); `wasm32-simd128` cross-compilation of `totaldrop-crypto`, `totaldrop-proto`, and `totaldrop-l10n` is retained as a portability gate (see [decisions/0020-modular-subplatform-matrix.md](decisions/0020-modular-subplatform-matrix.md)) | `GPL-3.0-or-later` |
 
 *(Legacy combined repository `totaldrop-ios-tvos` remains non-destructively open until remaining PRs/issues close or transfer.)*
 
