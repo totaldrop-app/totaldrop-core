@@ -403,8 +403,9 @@ fn decode_map_from<'a>(
             fields.push((key, val_slice));
         } else {
             let canon_key = canonicalize_cbor_key(raw_key, next_depth)?;
-            // Unknown non-integer (or negative integer) keys are ignored safely,
-            // while duplicate keys (including non-canonical encodings) are rejected.
+            // Unknown non-integer (or negative integer) keys are ignored safely;
+            // duplicate keys under the same canonicalized form are rejected.
+            // (Tag 2/3 bignums remain distinct from major-0/major-1 integer keys.)
             if !seen_other.insert(canon_key) {
                 return Err(RelayDirectoryError::Shape);
             }
@@ -556,11 +557,67 @@ fn canonicalize_item(
             canonicalize_item(&mut sub, next_depth, out)
         }
         7 => {
-            out.extend_from_slice(raw);
+            let ai = first & 0x1f;
+            if let Some(val) = decode_float_key(ai, raw)? {
+                let bits = if val.is_nan() {
+                    0x7ff8_0000_0000_0000u64
+                } else {
+                    val.to_bits()
+                };
+                out.push(0xfb);
+                out.extend_from_slice(&bits.to_be_bytes());
+            } else {
+                out.extend_from_slice(raw);
+            }
             Ok(())
         }
         _ => Err(RelayDirectoryError::Cbor),
     }
+}
+
+fn decode_float_key(ai: u8, raw: &[u8]) -> Result<Option<f64>, RelayDirectoryError> {
+    let payload = raw.get(1..).ok_or(RelayDirectoryError::Cbor)?;
+    match ai {
+        25 => {
+            let bytes: [u8; 2] = payload.try_into().map_err(|_| RelayDirectoryError::Cbor)?;
+            Ok(Some(f16_to_f64(u16::from_be_bytes(bytes))))
+        }
+        26 => {
+            let bytes: [u8; 4] = payload.try_into().map_err(|_| RelayDirectoryError::Cbor)?;
+            Ok(Some(f64::from(f32::from_bits(u32::from_be_bytes(bytes)))))
+        }
+        27 => {
+            let bytes: [u8; 8] = payload.try_into().map_err(|_| RelayDirectoryError::Cbor)?;
+            Ok(Some(f64::from_bits(u64::from_be_bytes(bytes))))
+        }
+        _ => Ok(None),
+    }
+}
+
+fn f16_to_f64(bits: u16) -> f64 {
+    let sign = u64::from(bits >> 15) << 63;
+    let exp = (bits >> 10) & 0x1f;
+    let frac = bits & 0x03ff;
+    let f64_bits = if exp == 0 {
+        if frac == 0 {
+            sign
+        } else {
+            let shift = frac.leading_zeros().saturating_sub(5);
+            let norm_frac = frac.wrapping_shl(shift) & 0x03ff;
+            let f64_exp = u64::from(1009u32.saturating_sub(shift)) << 52;
+            sign | f64_exp | (u64::from(norm_frac) << 42)
+        }
+    } else if exp == 0x1f {
+        if frac == 0 {
+            sign | 0x7ff0_0000_0000_0000
+        } else {
+            0x7ff8_0000_0000_0000
+        }
+    } else {
+        let f64_exp = u64::from(exp).saturating_add(1008) << 52;
+        sign | f64_exp | (u64::from(frac) << 42)
+    };
+    f64::from_bits(f64_bits)
 }
 
 struct Fields<'a>(Vec<(u64, &'a [u8])>, usize);
@@ -1426,5 +1483,53 @@ mod tests {
             RelayDirectory::decode(&tag2),
             Err(RelayDirectoryError::Field(1))
         );
+
+        // 6. Unknown field 8 containing 7 singleton arrays around empty indefinite text
+        // is intentionally rejected with Cbor to match cbor.rs / wire.rs depth-0 bounds.
+        let mut nested_indef = vec![0xa8];
+        nested_indef.extend_from_slice(&base[1..]);
+        nested_indef.push(0x08);
+        nested_indef.extend_from_slice(&[0x81; 7]);
+        nested_indef.extend_from_slice(&[0x7f, 0x60, 0xff]);
+        assert_eq!(
+            RelayDirectory::decode(&nested_indef),
+            Err(RelayDirectoryError::Cbor)
+        );
+
+        // 7. Duplicate float keys across precisions (f16 1.0 and f32 1.0) return Shape;
+        // +0.0 and -0.0 remain distinct; subnormal/inf/NaN f16 convert accurately.
+        let mut dup_float = vec![0xa9];
+        dup_float.extend_from_slice(&base[1..]);
+        dup_float.extend_from_slice(&[0xf9, 0x3c, 0x00, 0x01]);
+        dup_float.extend_from_slice(&[0xfa, 0x3f, 0x80, 0x00, 0x00, 0x02]);
+        assert_eq!(
+            RelayDirectory::decode(&dup_float),
+            Err(RelayDirectoryError::Shape)
+        );
+
+        let mut dup_nan = vec![0xa9];
+        dup_nan.extend_from_slice(&base[1..]);
+        dup_nan.extend_from_slice(&[0xf9, 0x7e, 0x00, 0x01]);
+        dup_nan.extend_from_slice(&[0xfa, 0x7f, 0xc0, 0x00, 0x00, 0x02]);
+        assert_eq!(
+            RelayDirectory::decode(&dup_nan),
+            Err(RelayDirectoryError::Shape)
+        );
+
+        let mut signed_zeros = vec![0xa9];
+        signed_zeros.extend_from_slice(&base[1..]);
+        signed_zeros.extend_from_slice(&[0xf9, 0x00, 0x00, 0x01]);
+        signed_zeros.extend_from_slice(&[0xf9, 0x80, 0x00, 0x02]);
+        assert_eq!(RelayDirectory::decode(&signed_zeros).unwrap(), dir);
+
+        assert_eq!(f16_to_f64(0x0001).to_bits(), (2.0f64.powi(-24)).to_bits());
+        assert_eq!(
+            f16_to_f64(0x03ff).to_bits(),
+            (1023.0f64 * 2.0f64.powi(-24)).to_bits()
+        );
+        assert_eq!(f16_to_f64(0x3c00).to_bits(), 1.0f64.to_bits());
+        assert_eq!(f16_to_f64(0x7c00), f64::INFINITY);
+        assert_eq!(f16_to_f64(0xfc00), f64::NEG_INFINITY);
+        assert!(f16_to_f64(0x7e00).is_nan());
     }
 }

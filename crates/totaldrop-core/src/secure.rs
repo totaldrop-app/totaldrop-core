@@ -194,6 +194,9 @@ impl Cipher for ZeroizingChaChaPoly {
     }
 
     fn rekey(&mut self) {
+        // Noise Protocol Framework §11.3 mandates rekeying with maxnonce (2^64 - 1)
+        // over 32 zero bytes; never randomize or alter this constant. Stack buffers
+        // are exact-sized (snow checks lengths on encrypt/decrypt) and panic="warn" forbids asserting.
         let mut ciphertext = Zeroizing::new([0u8; NOISE_KEY_LEN + NOISE_TAG_LEN]);
         let zeros = [0u8; NOISE_KEY_LEN];
         let written = self.encrypt(u64::MAX, &[], &zeros, &mut *ciphertext);
@@ -875,24 +878,27 @@ mod tests {
         let mut aead_key = [0u8; 32];
         getrandom::fill(&mut aead_key).unwrap();
         cipher.set(&aead_key);
+        let mut nonce_bytes = [0u8; 8];
+        getrandom::fill(&mut nonce_bytes).unwrap();
+        let nonce = u64::from_le_bytes(nonce_bytes);
         let mut ct = [0u8; 32];
-        let n = cipher.encrypt(0, b"ad", b"hello", &mut ct);
+        let n = cipher.encrypt(nonce, b"ad", b"hello", &mut ct);
         assert_eq!(n, 21);
         let ct_slice = ct.get(..n).unwrap();
         let mut pt = [0u8; 32];
-        assert_eq!(cipher.decrypt(0, b"ad", ct_slice, &mut pt).unwrap(), 5);
+        assert_eq!(cipher.decrypt(nonce, b"ad", ct_slice, &mut pt).unwrap(), 5);
         assert_eq!(pt.get(..5), Some(b"hello".as_slice()));
         assert!(matches!(
-            cipher.decrypt(0, b"bad", ct_slice, &mut pt),
+            cipher.decrypt(nonce, b"bad", ct_slice, &mut pt),
             Err(snow::Error::Decrypt)
         ));
         assert!(matches!(
-            cipher.decrypt(0, b"ad", &[0u8; 3], &mut pt),
+            cipher.decrypt(nonce, b"ad", &[0u8; 3], &mut pt),
             Err(snow::Error::Decrypt)
         ));
         let mut before = [0u8; 32];
         cipher.rekey();
-        let n2 = cipher.encrypt(0, b"ad", b"hello", &mut before);
+        let n2 = cipher.encrypt(nonce, b"ad", b"hello", &mut before);
         assert_ne!(ct.get(..n), before.get(..n2));
     }
 }
