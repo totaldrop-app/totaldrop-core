@@ -38,7 +38,7 @@ class CheckAdvisoryIgnoresTests(unittest.TestCase):
                 root,
                 "osv-scanner.toml",
                 '[[IgnoredVulns]]\nid = "RUSTSEC-2026-0001"\nreason = "test"\n\n'
-                '[[IgnoredVulns]]\nid = "RUSTSEC-2026-0002"\nignoreUntil = 2027-01-01\n',
+                '[[IgnoredVulns]]\nid = "RUSTSEC-2026-0002"\nreason = "control"\n',
             )
             self.assertEqual(
                 check_advisory_ignores.check_root(root),
@@ -56,6 +56,7 @@ class CheckAdvisoryIgnoresTests(unittest.TestCase):
     def test_rejects_ignore_expiry_and_crate_spec_and_unknown_fields(self) -> None:
         cases = [
             ('[advisories]\nignore-expiry = 2027-01-01\nignore = []\n', "IgnoredVulns = []\n", "ignore-expiry"),
+            ('[advisories]\nignore = ["RUSTSEC-2026-0001"]\n', '[[IgnoredVulns]]\nid = "RUSTSEC-2026-0001"\nignoreUntil = 2000-01-01\n', "ignoreUntil"),
             ('[advisories]\nignore = ["foo@1.0.0"]\n', "IgnoredVulns = []\n", "not an advisory id"),
             ('[advisories]\nignore = ["zvariant"]\n', "IgnoredVulns = []\n", "not an advisory id"),
             ('[advisories]\nignore = [{}]\n', "IgnoredVulns = []\n", r"\{\}"),

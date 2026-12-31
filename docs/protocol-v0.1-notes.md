@@ -537,9 +537,12 @@ treated as final.
   `ciborium::Value` DOM: `totaldrop-proto` decodes wire control frames
   (`wire.rs`), offline store records (`store.rs`), and signed relay
   directories (`relay_directory.rs`) via the zero-DOM streaming CBOR decoder
-  (`cbor.rs`), and `ciborium` is a `dev-dependency` only. A maximum-size
-  `Offer` with 100,000 multi-segment entries still materializes flat `Entry`
-  structs and path strings (~30+ MiB worst case) pending a streaming manifest
+  (`cbor.rs`), and `ciborium` is a `dev-dependency` only. For the 3-segment
+  test shape, a maximum-size `Offer` with 100,000 entries still materializes
+  flat `Entry` structs and path strings (~30+ MiB in that test), and a valid
+  100,000-entry offer with 64 path segments each still fits within the 16 MiB
+  wire limit (~146 MiB for decoded path `Vec` headers alone on 64-bit targets,
+  before string contents and `Entry` structs) pending a streaming manifest
   frame format.
 - Secret zeroization covers `totaldrop-crypto` (`ml-kem`, `ml-dsa`,
   `chacha20poly1305`, `ed25519-dalek`, `CPace` digests) and

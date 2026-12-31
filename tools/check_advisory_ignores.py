@@ -83,7 +83,11 @@ def check_root(root: pathlib.Path) -> set[str]:
             raise AdvisoryCheckError(
                 f"osv-scanner.toml: IgnoredVulns entry without an id: {entry!r}"
             )
-        unknown = sorted(set(entry) - {"id", "reason", "ignoreUntil"})
+        if "ignoreUntil" in entry:
+            raise AdvisoryCheckError(
+                f"osv-scanner.toml: {entry['id']}: ignoreUntil narrows OSV-Scanner's ignores only"
+            )
+        unknown = sorted(set(entry) - {"id", "reason"})
         if unknown:
             raise AdvisoryCheckError(
                 f"osv-scanner.toml: {entry['id']}: fields this check does not know: {', '.join(unknown)}"
