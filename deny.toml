@@ -8,7 +8,7 @@ version = 2
 yanked = "deny"
 # No advisory is ignored. An ignore needs a reason and the condition for
 # removing it, and osv-scanner.toml (OpenSSF Scorecard) must list the same
-# advisories; CI checks that the two agree (tools/check-advisory-ignores.sh).
+# advisories; CI checks that the two agree (tools/check_advisory_ignores.py).
 ignore = []
 
 [licenses]
