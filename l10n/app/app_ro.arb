@@ -7,7 +7,6 @@
   "homeReceiveBody": "Introduceți un cod și salvați fișierele",
   "homeFooter": "Criptat end-to-end. Fără cont, fără e-mail, fără număr de telefon.",
   "settings": "Setări",
-
   "sendTitle": "Trimiteți fișiere",
   "sendAddFiles": "Adaugă fișiere",
   "sendEmpty": "Nimic selectat încă",
@@ -31,7 +30,6 @@
   "sendDoneBody": "{count, plural, one{Fișierul a ajuns intact.} few{Toate cele {count} fișiere au ajuns intacte.} other{Toate cele {count} de fișiere au ajuns intacte.}}",
   "sendSomeFailed": "{count, plural, one{Un fișier nu a ajuns intact și a fost eliminat.} few{{count} fișiere nu au ajuns intacte și au fost eliminate.} other{{count} de fișiere nu au ajuns intacte și au fost eliminate.}}",
   "itemsAndSize": "{count, plural, one{{count} element} few{{count} elemente} other{{count} de elemente}} · {size}",
-
   "receiveTitle": "Primiți fișiere",
   "receiveCodeLabel": "Cod",
   "receiveCodeHint": "7-harbor-rocket",
@@ -49,7 +47,6 @@
   "receiveDeclined": "Ați refuzat fișierele.",
   "receiveReceiving": "Se primește",
   "receiveDone": "Primit și verificat",
-
   "verificationTitle": "Cuvinte de verificare",
   "verificationHint": "Cealaltă persoană vede aceleași patru cuvinte. Dacă diferă, opriți-vă.",
   "sameNetworkNote": "Funcționează prin internet. Când dispozitivele nu se pot conecta direct, transferul criptat trece prin serverul releu, care nu îl poate citi.",
@@ -61,7 +58,6 @@
   "keepGoing": "Continuă",
   "stop": "Oprește",
   "moreInfo": "Detalii",
-
   "errorWrongCode": "Codul nu s-a potrivit. A fost tastat greșit sau cineva a încercat să intercepteze transferul. Nu s-a trimis nimic. Începeți din nou cu un cod nou.",
   "errorPeerLeft": "Cealaltă parte a plecat înainte de terminarea transferului.",
   "errorDeclined": "Destinatarul a refuzat fișierele.",
@@ -88,7 +84,6 @@
   "causeReadOnly": "Dosarul se află pe un disc pe care nu se poate scrie.",
   "causeFileChanged": "Un fișier s-a schimbat în timp ce era trimis. Trimite-l din nou după ce este salvat.",
   "technicalDetail": "Mesaj tehnic în engleză, de inclus când raportezi o problemă:",
-
   "settingsServer": "Server de întâlnire",
   "settingsServerHelp": "Ajută două dispozitive cu același cod să se găsească. Nu vede niciodată fișierele sau cheile dvs.",
   "settingsServerReset": "Folosește serverul implicit",
@@ -104,7 +99,6 @@
   "privacyModeConfirmBody": "Transferurile vor fi mai lente, pentru că nimic nu merge direct între dispozitive. Serverul de întâlnire și serverul releu vă văd în continuare adresa IP; nu vă văd niciodată fișierele sau cheile.",
   "privacyModeTurnOn": "Activează",
   "settingsVersion": "Versiunea {version}",
-
   "sizeBytes": "{value} B",
   "sizeKB": "{value} kB",
   "sizeMB": "{value} MB",
@@ -113,7 +107,6 @@
   "sizePB": "{value} PB",
   "draftTranslation": "Această traducere este în curs de revizuire. Ajutați la îmbunătățirea ei pe GitHub.",
   "settingsWordsEnglish": "Codurile și cuvintele de verificare sunt mereu în engleză, ca două dispozitive în limbi diferite să arate aceleași cuvinte.",
-
   "sendDropHere": "Plasați fișierele aici",
   "sendDropHint": "Puteți și să trageți fișiere în această fereastră.",
   "keepAwakeReason": "TotalDrop trimite sau primește fișiere",
@@ -127,7 +120,6 @@
   "back": "Înapoi",
   "codeSuggestions": "Sugestii",
   "progressPercent": "{percent}%",
-
   "editUndo": "Anulează",
   "editRedo": "Refă",
   "editCut": "Decupează",
@@ -135,7 +127,6 @@
   "editPaste": "Lipește",
   "editDelete": "Șterge",
   "editSelectAll": "Selectează tot",
-
   "transferNoticeChannel": "Transferuri",
   "transferNoticeSending": "Se trimite cu TotalDrop",
   "transferNoticeReceiving": "Se primește cu TotalDrop",
@@ -209,5 +200,18 @@
   "settingsShortcutChange": "Schimbă scurtătura",
   "settingsShortcutManual": "Acest mediu desktop nu setează scurtături de aplicații de aici. Asociați o tastă în setările mediului desktop sau ale gestionarului de ferestre cu:",
   "settingsShortcutSet": "Setează scurtătura",
-  "settingsShortcutUnset": "Nesetată"
+  "settingsShortcutUnset": "Nesetată",
+  "quitTotalDrop": "Ieși din TotalDrop",
+  "chooseFolder": "Alege dosarul",
+  "settingsRelayServer": "Server releu",
+  "settingsStunServer": "Server STUN",
+  "launchAtLogin": "Pornește la autentificare",
+  "launchAtLoginHint": "Deschide automat TotalDrop la conectare.",
+  "launchAtLoginNeedsApproval": "Permite TotalDrop în Configurări sistem > Lansare la login pentru a porni la conectare.",
+  "openLoginItemsSettings": "Deschide Lansare la login",
+  "sendSharedTextKept": "Textul deja introdus a fost păstrat; textul partajat nu a fost folosit.",
+  "macosServiceSendText": "Trimite text cu TotalDrop",
+  "macosLocalNetworkUsage": "TotalDrop folosește rețeaua locală pentru a trimite fișiere criptate direct între dispozitivele apropiate, fără releu.",
+  "quitCleanupPendingTitle": "Curățarea este încă în desfășurare",
+  "quitCleanupPendingBody": "TotalDrop finalizează încă curățarea unui transfer oprit. Așteptați un moment sau ieșiți acum."
 }

@@ -7,7 +7,6 @@
   "homeReceiveBody": "ป้อนรหัสแล้วบันทึกไฟล์",
   "homeFooter": "เข้ารหัสตั้งแต่ต้นทางถึงปลายทาง ไม่ต้องมีบัญชี อีเมล หรือเบอร์โทรศัพท์",
   "settings": "การตั้งค่า",
-
   "sendTitle": "ส่งไฟล์",
   "sendAddFiles": "เพิ่มไฟล์",
   "sendEmpty": "ยังไม่ได้เลือกอะไร",
@@ -31,7 +30,6 @@
   "sendDoneBody": "{count, plural, =1{ไฟล์มาถึงครบถ้วน} other{ไฟล์ทั้ง {count} ไฟล์มาถึงครบถ้วน}}",
   "sendSomeFailed": "{count, plural, =1{มีหนึ่งไฟล์ที่มาถึงไม่ครบถ้วนและถูกทิ้งไป} other{มี {count} ไฟล์ที่มาถึงไม่ครบถ้วนและถูกทิ้งไป}}",
   "itemsAndSize": "{count} รายการ · {size}",
-
   "receiveTitle": "รับไฟล์",
   "receiveCodeLabel": "รหัส",
   "receiveCodeHint": "7-harbor-rocket",
@@ -49,7 +47,6 @@
   "receiveDeclined": "คุณปฏิเสธไฟล์แล้ว",
   "receiveReceiving": "กำลังรับ",
   "receiveDone": "รับและตรวจสอบแล้ว",
-
   "verificationTitle": "คำยืนยัน",
   "verificationHint": "อีกฝ่ายจะเห็นสี่คำเดียวกันนี้ ถ้าไม่ตรงกัน ให้หยุด",
   "sameNetworkNote": "ทำงานผ่านอินเทอร์เน็ต เมื่ออุปกรณ์เชื่อมต่อกันโดยตรงไม่ได้ การโอนที่เข้ารหัสจะผ่านเซิร์ฟเวอร์รีเลย์ ซึ่งอ่านข้อมูลนั้นไม่ได้",
@@ -61,7 +58,6 @@
   "keepGoing": "ทำต่อ",
   "stop": "หยุด",
   "moreInfo": "รายละเอียด",
-
   "errorWrongCode": "รหัสไม่ตรงกัน อาจพิมพ์ผิด หรือมีคนพยายามดักการโอน ยังไม่มีอะไรถูกส่ง เริ่มใหม่ด้วยรหัสใหม่",
   "errorPeerLeft": "อีกฝ่ายออกไปก่อนการโอนจะเสร็จ",
   "errorDeclined": "ผู้รับปฏิเสธไฟล์",
@@ -88,7 +84,6 @@
   "causeReadOnly": "โฟลเดอร์อยู่บนดิสก์ที่เขียนไม่ได้",
   "causeFileChanged": "ไฟล์เปลี่ยนไประหว่างที่กำลังส่ง โปรดส่งใหม่หลังบันทึกแล้ว",
   "technicalDetail": "ข้อความทางเทคนิคเป็นภาษาอังกฤษ สำหรับแนบเมื่อรายงานปัญหา:",
-
   "settingsServer": "เซิร์ฟเวอร์นัดพบ",
   "settingsServerHelp": "ช่วยให้อุปกรณ์สองเครื่องที่ใช้รหัสเดียวกันหากันเจอ เซิร์ฟเวอร์นี้ไม่เคยเห็นไฟล์หรือคีย์ของคุณ",
   "settingsServerReset": "ใช้ค่าเริ่มต้น",
@@ -104,7 +99,6 @@
   "privacyModeConfirmBody": "การโอนจะช้าลง เพราะไม่มีอะไรส่งระหว่างอุปกรณ์โดยตรง เซิร์ฟเวอร์นัดพบและเซิร์ฟเวอร์รีเลย์ยังคงเห็นที่อยู่ IP ของคุณ แต่ไม่เคยเห็นไฟล์หรือคีย์ของคุณ",
   "privacyModeTurnOn": "เปิด",
   "settingsVersion": "เวอร์ชัน {version}",
-
   "sizeBytes": "{value} B",
   "sizeKB": "{value} kB",
   "sizeMB": "{value} MB",
@@ -113,7 +107,6 @@
   "sizePB": "{value} PB",
   "draftTranslation": "คำแปลนี้อยู่ระหว่างการตรวจทาน ช่วยปรับปรุงได้ที่ GitHub",
   "settingsWordsEnglish": "รหัสและคำยืนยันเป็นภาษาอังกฤษในทุกภาษา เพื่อให้อุปกรณ์สองเครื่องที่ใช้ภาษาต่างกันแสดงคำเดียวกัน",
-
   "sendDropHere": "วางไฟล์ที่นี่",
   "sendDropHint": "คุณลากไฟล์มาวางบนหน้าต่างนี้ได้ด้วย",
   "keepAwakeReason": "TotalDrop กำลังส่งหรือรับไฟล์",
@@ -127,7 +120,6 @@
   "back": "กลับ",
   "codeSuggestions": "คำแนะนำ",
   "progressPercent": "{percent}%",
-
   "editUndo": "เลิกทำ",
   "editRedo": "ทำซ้ำ",
   "editCut": "ตัด",
@@ -135,7 +127,6 @@
   "editPaste": "วาง",
   "editDelete": "ลบ",
   "editSelectAll": "เลือกทั้งหมด",
-
   "transferNoticeChannel": "การโอน",
   "transferNoticeSending": "กำลังส่งด้วย TotalDrop",
   "transferNoticeReceiving": "กำลังรับด้วย TotalDrop",
@@ -209,5 +200,18 @@
   "settingsShortcutChange": "เปลี่ยนปุ่มลัด",
   "settingsShortcutManual": "เดสก์ท็อปนี้ไม่รองรับการตั้งปุ่มลัดของแอปจากที่นี่ กำหนดปุ่มในการตั้งค่าเดสก์ท็อปหรือตัวจัดการหน้าต่างของคุณให้กับคำสั่ง:",
   "settingsShortcutSet": "ตั้งปุ่มลัด",
-  "settingsShortcutUnset": "ไม่ได้ตั้งค่า"
+  "settingsShortcutUnset": "ไม่ได้ตั้งค่า",
+  "quitTotalDrop": "ออกจาก TotalDrop",
+  "chooseFolder": "เลือกโฟลเดอร์",
+  "settingsRelayServer": "เซิร์ฟเวอร์รีเลย์",
+  "settingsStunServer": "เซิร์ฟเวอร์ STUN",
+  "launchAtLogin": "เปิดเมื่อเข้าสู่ระบบ",
+  "launchAtLoginHint": "เปิด TotalDrop โดยอัตโนมัติเมื่อคุณลงชื่อเข้าใช้",
+  "launchAtLoginNeedsApproval": "อนุญาต TotalDrop ในการตั้งค่าระบบ > รายการเข้าสู่ระบบ เพื่อให้เริ่มทำงานเมื่อลงชื่อเข้าใช้",
+  "openLoginItemsSettings": "เปิดรายการเข้าสู่ระบบ",
+  "sendSharedTextKept": "ข้อความที่พิมพ์ไว้แล้วยังคงอยู่ ไม่ได้ใช้ข้อความที่แชร์",
+  "macosServiceSendText": "ส่งข้อความด้วย TotalDrop",
+  "macosLocalNetworkUsage": "TotalDrop ใช้เครือข่ายท้องถิ่นของคุณเพื่อส่งไฟล์ที่เข้ารหัสโดยตรงระหว่างอุปกรณ์ใกล้เคียงโดยไม่ผ่านรีเลย์",
+  "quitCleanupPendingTitle": "กำลังดำเนินการล้างข้อมูลอยู่",
+  "quitCleanupPendingBody": "TotalDrop ยังคงดำเนินการล้างข้อมูลของการโอนที่หยุดไว้ให้เสร็จสมบูรณ์ รอสักครู่หรือออกตอนนี้"
 }

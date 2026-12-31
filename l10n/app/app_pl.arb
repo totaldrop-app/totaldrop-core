@@ -7,7 +7,6 @@
   "homeReceiveBody": "Wpisz kod i zapisz pliki",
   "homeFooter": "Szyfrowanie end-to-end. Bez konta, e-maila i numeru telefonu.",
   "settings": "Ustawienia",
-
   "sendTitle": "Wysyłanie plików",
   "sendAddFiles": "Dodaj pliki",
   "sendEmpty": "Nic jeszcze nie wybrano",
@@ -31,7 +30,6 @@
   "sendDoneBody": "{count, plural, one{Plik dotarł w całości.} few{Wszystkie {count} pliki dotarły w całości.} many{Wszystkie {count} plików dotarło w całości.} other{Wszystkie {count} pliku dotarło w całości.}}",
   "sendSomeFailed": "{count, plural, one{Jeden plik nie dotarł w całości i został odrzucony.} few{{count} pliki nie dotarły w całości i zostały odrzucone.} many{{count} plików nie dotarło w całości i zostało odrzuconych.} other{{count} pliku nie dotarło w całości i zostało odrzuconych.}}",
   "itemsAndSize": "{count, plural, one{{count} element} few{{count} elementy} many{{count} elementów} other{{count} elementu}} · {size}",
-
   "receiveTitle": "Odbieranie plików",
   "receiveCodeLabel": "Kod",
   "receiveCodeHint": "7-harbor-rocket",
@@ -49,7 +47,6 @@
   "receiveDeclined": "Odrzucono pliki.",
   "receiveReceiving": "Odbieranie",
   "receiveDone": "Odebrano i zweryfikowano",
-
   "verificationTitle": "Słowa weryfikacyjne",
   "verificationHint": "Druga osoba widzi te same cztery słowa. Jeśli się różnią, przerwij.",
   "sameNetworkNote": "Działa przez internet. Gdy urządzenia nie mogą połączyć się bezpośrednio, zaszyfrowany transfer przechodzi przez serwer pośredniczący, który nie może go odczytać.",
@@ -61,7 +58,6 @@
   "keepGoing": "Kontynuuj",
   "stop": "Zatrzymaj",
   "moreInfo": "Szczegóły",
-
   "errorWrongCode": "Kod się nie zgadzał. Został źle wpisany albo ktoś próbował przechwycić transfer. Nic nie zostało wysłane. Zacznij od nowa z nowym kodem.",
   "errorPeerLeft": "Druga strona rozłączyła się przed zakończeniem transferu.",
   "errorDeclined": "Odbiorca odrzucił pliki.",
@@ -88,7 +84,6 @@
   "causeReadOnly": "Folder znajduje się na dysku, na którym nie można zapisywać.",
   "causeFileChanged": "Plik zmienił się podczas wysyłania. Wyślij go ponownie po zapisaniu.",
   "technicalDetail": "Komunikat techniczny po angielsku, do dołączenia przy zgłaszaniu problemu:",
-
   "settingsServer": "Serwer spotkań",
   "settingsServerHelp": "Pomaga dwóm urządzeniom z tym samym kodem odnaleźć się nawzajem. Nigdy nie widzi twoich plików ani kluczy.",
   "settingsServerReset": "Użyj domyślnego",
@@ -104,7 +99,6 @@
   "privacyModeConfirmBody": "Transfery będą wolniejsze, bo nic nie przechodzi bezpośrednio między urządzeniami. Serwer spotkań i serwer pośredniczący nadal widzą twój adres IP; nigdy nie widzą twoich plików ani kluczy.",
   "privacyModeTurnOn": "Włącz",
   "settingsVersion": "Wersja {version}",
-
   "sizeBytes": "{value} B",
   "sizeKB": "{value} kB",
   "sizeMB": "{value} MB",
@@ -113,7 +107,6 @@
   "sizePB": "{value} PB",
   "draftTranslation": "To tłumaczenie jest w trakcie sprawdzania. Pomóż je ulepszyć na GitHubie.",
   "settingsWordsEnglish": "Kody i słowa weryfikacyjne są zawsze po angielsku, aby dwa urządzenia w różnych językach pokazywały te same słowa.",
-
   "sendDropHere": "Upuść pliki tutaj",
   "sendDropHint": "Możesz też przeciągnąć pliki na to okno.",
   "keepAwakeReason": "TotalDrop wysyła lub odbiera pliki",
@@ -127,7 +120,6 @@
   "back": "Wstecz",
   "codeSuggestions": "Sugestie",
   "progressPercent": "{percent}%",
-
   "editUndo": "Cofnij",
   "editRedo": "Ponów",
   "editCut": "Wytnij",
@@ -135,7 +127,6 @@
   "editPaste": "Wklej",
   "editDelete": "Usuń",
   "editSelectAll": "Zaznacz wszystko",
-
   "transferNoticeChannel": "Przesyłanie",
   "transferNoticeSending": "Wysyłanie przez TotalDrop",
   "transferNoticeReceiving": "Odbieranie przez TotalDrop",
@@ -209,5 +200,18 @@
   "settingsShortcutChange": "Zmień skrót",
   "settingsShortcutManual": "To środowisko nie ustawia tutaj skrótów aplikacji. Przypisz klawisz w ustawieniach środowiska lub menedżera okien do polecenia:",
   "settingsShortcutSet": "Ustaw skrót",
-  "settingsShortcutUnset": "Nie ustawiono"
+  "settingsShortcutUnset": "Nie ustawiono",
+  "quitTotalDrop": "Zakończ TotalDrop",
+  "chooseFolder": "Wybierz folder",
+  "settingsRelayServer": "Serwer pośredniczący",
+  "settingsStunServer": "Serwer STUN",
+  "launchAtLogin": "Uruchamiaj przy logowaniu",
+  "launchAtLoginHint": "Otwieraj TotalDrop automatycznie po zalogowaniu.",
+  "launchAtLoginNeedsApproval": "Zezwól na TotalDrop w Ustawieniach systemowych > Logowanie, aby uruchamiał się przy logowaniu.",
+  "openLoginItemsSettings": "Otwórz Logowanie",
+  "sendSharedTextKept": "Wpisany już tekst został zachowany; udostępniony tekst nie został użyty.",
+  "macosServiceSendText": "Wyślij tekst przez TotalDrop",
+  "macosLocalNetworkUsage": "TotalDrop używa Twojej sieci lokalnej do bezpośredniego wysyłania zaszyfrowanych plików między pobliskimi urządzeniami bez przekaźnika.",
+  "quitCleanupPendingTitle": "Czyszczenie nadal trwa",
+  "quitCleanupPendingBody": "TotalDrop wciąż kończy czyszczenie zatrzymanego transferu. Poczekaj chwilę lub zakończ teraz."
 }

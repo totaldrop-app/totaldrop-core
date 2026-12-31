@@ -7,7 +7,6 @@
   "homeReceiveBody": "Voer een code in en sla de bestanden op",
   "homeFooter": "End-to-end versleuteld. Geen account, geen e-mail, geen telefoonnummer.",
   "settings": "Instellingen",
-
   "sendTitle": "Bestanden versturen",
   "sendAddFiles": "Bestanden toevoegen",
   "sendEmpty": "Nog niets geselecteerd",
@@ -31,7 +30,6 @@
   "sendDoneBody": "{count, plural, =1{Het bestand is ongeschonden aangekomen.} other{Alle {count} bestanden zijn ongeschonden aangekomen.}}",
   "sendSomeFailed": "{count, plural, =1{Eén bestand is niet ongeschonden aangekomen en is verwijderd.} other{{count} bestanden zijn niet ongeschonden aangekomen en zijn verwijderd.}}",
   "itemsAndSize": "{count, plural, one{{count} item} other{{count} items}} · {size}",
-
   "receiveTitle": "Bestanden ontvangen",
   "receiveCodeLabel": "Code",
   "receiveCodeHint": "7-harbor-rocket",
@@ -49,7 +47,6 @@
   "receiveDeclined": "Je hebt de bestanden geweigerd.",
   "receiveReceiving": "Ontvangen",
   "receiveDone": "Ontvangen en gecontroleerd",
-
   "verificationTitle": "Verificatiewoorden",
   "verificationHint": "De ander ziet dezelfde vier woorden. Als ze verschillen, stop dan.",
   "sameNetworkNote": "Werkt via het internet. Als de apparaten elkaar niet rechtstreeks kunnen bereiken, gaat de versleutelde overdracht via de relayserver, die haar niet kan lezen.",
@@ -61,7 +58,6 @@
   "keepGoing": "Doorgaan",
   "stop": "Stoppen",
   "moreInfo": "Details",
-
   "errorWrongCode": "De code kwam niet overeen. Hij is verkeerd getypt, of iemand heeft geprobeerd de overdracht te onderscheppen. Er is niets verstuurd. Begin opnieuw met een nieuwe code.",
   "errorPeerLeft": "De andere kant is vertrokken voordat de overdracht klaar was.",
   "errorDeclined": "De ontvanger heeft de bestanden geweigerd.",
@@ -88,7 +84,6 @@
   "causeReadOnly": "De map staat op een schijf waarop niet geschreven kan worden.",
   "causeFileChanged": "Een bestand veranderde terwijl het werd verstuurd. Stuur het opnieuw zodra het is opgeslagen.",
   "technicalDetail": "Technisch bericht in het Engels, om mee te sturen als je een probleem meldt:",
-
   "settingsServer": "Ontmoetingsserver",
   "settingsServerHelp": "Helpt twee apparaten met dezelfde code elkaar te vinden. Hij ziet nooit je bestanden of sleutels.",
   "settingsServerReset": "Standaard gebruiken",
@@ -104,7 +99,6 @@
   "privacyModeConfirmBody": "Overdrachten worden langzamer, omdat niets rechtstreeks tussen de apparaten gaat. De ontmoetingsserver en de relayserver zien je IP-adres nog steeds; je bestanden of sleutels zien ze nooit.",
   "privacyModeTurnOn": "Aanzetten",
   "settingsVersion": "Versie {version}",
-
   "sizeBytes": "{value} B",
   "sizeKB": "{value} kB",
   "sizeMB": "{value} MB",
@@ -113,7 +107,6 @@
   "sizePB": "{value} PB",
   "draftTranslation": "Deze vertaling wordt nagekeken. Help haar te verbeteren op GitHub.",
   "settingsWordsEnglish": "Codes en verificatiewoorden zijn in elke taal Engels, zodat twee apparaten in verschillende talen dezelfde woorden tonen.",
-
   "sendDropHere": "Zet bestanden hier neer",
   "sendDropHint": "Je kunt bestanden ook naar dit venster slepen.",
   "keepAwakeReason": "TotalDrop verstuurt of ontvangt bestanden",
@@ -127,7 +120,6 @@
   "back": "Terug",
   "codeSuggestions": "Suggesties",
   "progressPercent": "{percent}%",
-
   "editUndo": "Ongedaan maken",
   "editRedo": "Opnieuw",
   "editCut": "Knippen",
@@ -135,7 +127,6 @@
   "editPaste": "Plakken",
   "editDelete": "Verwijderen",
   "editSelectAll": "Alles selecteren",
-
   "transferNoticeChannel": "Overdrachten",
   "transferNoticeSending": "Verzenden met TotalDrop",
   "transferNoticeReceiving": "Ontvangen met TotalDrop",
@@ -209,5 +200,18 @@
   "settingsShortcutChange": "Sneltoets wijzigen",
   "settingsShortcutManual": "Deze werkomgeving stelt hier geen programmasneltoetsen in. Koppel in de instellingen van je werkomgeving of vensterbeheerder een toets aan:",
   "settingsShortcutSet": "Sneltoets instellen",
-  "settingsShortcutUnset": "Niet ingesteld"
+  "settingsShortcutUnset": "Niet ingesteld",
+  "quitTotalDrop": "TotalDrop stoppen",
+  "chooseFolder": "Map kiezen",
+  "settingsRelayServer": "Relayserver",
+  "settingsStunServer": "STUN-server",
+  "launchAtLogin": "Open bij inloggen",
+  "launchAtLoginHint": "Open TotalDrop automatisch wanneer je inlogt.",
+  "launchAtLoginNeedsApproval": "Sta TotalDrop toe in Systeeminstellingen > Inloggen om bij het inloggen te starten.",
+  "openLoginItemsSettings": "Inloggen openen",
+  "sendSharedTextKept": "De al getypte tekst blijft behouden; de gedeelde tekst is niet gebruikt.",
+  "macosServiceSendText": "Tekst verzenden met TotalDrop",
+  "macosLocalNetworkUsage": "TotalDrop gebruikt je lokale netwerk om versleutelde bestanden rechtstreeks tussen apparaten in de buurt te versturen zonder relay.",
+  "quitCleanupPendingTitle": "Opschonen is nog bezig",
+  "quitCleanupPendingBody": "TotalDrop rondt het opschonen van een gestopte overdracht nog af. Wacht even of sluit nu af."
 }

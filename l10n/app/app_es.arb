@@ -7,7 +7,6 @@
   "homeReceiveBody": "Introduce un código y guarda los archivos",
   "homeFooter": "Cifrado de extremo a extremo. Sin cuenta, sin correo electrónico, sin número de teléfono.",
   "settings": "Ajustes",
-
   "sendTitle": "Enviar archivos",
   "sendAddFiles": "Añadir archivos",
   "sendEmpty": "Aún no hay nada seleccionado",
@@ -31,7 +30,6 @@
   "sendDoneBody": "{count, plural, =1{El archivo llegó intacto.} many{Los {count} de archivos llegaron intactos.} other{Los {count} archivos llegaron intactos.}}",
   "sendSomeFailed": "{count, plural, =1{Un archivo no llegó intacto y se descartó.} many{{count} de archivos no llegaron intactos y se descartaron.} other{{count} archivos no llegaron intactos y se descartaron.}}",
   "itemsAndSize": "{count, plural, one{{count} elemento} many{{count} de elementos} other{{count} elementos}} · {size}",
-
   "receiveTitle": "Recibir archivos",
   "receiveCodeLabel": "Código",
   "receiveCodeHint": "7-harbor-rocket",
@@ -49,7 +47,6 @@
   "receiveDeclined": "Has rechazado los archivos.",
   "receiveReceiving": "Recibiendo",
   "receiveDone": "Recibido y verificado",
-
   "verificationTitle": "Palabras de verificación",
   "verificationHint": "La otra persona ve las mismas cuatro palabras. Si no coinciden, detente.",
   "sameNetworkNote": "Funciona a través de internet. Cuando los dispositivos no pueden conectarse directamente, la transferencia cifrada pasa por el servidor de retransmisión, que no puede leerla.",
@@ -61,7 +58,6 @@
   "keepGoing": "Continuar",
   "stop": "Detener",
   "moreInfo": "Detalles",
-
   "errorWrongCode": "El código no coincide. Se escribió mal o alguien intentó interceptar la transferencia. No se envió nada. Empieza de nuevo con un código nuevo.",
   "errorPeerLeft": "La otra parte se fue antes de que terminara la transferencia.",
   "errorDeclined": "El destinatario rechazó los archivos.",
@@ -88,7 +84,6 @@
   "causeReadOnly": "La carpeta está en un disco en el que no se puede escribir.",
   "causeFileChanged": "Un archivo cambió mientras se enviaba. Vuelve a enviarlo cuando esté guardado.",
   "technicalDetail": "Mensaje técnico en inglés, para incluirlo al informar de un problema:",
-
   "settingsServer": "Servidor de encuentro",
   "settingsServerHelp": "Ayuda a dos dispositivos con el mismo código a encontrarse. Nunca ve tus archivos ni tus claves.",
   "settingsServerReset": "Usar el predeterminado",
@@ -104,7 +99,6 @@
   "privacyModeConfirmBody": "Las transferencias serán más lentas, porque nada pasa directamente entre los dispositivos. El servidor de encuentro y el servidor de retransmisión siguen viendo tu dirección IP; nunca ven tus archivos ni tus claves.",
   "privacyModeTurnOn": "Activar",
   "settingsVersion": "Versión {version}",
-
   "sizeBytes": "{value} B",
   "sizeKB": "{value} kB",
   "sizeMB": "{value} MB",
@@ -113,7 +107,6 @@
   "sizePB": "{value} PB",
   "draftTranslation": "Esta traducción se está revisando. Ayuda a mejorarla en GitHub.",
   "settingsWordsEnglish": "Los códigos y las palabras de verificación están siempre en inglés, para que dos dispositivos en idiomas distintos muestren las mismas palabras.",
-
   "sendDropHere": "Suelta los archivos aquí",
   "sendDropHint": "También puedes arrastrar archivos a esta ventana.",
   "keepAwakeReason": "TotalDrop está enviando o recibiendo archivos",
@@ -127,7 +120,6 @@
   "back": "Atrás",
   "codeSuggestions": "Sugerencias",
   "progressPercent": "{percent} %",
-
   "editUndo": "Deshacer",
   "editRedo": "Rehacer",
   "editCut": "Cortar",
@@ -135,7 +127,6 @@
   "editPaste": "Pegar",
   "editDelete": "Eliminar",
   "editSelectAll": "Seleccionar todo",
-
   "transferNoticeChannel": "Transferencias",
   "transferNoticeSending": "Enviando con TotalDrop",
   "transferNoticeReceiving": "Recibiendo con TotalDrop",
@@ -209,5 +200,18 @@
   "settingsShortcutChange": "Cambiar atajo",
   "settingsShortcutManual": "Este escritorio no configura atajos de aplicaciones desde aquí. Asigna una tecla en los ajustes de tu escritorio o gestor de ventanas a:",
   "settingsShortcutSet": "Asignar atajo",
-  "settingsShortcutUnset": "Sin asignar"
+  "settingsShortcutUnset": "Sin asignar",
+  "quitTotalDrop": "Salir de TotalDrop",
+  "chooseFolder": "Elegir carpeta",
+  "settingsRelayServer": "Servidor de retransmisión",
+  "settingsStunServer": "Servidor STUN",
+  "launchAtLogin": "Abrir al iniciar sesión",
+  "launchAtLoginHint": "Abrir TotalDrop automáticamente al iniciar sesión.",
+  "launchAtLoginNeedsApproval": "Permite TotalDrop en Ajustes del Sistema > Ítems de inicio para que se abra al iniciar sesión.",
+  "openLoginItemsSettings": "Abrir ítems de inicio",
+  "sendSharedTextKept": "Se mantiene el texto ya escrito; no se usó el texto compartido.",
+  "macosServiceSendText": "Enviar texto con TotalDrop",
+  "macosLocalNetworkUsage": "TotalDrop usa tu red local para enviar archivos cifrados directamente entre dispositivos cercanos sin pasar por un relé.",
+  "quitCleanupPendingTitle": "La limpieza sigue en curso",
+  "quitCleanupPendingBody": "TotalDrop todavía está terminando de limpiar una transferencia detenida. Espera un momento o sal ahora."
 }

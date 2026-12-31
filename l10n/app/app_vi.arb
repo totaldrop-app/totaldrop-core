@@ -7,7 +7,6 @@
   "homeReceiveBody": "Nhập mã và lưu tệp",
   "homeFooter": "Mã hóa đầu cuối. Không cần tài khoản, email hay số điện thoại.",
   "settings": "Cài đặt",
-
   "sendTitle": "Gửi tệp",
   "sendAddFiles": "Thêm tệp",
   "sendEmpty": "Chưa chọn gì",
@@ -31,7 +30,6 @@
   "sendDoneBody": "{count, plural, =1{Tệp đã đến nguyên vẹn.} other{Cả {count} tệp đều đã đến nguyên vẹn.}}",
   "sendSomeFailed": "{count, plural, =1{Một tệp không đến nguyên vẹn và đã bị loại bỏ.} other{{count} tệp không đến nguyên vẹn và đã bị loại bỏ.}}",
   "itemsAndSize": "{count} mục · {size}",
-
   "receiveTitle": "Nhận tệp",
   "receiveCodeLabel": "Mã",
   "receiveCodeHint": "7-harbor-rocket",
@@ -49,7 +47,6 @@
   "receiveDeclined": "Bạn đã từ chối các tệp.",
   "receiveReceiving": "Đang nhận",
   "receiveDone": "Đã nhận và xác minh",
-
   "verificationTitle": "Từ xác minh",
   "verificationHint": "Người kia thấy cùng bốn từ này. Nếu khác nhau, hãy dừng lại.",
   "sameNetworkNote": "Hoạt động qua internet. Khi các thiết bị không thể kết nối trực tiếp với nhau, dữ liệu truyền đã mã hóa sẽ đi qua máy chủ chuyển tiếp, nơi không thể đọc được nội dung.",
@@ -61,7 +58,6 @@
   "keepGoing": "Tiếp tục",
   "stop": "Dừng",
   "moreInfo": "Chi tiết",
-
   "errorWrongCode": "Mã không khớp. Có thể mã bị nhập sai, hoặc ai đó đã cố chặn lần truyền. Chưa có gì được gửi. Hãy bắt đầu lại với mã mới.",
   "errorPeerLeft": "Bên kia đã rời đi trước khi truyền xong.",
   "errorDeclined": "Người nhận đã từ chối các tệp.",
@@ -88,7 +84,6 @@
   "causeReadOnly": "Thư mục nằm trên ổ đĩa không thể ghi.",
   "causeFileChanged": "Một tệp đã thay đổi trong lúc gửi. Hãy gửi lại sau khi đã lưu.",
   "technicalDetail": "Thông báo kỹ thuật bằng tiếng Anh, để đính kèm khi báo cáo sự cố:",
-
   "settingsServer": "Máy chủ điểm hẹn",
   "settingsServerHelp": "Giúp hai thiết bị có cùng mã tìm thấy nhau. Máy chủ này không bao giờ thấy tệp hay khóa của bạn.",
   "settingsServerReset": "Dùng mặc định",
@@ -104,7 +99,6 @@
   "privacyModeConfirmBody": "Việc truyền sẽ chậm hơn, vì không có gì đi trực tiếp giữa các thiết bị. Máy chủ điểm hẹn và máy chủ chuyển tiếp vẫn thấy địa chỉ IP của bạn; chúng không bao giờ thấy tệp hay khóa của bạn.",
   "privacyModeTurnOn": "Bật",
   "settingsVersion": "Phiên bản {version}",
-
   "sizeBytes": "{value} B",
   "sizeKB": "{value} kB",
   "sizeMB": "{value} MB",
@@ -113,7 +107,6 @@
   "sizePB": "{value} PB",
   "draftTranslation": "Bản dịch này đang được xem xét. Hãy giúp cải thiện trên GitHub.",
   "settingsWordsEnglish": "Mã và từ xác minh luôn bằng tiếng Anh, để hai thiết bị dùng ngôn ngữ khác nhau hiển thị các từ giống nhau.",
-
   "sendDropHere": "Thả tệp vào đây",
   "sendDropHint": "Bạn cũng có thể kéo tệp vào cửa sổ này.",
   "keepAwakeReason": "TotalDrop đang gửi hoặc nhận tệp",
@@ -127,7 +120,6 @@
   "back": "Quay lại",
   "codeSuggestions": "Gợi ý",
   "progressPercent": "{percent}%",
-
   "editUndo": "Hoàn tác",
   "editRedo": "Làm lại",
   "editCut": "Cắt",
@@ -135,7 +127,6 @@
   "editPaste": "Dán",
   "editDelete": "Xóa",
   "editSelectAll": "Chọn tất cả",
-
   "transferNoticeChannel": "Truyền tệp",
   "transferNoticeSending": "Đang gửi bằng TotalDrop",
   "transferNoticeReceiving": "Đang nhận bằng TotalDrop",
@@ -209,5 +200,18 @@
   "settingsShortcutChange": "Đổi phím tắt",
   "settingsShortcutManual": "Môi trường màn hình này không đặt phím tắt ứng dụng từ đây. Hãy gán một phím trong cài đặt màn hình hoặc trình quản lý cửa sổ cho lệnh:",
   "settingsShortcutSet": "Đặt phím tắt",
-  "settingsShortcutUnset": "Chưa đặt"
+  "settingsShortcutUnset": "Chưa đặt",
+  "quitTotalDrop": "Thoát TotalDrop",
+  "chooseFolder": "Chọn thư mục",
+  "settingsRelayServer": "Máy chủ chuyển tiếp",
+  "settingsStunServer": "Máy chủ STUN",
+  "launchAtLogin": "Mở khi đăng nhập",
+  "launchAtLoginHint": "Tự động mở TotalDrop khi bạn đăng nhập.",
+  "launchAtLoginNeedsApproval": "Cho phép TotalDrop trong Cài đặt hệ thống > Mục đăng nhập để khởi động khi đăng nhập.",
+  "openLoginItemsSettings": "Mở Mục đăng nhập",
+  "sendSharedTextKept": "Văn bản đã nhập vẫn được giữ lại; văn bản được chia sẻ không được dùng.",
+  "macosServiceSendText": "Gửi văn bản bằng TotalDrop",
+  "macosLocalNetworkUsage": "TotalDrop sử dụng mạng cục bộ của bạn để gửi tệp được mã hóa trực tiếp giữa các thiết bị ở gần mà không qua máy chủ chuyển tiếp.",
+  "quitCleanupPendingTitle": "Đang hoàn tất dọn dẹp",
+  "quitCleanupPendingBody": "TotalDrop vẫn đang hoàn tất việc dọn dẹp cho lượt truyền đã dừng. Vui lòng chờ một chút hoặc thoát ngay."
 }

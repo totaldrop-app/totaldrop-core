@@ -7,7 +7,6 @@
   "homeReceiveBody": "Masukkan kode dan simpan file",
   "homeFooter": "Terenkripsi end-to-end. Tanpa akun, email, atau nomor telepon.",
   "settings": "Setelan",
-
   "sendTitle": "Kirim file",
   "sendAddFiles": "Tambahkan file",
   "sendEmpty": "Belum ada yang dipilih",
@@ -31,7 +30,6 @@
   "sendDoneBody": "{count, plural, =1{File tiba dengan utuh.} other{Semua {count} file tiba dengan utuh.}}",
   "sendSomeFailed": "{count, plural, =1{Satu file tidak tiba dengan utuh dan dibuang.} other{{count} file tidak tiba dengan utuh dan dibuang.}}",
   "itemsAndSize": "{count} item · {size}",
-
   "receiveTitle": "Terima file",
   "receiveCodeLabel": "Kode",
   "receiveCodeHint": "7-harbor-rocket",
@@ -49,7 +47,6 @@
   "receiveDeclined": "Anda menolak file tersebut.",
   "receiveReceiving": "Menerima",
   "receiveDone": "Diterima dan terverifikasi",
-
   "verificationTitle": "Kata verifikasi",
   "verificationHint": "Orang lain melihat empat kata yang sama. Jika berbeda, hentikan.",
   "sameNetworkNote": "Berfungsi melalui internet. Jika perangkat tidak dapat saling terhubung langsung, transfer terenkripsi melewati server relai, yang tidak dapat membacanya.",
@@ -61,7 +58,6 @@
   "keepGoing": "Lanjutkan",
   "stop": "Hentikan",
   "moreInfo": "Detail",
-
   "errorWrongCode": "Kode tidak cocok. Kode salah ketik, atau seseorang mencoba menyadap transfer. Tidak ada yang terkirim. Mulai lagi dengan kode baru.",
   "errorPeerLeft": "Pihak lain pergi sebelum transfer selesai.",
   "errorDeclined": "Penerima menolak file tersebut.",
@@ -88,7 +84,6 @@
   "causeReadOnly": "Folder berada di disk yang tidak bisa ditulisi.",
   "causeFileChanged": "Sebuah file berubah saat sedang dikirim. Kirim lagi setelah file disimpan.",
   "technicalDetail": "Pesan teknis dalam bahasa Inggris, untuk disertakan saat melaporkan masalah:",
-
   "settingsServer": "Server pertemuan",
   "settingsServerHelp": "Membantu dua perangkat dengan kode yang sama saling menemukan. Server ini tidak pernah melihat file atau kunci Anda.",
   "settingsServerReset": "Gunakan default",
@@ -104,7 +99,6 @@
   "privacyModeConfirmBody": "Transfer akan lebih lambat, karena tidak ada yang dikirim langsung antarperangkat. Server pertemuan dan server relai tetap melihat alamat IP Anda; keduanya tidak pernah melihat file atau kunci Anda.",
   "privacyModeTurnOn": "Aktifkan",
   "settingsVersion": "Versi {version}",
-
   "sizeBytes": "{value} B",
   "sizeKB": "{value} kB",
   "sizeMB": "{value} MB",
@@ -113,7 +107,6 @@
   "sizePB": "{value} PB",
   "draftTranslation": "Terjemahan ini sedang ditinjau. Bantu perbaiki di GitHub.",
   "settingsWordsEnglish": "Kode dan kata verifikasi selalu dalam bahasa Inggris, agar dua perangkat dengan bahasa berbeda menampilkan kata yang sama.",
-
   "sendDropHere": "Letakkan file di sini",
   "sendDropHint": "Anda juga bisa menyeret file ke jendela ini.",
   "keepAwakeReason": "TotalDrop sedang mengirim atau menerima file",
@@ -127,7 +120,6 @@
   "back": "Kembali",
   "codeSuggestions": "Saran",
   "progressPercent": "{percent}%",
-
   "editUndo": "Urungkan",
   "editRedo": "Ulangi",
   "editCut": "Potong",
@@ -135,7 +127,6 @@
   "editPaste": "Tempel",
   "editDelete": "Hapus",
   "editSelectAll": "Pilih semua",
-
   "transferNoticeChannel": "Transfer",
   "transferNoticeSending": "Mengirim dengan TotalDrop",
   "transferNoticeReceiving": "Menerima dengan TotalDrop",
@@ -209,5 +200,18 @@
   "settingsShortcutChange": "Ubah pintasan",
   "settingsShortcutManual": "Desktop ini tidak mengatur pintasan aplikasi dari sini. Tetapkan tombol di pengaturan desktop atau pengelola jendela Anda ke:",
   "settingsShortcutSet": "Atur pintasan",
-  "settingsShortcutUnset": "Belum diatur"
+  "settingsShortcutUnset": "Belum diatur",
+  "quitTotalDrop": "Keluar dari TotalDrop",
+  "chooseFolder": "Pilih folder",
+  "settingsRelayServer": "Server relai",
+  "settingsStunServer": "Server STUN",
+  "launchAtLogin": "Jalankan saat masuk",
+  "launchAtLoginHint": "Buka TotalDrop secara otomatis saat Anda masuk.",
+  "launchAtLoginNeedsApproval": "Izinkan TotalDrop di Pengaturan Sistem > Item Masuk agar berjalan saat Anda masuk.",
+  "openLoginItemsSettings": "Buka Item Masuk",
+  "sendSharedTextKept": "Teks yang sudah diketik tetap disimpan; teks yang dibagikan tidak digunakan.",
+  "macosServiceSendText": "Kirim teks dengan TotalDrop",
+  "macosLocalNetworkUsage": "TotalDrop menggunakan jaringan lokal Anda untuk mengirim file terenkripsi secara langsung antarperangkat terdekat tanpa melalui relai.",
+  "quitCleanupPendingTitle": "Pembersihan masih berjalan",
+  "quitCleanupPendingBody": "TotalDrop masih menyelesaikan pembersihan untuk transfer yang dihentikan. Tunggu sebentar atau keluar sekarang."
 }

@@ -7,7 +7,6 @@
   "homeReceiveBody": "أدخل الرمز واحفظ الملفات",
   "homeFooter": "مشفّر بين الطرفين. بلا حساب ولا بريد إلكتروني ولا رقم هاتف.",
   "settings": "الإعدادات",
-
   "sendTitle": "إرسال الملفات",
   "sendAddFiles": "إضافة ملفات",
   "sendEmpty": "لم يتم اختيار أي شيء بعد",
@@ -31,7 +30,6 @@
   "sendDoneBody": "{count, plural, one{وصل الملف سليمًا.} two{وصل الملفان سليمين.} few{وصلت الملفات الـ{count} كلها سليمة.} many{وصلت الملفات كلها سليمة، وعددها {count} ملفًا.} other{وصلت الملفات كلها سليمة، وعددها {count} ملف.}}",
   "sendSomeFailed": "{count, plural, one{لم يصل ملف واحد سليمًا، فتم حذفه.} two{لم يصل ملفان سليمين، فتم حذفهما.} few{لم تصل {count} ملفات سليمة، فتم حذفها.} many{لم يصل {count} ملفًا سليمًا، فتم حذفها.} other{لم يصل {count} ملف سليمًا، فتم حذفها.}}",
   "itemsAndSize": "{count, plural, zero{لا عناصر} one{عنصر واحد} two{عنصران} few{{count} عناصر} many{{count} عنصرًا} other{{count} عنصر}} · {size}",
-
   "receiveTitle": "استلام الملفات",
   "receiveCodeLabel": "الرمز",
   "receiveCodeHint": "7-harbor-rocket",
@@ -49,7 +47,6 @@
   "receiveDeclined": "لقد رفضت الملفات.",
   "receiveReceiving": "جارٍ الاستلام",
   "receiveDone": "تم الاستلام والتحقق",
-
   "verificationTitle": "كلمات التحقق",
   "verificationHint": "يرى الطرف الآخر الكلمات الأربع نفسها. إذا اختلفت، فتوقف.",
   "sameNetworkNote": "يعمل عبر الإنترنت. عندما يتعذر على الجهازين الوصول أحدهما إلى الآخر مباشرة، يمر النقل المشفّر عبر خادم الترحيل، الذي لا يستطيع قراءته.",
@@ -61,7 +58,6 @@
   "keepGoing": "متابعة",
   "stop": "إيقاف",
   "moreInfo": "التفاصيل",
-
   "errorWrongCode": "الرمز غير مطابق. إما أنه كُتب بشكل خاطئ، أو أن شخصًا ما حاول اعتراض النقل. لم يُرسَل أي شيء. ابدأ من جديد برمز جديد.",
   "errorPeerLeft": "غادر الطرف الآخر قبل انتهاء النقل.",
   "errorDeclined": "رفض المستلم الملفات.",
@@ -88,7 +84,6 @@
   "causeReadOnly": "المجلد على قرص لا تمكن الكتابة عليه.",
   "causeFileChanged": "تغيّر ملف أثناء إرساله. أرسله مرة أخرى بعد حفظه.",
   "technicalDetail": "رسالة تقنية بالإنجليزية، لإرفاقها عند الإبلاغ عن مشكلة:",
-
   "settingsServer": "خادم الالتقاء",
   "settingsServerHelp": "يساعد جهازين يحملان الرمز نفسه على أن يجد أحدهما الآخر. لا يرى ملفاتك أو مفاتيحك أبدًا.",
   "settingsServerReset": "استخدام الخادم الافتراضي",
@@ -104,7 +99,6 @@
   "privacyModeConfirmBody": "ستصبح عمليات النقل أبطأ، لأن لا شيء ينتقل مباشرة بين الجهازين. يظل خادم الالتقاء وخادم الترحيل يريان عنوان IP الخاص بك، لكنهما لا يريان ملفاتك أو مفاتيحك أبدًا.",
   "privacyModeTurnOn": "تفعيل",
   "settingsVersion": "الإصدار {version}",
-
   "sizeBytes": "{value} B",
   "sizeKB": "{value} kB",
   "sizeMB": "{value} MB",
@@ -113,7 +107,6 @@
   "sizePB": "{value} PB",
   "draftTranslation": "هذه الترجمة قيد المراجعة. ساعد في تحسينها على GitHub.",
   "settingsWordsEnglish": "تبقى الرموز وكلمات التحقق بالإنجليزية في كل اللغات، حتى يعرض جهازان بلغتين مختلفتين الكلمات نفسها.",
-
   "sendDropHere": "أفلت الملفات هنا",
   "sendDropHint": "يمكنك أيضًا سحب الملفات إلى هذه النافذة.",
   "keepAwakeReason": "يرسل TotalDrop ملفات أو يستقبلها",
@@ -127,7 +120,6 @@
   "back": "رجوع",
   "codeSuggestions": "اقتراحات",
   "progressPercent": "{percent}٪",
-
   "editUndo": "تراجع",
   "editRedo": "إعادة",
   "editCut": "قص",
@@ -135,7 +127,6 @@
   "editPaste": "لصق",
   "editDelete": "حذف",
   "editSelectAll": "تحديد الكل",
-
   "transferNoticeChannel": "عمليات النقل",
   "transferNoticeSending": "جارٍ الإرسال عبر TotalDrop",
   "transferNoticeReceiving": "جارٍ الاستلام عبر TotalDrop",
@@ -209,5 +200,18 @@
   "settingsShortcutChange": "تغيير الاختصار",
   "settingsShortcutManual": "لا تضبط بيئة سطح المكتب هذه اختصارات التطبيقات من هنا. اربط مفتاحًا في إعدادات سطح المكتب أو مدير النوافذ بالأمر:",
   "settingsShortcutSet": "تعيين اختصار",
-  "settingsShortcutUnset": "غير معيّن"
+  "settingsShortcutUnset": "غير معيّن",
+  "quitTotalDrop": "إنهاء TotalDrop",
+  "chooseFolder": "اختيار مجلد",
+  "settingsRelayServer": "خادم الترحيل",
+  "settingsStunServer": "خادم STUN",
+  "launchAtLogin": "التشغيل عند تسجيل الدخول",
+  "launchAtLoginHint": "افتح TotalDrop تلقائيًا عند تسجيل الدخول.",
+  "launchAtLoginNeedsApproval": "اسمح لـ TotalDrop في إعدادات النظام > عناصر تسجيل الدخول للبدء عند تسجيل الدخول.",
+  "openLoginItemsSettings": "فتح عناصر تسجيل الدخول",
+  "sendSharedTextKept": "تم الإبقاء على النص المكتوب، ولم يُستخدم النص المشارَك.",
+  "macosServiceSendText": "إرسال نص باستخدام TotalDrop",
+  "macosLocalNetworkUsage": "يستخدم TotalDrop شبكتك المحلية لإرسال الملفات المشفّرة مباشرةً بين الأجهزة القريبة دون المرور عبر مرحّل.",
+  "quitCleanupPendingTitle": "عملية التنظيف لا تزال جارية",
+  "quitCleanupPendingBody": "لا يزال TotalDrop يُنهي تنظيف عملية نقل متوقفة. انتظر لحظة أو اخرج الآن."
 }

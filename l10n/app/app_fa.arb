@@ -7,7 +7,6 @@
   "homeReceiveBody": "کد را وارد کنید و فایل‌ها را ذخیره کنید",
   "homeFooter": "رمزگذاری سرتاسری. بدون حساب، بدون ایمیل، بدون شماره تلفن.",
   "settings": "تنظیمات",
-
   "sendTitle": "ارسال فایل",
   "sendAddFiles": "افزودن فایل",
   "sendEmpty": "هنوز چیزی انتخاب نشده است",
@@ -31,7 +30,6 @@
   "sendDoneBody": "{count, plural, one{فایل سالم رسید.} other{هر {count} فایل سالم رسیدند.}}",
   "sendSomeFailed": "{count, plural, one{یک فایل سالم نرسید و دور ریخته شد.} other{{count} فایل سالم نرسیدند و دور ریخته شدند.}}",
   "itemsAndSize": "{count, plural, other{{count} مورد}} · {size}",
-
   "receiveTitle": "دریافت فایل",
   "receiveCodeLabel": "کد",
   "receiveCodeHint": "7-harbor-rocket",
@@ -49,7 +47,6 @@
   "receiveDeclined": "فایل‌ها را رد کردید.",
   "receiveReceiving": "در حال دریافت",
   "receiveDone": "دریافت و تأیید شد",
-
   "verificationTitle": "کلمات تأیید",
   "verificationHint": "طرف مقابل همین چهار کلمه را می‌بیند. اگر متفاوت بودند، متوقف شوید.",
   "sameNetworkNote": "از طریق اینترنت کار می‌کند. وقتی دستگاه‌ها نتوانند مستقیما به هم برسند، انتقال رمزگذاری‌شده از سرور رله می‌گذرد که نمی‌تواند آن را بخواند.",
@@ -61,7 +58,6 @@
   "keepGoing": "ادامه",
   "stop": "توقف",
   "moreInfo": "جزئیات",
-
   "errorWrongCode": "کد مطابقت نداشت. یا اشتباه تایپ شده، یا کسی تلاش کرده انتقال را رهگیری کند. چیزی ارسال نشد. با یک کد جدید دوباره شروع کنید.",
   "errorPeerLeft": "طرف مقابل پیش از پایان انتقال خارج شد.",
   "errorDeclined": "گیرنده فایل‌ها را رد کرد.",
@@ -88,7 +84,6 @@
   "causeReadOnly": "پوشه روی دیسکی است که نمی‌توان روی آن نوشت.",
   "causeFileChanged": "یک فایل هنگام ارسال تغییر کرد. پس از ذخیره شدن، دوباره آن را بفرستید.",
   "technicalDetail": "پیام فنی به انگلیسی، برای افزودن هنگام گزارش مشکل:",
-
   "settingsServer": "سرور هماهنگی",
   "settingsServerHelp": "به دو دستگاه با کد یکسان کمک می‌کند یکدیگر را پیدا کنند. هرگز فایل‌ها یا کلیدهای شما را نمی‌بیند.",
   "settingsServerReset": "استفاده از پیش‌فرض",
@@ -104,7 +99,6 @@
   "privacyModeConfirmBody": "انتقال‌ها کندتر می‌شوند، چون هیچ چیز مستقیما بین دستگاه‌ها جابجا نمی‌شود. سرور هماهنگی و سرور رله همچنان نشانی IP شما را می‌بینند؛ ولی هرگز فایل‌ها یا کلیدهای شما را نمی‌بینند.",
   "privacyModeTurnOn": "روشن کردن",
   "settingsVersion": "نسخه {version}",
-
   "sizeBytes": "{value} B",
   "sizeKB": "{value} kB",
   "sizeMB": "{value} MB",
@@ -113,7 +107,6 @@
   "sizePB": "{value} PB",
   "draftTranslation": "این ترجمه در حال بازبینی است. در GitHub به بهتر شدن آن کمک کنید.",
   "settingsWordsEnglish": "کدها و کلمات تأیید در همه زبان‌ها انگلیسی می‌مانند تا دو دستگاه با زبان‌های متفاوت همان کلمات را نشان دهند.",
-
   "sendDropHere": "فایل‌ها را اینجا رها کنید",
   "sendDropHint": "می‌توانید فایل‌ها را به این پنجره هم بکشید.",
   "keepAwakeReason": "TotalDrop در حال ارسال یا دریافت فایل است",
@@ -127,7 +120,6 @@
   "back": "برگشت",
   "codeSuggestions": "پیشنهادها",
   "progressPercent": "{percent}٪",
-
   "editUndo": "واگرد",
   "editRedo": "ازنو",
   "editCut": "برش",
@@ -135,7 +127,6 @@
   "editPaste": "چسباندن",
   "editDelete": "حذف",
   "editSelectAll": "انتخاب همه",
-
   "transferNoticeChannel": "انتقال‌ها",
   "transferNoticeSending": "در حال ارسال با TotalDrop",
   "transferNoticeReceiving": "در حال دریافت با TotalDrop",
@@ -209,5 +200,18 @@
   "settingsShortcutChange": "تغییر میانبر",
   "settingsShortcutManual": "این میزکار میانبرهای برنامه را از اینجا تنظیم نمی‌کند. در تنظیمات میزکار یا مدیر پنجره، کلیدی را به این فرمان اختصاص دهید:",
   "settingsShortcutSet": "تنظیم میانبر",
-  "settingsShortcutUnset": "تنظیم‌نشده"
+  "settingsShortcutUnset": "تنظیم‌نشده",
+  "quitTotalDrop": "خروج از TotalDrop",
+  "chooseFolder": "انتخاب پوشه",
+  "settingsRelayServer": "سرور رله",
+  "settingsStunServer": "سرور STUN",
+  "launchAtLogin": "اجرا هنگام ورود",
+  "launchAtLoginHint": "هنگام ورود، TotalDrop به‌طور خودکار باز شود.",
+  "launchAtLoginNeedsApproval": "برای اجرا هنگام ورود، در تنظیمات سیستم > موارد ورود به TotalDrop اجازه دهید.",
+  "openLoginItemsSettings": "باز کردن موارد ورود",
+  "sendSharedTextKept": "متن نوشته‌شده حفظ شد؛ متن اشتراک‌گذاشته‌شده استفاده نشد.",
+  "macosServiceSendText": "ارسال متن با TotalDrop",
+  "macosLocalNetworkUsage": "TotalDrop از شبکه محلی شما برای ارسال مستقیم فایل‌های رمزنگاری‌شده بین دستگاه‌های نزدیک بدون استفاده از رله استفاده می‌کند.",
+  "quitCleanupPendingTitle": "پاک‌سازی هنوز در حال انجام است",
+  "quitCleanupPendingBody": "TotalDrop هنوز در حال پایان دادن به پاک‌سازی یک انتقال متوقف‌شده است. لحظه‌ای صبر کنید یا اکنون خارج شوید."
 }

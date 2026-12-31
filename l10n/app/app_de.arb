@@ -7,7 +7,6 @@
   "homeReceiveBody": "Code eingeben und Dateien speichern",
   "homeFooter": "Ende-zu-Ende-verschlüsselt. Kein Konto, keine E-Mail, keine Telefonnummer.",
   "settings": "Einstellungen",
-
   "sendTitle": "Dateien senden",
   "sendAddFiles": "Dateien hinzufügen",
   "sendEmpty": "Noch nichts ausgewählt",
@@ -31,7 +30,6 @@
   "sendDoneBody": "{count, plural, =1{Die Datei ist unversehrt angekommen.} other{Alle {count} Dateien sind unversehrt angekommen.}}",
   "sendSomeFailed": "{count, plural, =1{Eine Datei ist nicht unversehrt angekommen und wurde verworfen.} other{{count} Dateien sind nicht unversehrt angekommen und wurden verworfen.}}",
   "itemsAndSize": "{count, plural, one{{count} Element} other{{count} Elemente}} · {size}",
-
   "receiveTitle": "Dateien empfangen",
   "receiveCodeLabel": "Code",
   "receiveCodeHint": "7-harbor-rocket",
@@ -49,7 +47,6 @@
   "receiveDeclined": "Sie haben die Dateien abgelehnt.",
   "receiveReceiving": "Wird empfangen",
   "receiveDone": "Empfangen und überprüft",
-
   "verificationTitle": "Prüfwörter",
   "verificationHint": "Die andere Person sieht dieselben vier Wörter. Wenn sie abweichen, brechen Sie ab.",
   "sameNetworkNote": "Funktioniert über das Internet. Wenn die Geräte einander nicht direkt erreichen, läuft die verschlüsselte Übertragung über den Relay-Server, der sie nicht lesen kann.",
@@ -61,7 +58,6 @@
   "keepGoing": "Fortsetzen",
   "stop": "Beenden",
   "moreInfo": "Details",
-
   "errorWrongCode": "Der Code stimmte nicht überein. Er wurde falsch eingegeben, oder jemand hat versucht, die Übertragung abzufangen. Es wurde nichts gesendet. Beginnen Sie neu mit einem neuen Code.",
   "errorPeerLeft": "Die Gegenseite hat die Verbindung getrennt, bevor die Übertragung abgeschlossen war.",
   "errorDeclined": "Der Empfänger hat die Dateien abgelehnt.",
@@ -88,7 +84,6 @@
   "causeReadOnly": "Der Ordner liegt auf einem Datenträger, auf den nicht geschrieben werden kann.",
   "causeFileChanged": "Eine Datei hat sich während des Sendens geändert. Senden Sie sie erneut, sobald sie gespeichert ist.",
   "technicalDetail": "Technische Meldung auf Englisch, zum Beifügen, wenn Sie ein Problem melden:",
-
   "settingsServer": "Vermittlungsserver",
   "settingsServerHelp": "Hilft zwei Geräten mit demselben Code, einander zu finden. Er sieht nie Ihre Dateien oder Schlüssel.",
   "settingsServerReset": "Standard verwenden",
@@ -104,7 +99,6 @@
   "privacyModeConfirmBody": "Übertragungen werden langsamer, weil nichts direkt zwischen den Geräten läuft. Der Vermittlungsserver und der Relay-Server sehen weiterhin Ihre IP-Adresse, aber nie Ihre Dateien oder Schlüssel.",
   "privacyModeTurnOn": "Aktivieren",
   "settingsVersion": "Version {version}",
-
   "sizeBytes": "{value} B",
   "sizeKB": "{value} kB",
   "sizeMB": "{value} MB",
@@ -113,7 +107,6 @@
   "sizePB": "{value} PB",
   "draftTranslation": "Diese Übersetzung wird noch geprüft. Helfen Sie auf GitHub, sie zu verbessern.",
   "settingsWordsEnglish": "Codes und Prüfwörter sind in jeder Sprache auf Englisch, damit zwei Geräte mit unterschiedlicher Sprache dieselben Wörter anzeigen.",
-
   "sendDropHere": "Dateien hier ablegen",
   "sendDropHint": "Sie können Dateien auch auf dieses Fenster ziehen.",
   "keepAwakeReason": "TotalDrop sendet oder empfängt Dateien",
@@ -127,7 +120,6 @@
   "back": "Zurück",
   "codeSuggestions": "Vorschläge",
   "progressPercent": "{percent} %",
-
   "editUndo": "Rückgängig",
   "editRedo": "Wiederherstellen",
   "editCut": "Ausschneiden",
@@ -135,7 +127,6 @@
   "editPaste": "Einfügen",
   "editDelete": "Löschen",
   "editSelectAll": "Alles auswählen",
-
   "transferNoticeChannel": "Übertragungen",
   "transferNoticeSending": "Senden mit TotalDrop",
   "transferNoticeReceiving": "Empfangen mit TotalDrop",
@@ -209,5 +200,18 @@
   "settingsShortcutChange": "Tastenkürzel ändern",
   "settingsShortcutManual": "Diese Arbeitsumgebung richtet App-Tastenkürzel nicht von hier aus ein. Weisen Sie in den Einstellungen Ihrer Arbeitsumgebung oder Ihres Fenstermanagers diesem Befehl eine Taste zu:",
   "settingsShortcutSet": "Tastenkürzel festlegen",
-  "settingsShortcutUnset": "Nicht festgelegt"
+  "settingsShortcutUnset": "Nicht festgelegt",
+  "quitTotalDrop": "TotalDrop beenden",
+  "chooseFolder": "Ordner auswählen",
+  "settingsRelayServer": "Relay-Server",
+  "settingsStunServer": "STUN-Server",
+  "launchAtLogin": "Bei der Anmeldung öffnen",
+  "launchAtLoginHint": "TotalDrop beim Anmelden automatisch öffnen.",
+  "launchAtLoginNeedsApproval": "Erlaube TotalDrop in den Systemeinstellungen > Anmeldeobjekte, damit es beim Anmelden startet.",
+  "openLoginItemsSettings": "Anmeldeobjekte öffnen",
+  "sendSharedTextKept": "Der bereits eingegebene Text bleibt erhalten; der geteilte Text wurde nicht verwendet.",
+  "macosServiceSendText": "Text mit TotalDrop senden",
+  "macosLocalNetworkUsage": "TotalDrop verwendet dein lokales Netzwerk, um verschlüsselte Dateien direkt zwischen Geräten in der Nähe ohne Relay zu senden.",
+  "quitCleanupPendingTitle": "Bereinigung läuft noch",
+  "quitCleanupPendingBody": "TotalDrop schließt die Bereinigung einer gestoppten Übertragung noch ab. Warten Sie einen Moment oder beenden Sie die App jetzt."
 }

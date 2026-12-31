@@ -7,7 +7,6 @@
   "homeReceiveBody": "输入代码，保存文件",
   "homeFooter": "端到端加密。无需账号、邮箱或手机号码。",
   "settings": "设置",
-
   "sendTitle": "发送文件",
   "sendAddFiles": "添加文件",
   "sendEmpty": "尚未选择任何内容",
@@ -31,7 +30,6 @@
   "sendDoneBody": "{count, plural, =1{文件已完整送达。} other{全部 {count} 个文件均已完整送达。}}",
   "sendSomeFailed": "{count, plural, =1{有 1 个文件未能完整送达，已被丢弃。} other{有 {count} 个文件未能完整送达，已被丢弃。}}",
   "itemsAndSize": "{count} 项 · {size}",
-
   "receiveTitle": "接收文件",
   "receiveCodeLabel": "代码",
   "receiveCodeHint": "7-harbor-rocket",
@@ -49,7 +47,6 @@
   "receiveDeclined": "你已拒绝这些文件。",
   "receiveReceiving": "正在接收",
   "receiveDone": "已接收并验证",
-
   "verificationTitle": "验证词",
   "verificationHint": "对方会看到同样的四个单词。如果不一致，请停止。",
   "sameNetworkNote": "可通过互联网使用。设备之间无法直接连接时，加密传输会经过中继服务器，中继服务器无法读取内容。",
@@ -61,7 +58,6 @@
   "keepGoing": "继续",
   "stop": "停止",
   "moreInfo": "详情",
-
   "errorWrongCode": "代码不匹配。可能是输错了，也可能有人试图拦截此次传输。没有发送任何内容。请使用新代码重新开始。",
   "errorPeerLeft": "对方在传输完成前离开了。",
   "errorDeclined": "接收方拒绝了这些文件。",
@@ -88,7 +84,6 @@
   "causeReadOnly": "该文件夹位于无法写入的磁盘上。",
   "causeFileChanged": "文件在发送过程中发生了变化。保存后请重新发送。",
   "technicalDetail": "英文技术信息，报告问题时可附上：",
-
   "settingsServer": "中介服务器",
   "settingsServerHelp": "帮助持有相同代码的两台设备找到彼此。它永远看不到你的文件或密钥。",
   "settingsServerReset": "使用默认值",
@@ -104,7 +99,6 @@
   "privacyModeConfirmBody": "由于设备之间不再直接传输，传输会变慢。中介服务器和中继服务器仍会看到你的 IP 地址，但永远看不到你的文件或密钥。",
   "privacyModeTurnOn": "开启",
   "settingsVersion": "版本 {version}",
-
   "sizeBytes": "{value} B",
   "sizeKB": "{value} kB",
   "sizeMB": "{value} MB",
@@ -113,7 +107,6 @@
   "sizePB": "{value} PB",
   "draftTranslation": "此翻译正在审核中。欢迎在 GitHub 上帮助改进。",
   "settingsWordsEnglish": "代码和验证词在任何语言下都使用英文，这样两台语言不同的设备会显示相同的单词。",
-
   "sendDropHere": "将文件拖放到此处",
   "sendDropHint": "也可以将文件拖到此窗口中。",
   "keepAwakeReason": "TotalDrop 正在发送或接收文件",
@@ -127,7 +120,6 @@
   "back": "返回",
   "codeSuggestions": "建议",
   "progressPercent": "{percent}%",
-
   "editUndo": "撤销",
   "editRedo": "重做",
   "editCut": "剪切",
@@ -135,7 +127,6 @@
   "editPaste": "粘贴",
   "editDelete": "删除",
   "editSelectAll": "全选",
-
   "transferNoticeChannel": "传输",
   "transferNoticeSending": "正在通过 TotalDrop 发送",
   "transferNoticeReceiving": "正在通过 TotalDrop 接收",
@@ -209,5 +200,18 @@
   "settingsShortcutChange": "更改快捷键",
   "settingsShortcutManual": "当前桌面不支持在此处设置应用快捷键。请在桌面或窗口管理器设置中将按键绑定到：",
   "settingsShortcutSet": "设置快捷键",
-  "settingsShortcutUnset": "未设置"
+  "settingsShortcutUnset": "未设置",
+  "quitTotalDrop": "退出 TotalDrop",
+  "chooseFolder": "选择文件夹",
+  "settingsRelayServer": "中继服务器",
+  "settingsStunServer": "STUN 服务器",
+  "launchAtLogin": "登录时打开",
+  "launchAtLoginHint": "登录时自动打开 TotalDrop。",
+  "launchAtLoginNeedsApproval": "请在“系统设置”>“登录项”中允许 TotalDrop，以便在登录时启动。",
+  "openLoginItemsSettings": "打开登录项",
+  "sendSharedTextKept": "已输入的文本保持不变，未使用共享的文本。",
+  "macosServiceSendText": "用 TotalDrop 发送文本",
+  "macosLocalNetworkUsage": "TotalDrop 使用你的本地网络在附近的设备之间直接发送加密文件，无需经过中继。",
+  "quitCleanupPendingTitle": "清理仍在进行中",
+  "quitCleanupPendingBody": "TotalDrop 仍在完成已停止传输的清理工作。请稍候或立即退出。"
 }

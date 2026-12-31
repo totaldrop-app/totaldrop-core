@@ -7,7 +7,6 @@
   "homeReceiveBody": "Weka msimbo na uhifadhi faili",
   "homeFooter": "Imesimbwa fiche kutoka mwanzo hadi mwisho. Hakuna akaunti, barua pepe wala nambari ya simu.",
   "settings": "Mipangilio",
-
   "sendTitle": "Tuma faili",
   "sendAddFiles": "Ongeza faili",
   "sendEmpty": "Bado hujachagua chochote",
@@ -31,7 +30,6 @@
   "sendDoneBody": "{count, plural, =1{Faili imefika ikiwa salama.} other{Faili zote {count} zimefika zikiwa salama.}}",
   "sendSomeFailed": "{count, plural, =1{Faili moja haikufika ikiwa salama na imetupwa.} other{Faili {count} hazikufika zikiwa salama na zimetupwa.}}",
   "itemsAndSize": "{count, plural, one{kipengee {count}} other{vipengee {count}}} · {size}",
-
   "receiveTitle": "Pokea faili",
   "receiveCodeLabel": "Msimbo",
   "receiveCodeHint": "7-harbor-rocket",
@@ -49,7 +47,6 @@
   "receiveDeclined": "Umekataa faili.",
   "receiveReceiving": "Inapokea",
   "receiveDone": "Imepokelewa na kuthibitishwa",
-
   "verificationTitle": "Maneno ya uthibitisho",
   "verificationHint": "Mtu mwingine anaona maneno manne yale yale. Yakitofautiana, simama.",
   "sameNetworkNote": "Inafanya kazi kupitia intaneti. Vifaa visipoweza kufikiana moja kwa moja, uhamishaji uliosimbwa fiche hupita kupitia seva ya kati, ambayo haiwezi kuusoma.",
@@ -61,7 +58,6 @@
   "keepGoing": "Endelea",
   "stop": "Simamisha",
   "moreInfo": "Maelezo",
-
   "errorWrongCode": "Msimbo haukulingana. Ulikosewa kuandikwa, au mtu alijaribu kunasa uhamishaji. Hakuna kilichotumwa. Anza tena kwa msimbo mpya.",
   "errorPeerLeft": "Upande mwingine uliondoka kabla uhamishaji haujakamilika.",
   "errorDeclined": "Mpokeaji amekataa faili.",
@@ -88,7 +84,6 @@
   "causeReadOnly": "Folda iko kwenye diski isiyoweza kuandikwa.",
   "causeFileChanged": "Faili ilibadilika ilipokuwa ikitumwa. Itume tena baada ya kuihifadhi.",
   "technicalDetail": "Ujumbe wa kiufundi kwa Kiingereza, wa kuambatisha unaporipoti tatizo:",
-
   "settingsServer": "Seva ya kukutanisha",
   "settingsServerHelp": "Husaidia vifaa viwili vyenye msimbo mmoja kupatana. Haioni kamwe faili au funguo zako.",
   "settingsServerReset": "Tumia chaguomsingi",
@@ -104,7 +99,6 @@
   "privacyModeConfirmBody": "Uhamishaji utakuwa wa polepole zaidi, kwa sababu hakuna kinachopita moja kwa moja kati ya vifaa. Seva ya kukutanisha na seva ya kati bado huona anwani yako ya IP; hazioni kamwe faili au funguo zako.",
   "privacyModeTurnOn": "Washa",
   "settingsVersion": "Toleo {version}",
-
   "sizeBytes": "{value} B",
   "sizeKB": "{value} kB",
   "sizeMB": "{value} MB",
@@ -113,7 +107,6 @@
   "sizePB": "{value} PB",
   "draftTranslation": "Tafsiri hii inakaguliwa. Saidia kuiboresha kwenye GitHub.",
   "settingsWordsEnglish": "Misimbo na maneno ya uthibitisho huwa kwa Kiingereza katika kila lugha, ili vifaa viwili vyenye lugha tofauti vionyeshe maneno yale yale.",
-
   "sendDropHere": "Dondosha faili hapa",
   "sendDropHint": "Unaweza pia kuburuta faili hadi kwenye dirisha hili.",
   "keepAwakeReason": "TotalDrop inatuma au kupokea faili",
@@ -127,7 +120,6 @@
   "back": "Rudi",
   "codeSuggestions": "Mapendekezo",
   "progressPercent": "{percent}%",
-
   "editUndo": "Tendua",
   "editRedo": "Rudia",
   "editCut": "Kata",
@@ -135,7 +127,6 @@
   "editPaste": "Bandika",
   "editDelete": "Futa",
   "editSelectAll": "Chagua zote",
-
   "transferNoticeChannel": "Uhamishaji",
   "transferNoticeSending": "Inatuma kwa TotalDrop",
   "transferNoticeReceiving": "Inapokea kwa TotalDrop",
@@ -209,5 +200,18 @@
   "settingsShortcutChange": "Badilisha njia ya mkato",
   "settingsShortcutManual": "Eneo-kazi hili haliweki njia za mkato za programu kutokea hapa. Unganisha kitufe katika mipangilio ya eneo-kazi au kidhibiti madirisha na amri:",
   "settingsShortcutSet": "Weka njia ya mkato",
-  "settingsShortcutUnset": "Haijawekwa"
+  "settingsShortcutUnset": "Haijawekwa",
+  "quitTotalDrop": "Toka kwenye TotalDrop",
+  "chooseFolder": "Chagua folda",
+  "settingsRelayServer": "Seva ya kati",
+  "settingsStunServer": "Seva ya STUN",
+  "launchAtLogin": "Fungua unapoingia",
+  "launchAtLoginHint": "Fungua TotalDrop kiotomatiki unapoingia.",
+  "launchAtLoginNeedsApproval": "Ruhusu TotalDrop katika Mipangilio ya Mfumo > Vipengee vya Kuingia ili ianze unapoingia.",
+  "openLoginItemsSettings": "Fungua Vipengee vya Kuingia",
+  "sendSharedTextKept": "Maandishi yaliyoandikwa tayari yamehifadhiwa; maandishi yaliyoshirikiwa hayakutumika.",
+  "macosServiceSendText": "Tuma maandishi kwa TotalDrop",
+  "macosLocalNetworkUsage": "TotalDrop hutumia mtandao wako wa ndani kutuma faili zilizosimbwa moja kwa moja kati ya vifaa vilivyo karibu bila kupitia kituo cha kati.",
+  "quitCleanupPendingTitle": "Usafishaji bado unaendelea",
+  "quitCleanupPendingBody": "TotalDrop bado inakamilisha usafishaji wa uhamisho uliosimamishwa. Subiri kidogo au funga sasa."
 }

@@ -7,7 +7,6 @@
   "homeReceiveBody": "Skriv inn en kode og lagre filene",
   "homeFooter": "Ende-til-ende-kryptert. Ingen konto, ingen e-post, intet telefonnummer.",
   "settings": "Innstillinger",
-
   "sendTitle": "Send filer",
   "sendAddFiles": "Legg til filer",
   "sendEmpty": "Ingenting valgt ennå",
@@ -31,7 +30,6 @@
   "sendDoneBody": "{count, plural, =1{Filen kom fram uskadd.} other{Alle {count} filene kom fram uskadd.}}",
   "sendSomeFailed": "{count, plural, =1{Én fil kom ikke fram uskadd og ble forkastet.} other{{count} filer kom ikke fram uskadd og ble forkastet.}}",
   "itemsAndSize": "{count, plural, one{{count} element} other{{count} elementer}} · {size}",
-
   "receiveTitle": "Motta filer",
   "receiveCodeLabel": "Kode",
   "receiveCodeHint": "7-harbor-rocket",
@@ -49,7 +47,6 @@
   "receiveDeclined": "Du avslo filene.",
   "receiveReceiving": "Mottar",
   "receiveDone": "Mottatt og bekreftet",
-
   "verificationTitle": "Bekreftelsesord",
   "verificationHint": "Den andre personen ser de samme fire ordene. Hvis de er forskjellige, stopp.",
   "sameNetworkNote": "Fungerer over internett. Når enhetene ikke når hverandre direkte, går den krypterte overføringen gjennom reléserveren, som ikke kan lese den.",
@@ -61,7 +58,6 @@
   "keepGoing": "Fortsett",
   "stop": "Stopp",
   "moreInfo": "Detaljer",
-
   "errorWrongCode": "Koden stemte ikke. Den ble skrevet feil, eller noen prøvde å avskjære overføringen. Ingenting ble sendt. Start på nytt med en ny kode.",
   "errorPeerLeft": "Den andre siden forlot før overføringen var ferdig.",
   "errorDeclined": "Mottakeren avslo filene.",
@@ -88,7 +84,6 @@
   "causeReadOnly": "Mappen ligger på en disk som ikke kan skrives til.",
   "causeFileChanged": "En fil endret seg mens den ble sendt. Send den på nytt når den er lagret.",
   "technicalDetail": "Teknisk melding på engelsk, til å legge ved når du melder fra om et problem:",
-
   "settingsServer": "Møteserver",
   "settingsServerHelp": "Hjelper to enheter med samme kode å finne hverandre. Den ser aldri filene eller nøklene dine.",
   "settingsServerReset": "Bruk standard",
@@ -104,7 +99,6 @@
   "privacyModeConfirmBody": "Overføringer blir tregere, fordi ingenting går direkte mellom enhetene. Møteserveren og reléserveren ser fortsatt IP-adressen din; de ser aldri filene eller nøklene dine.",
   "privacyModeTurnOn": "Slå på",
   "settingsVersion": "Versjon {version}",
-
   "sizeBytes": "{value} B",
   "sizeKB": "{value} kB",
   "sizeMB": "{value} MB",
@@ -113,7 +107,6 @@
   "sizePB": "{value} PB",
   "draftTranslation": "Denne oversettelsen blir gjennomgått. Hjelp til med å forbedre den på GitHub.",
   "settingsWordsEnglish": "Koder og bekreftelsesord er alltid på engelsk, slik at to enheter med ulike språk viser de samme ordene.",
-
   "sendDropHere": "Slipp filer her",
   "sendDropHint": "Du kan også dra filer inn i dette vinduet.",
   "keepAwakeReason": "TotalDrop sender eller mottar filer",
@@ -127,7 +120,6 @@
   "back": "Tilbake",
   "codeSuggestions": "Forslag",
   "progressPercent": "{percent} %",
-
   "editUndo": "Angre",
   "editRedo": "Gjør om",
   "editCut": "Klipp ut",
@@ -135,7 +127,6 @@
   "editPaste": "Lim inn",
   "editDelete": "Slett",
   "editSelectAll": "Merk alt",
-
   "transferNoticeChannel": "Overføringer",
   "transferNoticeSending": "Sender med TotalDrop",
   "transferNoticeReceiving": "Mottar med TotalDrop",
@@ -209,5 +200,18 @@
   "settingsShortcutChange": "Endre snarvei",
   "settingsShortcutManual": "Dette skrivebordet setter ikke appsnarveier herfra. Knytt en tast i innstillingene for skrivebordet eller vindusbehandleren til:",
   "settingsShortcutSet": "Velg snarvei",
-  "settingsShortcutUnset": "Ikke satt"
+  "settingsShortcutUnset": "Ikke satt",
+  "quitTotalDrop": "Avslutt TotalDrop",
+  "chooseFolder": "Velg mappe",
+  "settingsRelayServer": "Reléserver",
+  "settingsStunServer": "STUN-server",
+  "launchAtLogin": "Start ved pålogging",
+  "launchAtLoginHint": "Åpne TotalDrop automatisk når du logger på.",
+  "launchAtLoginNeedsApproval": "Tillat TotalDrop i Systeminnstillinger > Påloggingsobjekter for å starte ved pålogging.",
+  "openLoginItemsSettings": "Åpne påloggingsobjekter",
+  "sendSharedTextKept": "Teksten som allerede er skrevet beholdes; den delte teksten ble ikke brukt.",
+  "macosServiceSendText": "Send tekst med TotalDrop",
+  "macosLocalNetworkUsage": "TotalDrop bruker det lokale nettverket ditt til å sende krypterte filer direkte mellom enheter i nærheten uten å gå via en reléserver.",
+  "quitCleanupPendingTitle": "Opprydding pågår fortsatt",
+  "quitCleanupPendingBody": "TotalDrop avslutter fortsatt oppryddingen etter en stoppet overføring. Vent et øyeblikk, eller avslutt nå."
 }

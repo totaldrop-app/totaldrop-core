@@ -7,7 +7,6 @@
   "homeReceiveBody": "מזינים קוד ושומרים את הקבצים",
   "homeFooter": "מוצפן מקצה לקצה. בלי חשבון, בלי אימייל, בלי מספר טלפון.",
   "settings": "הגדרות",
-
   "sendTitle": "שליחת קבצים",
   "sendAddFiles": "הוספת קבצים",
   "sendEmpty": "עדיין לא נבחר דבר",
@@ -31,7 +30,6 @@
   "sendDoneBody": "{count, plural, one{הקובץ הגיע בשלמותו.} two{שני הקבצים הגיעו בשלמותם.} other{כל {count} הקבצים הגיעו בשלמותם.}}",
   "sendSomeFailed": "{count, plural, one{קובץ אחד לא הגיע בשלמותו ונמחק.} two{שני קבצים לא הגיעו בשלמותם ונמחקו.} other{{count} קבצים לא הגיעו בשלמותם ונמחקו.}}",
   "itemsAndSize": "{count, plural, one{פריט אחד} two{שני פריטים} other{{count} פריטים}} · {size}",
-
   "receiveTitle": "קבלת קבצים",
   "receiveCodeLabel": "קוד",
   "receiveCodeHint": "7-harbor-rocket",
@@ -49,7 +47,6 @@
   "receiveDeclined": "דחית את הקבצים.",
   "receiveReceiving": "בתהליך קבלה",
   "receiveDone": "התקבל ואומת",
-
   "verificationTitle": "מילות אימות",
   "verificationHint": "הצד השני רואה את אותן ארבע מילים. אם הן שונות, יש לעצור.",
   "sameNetworkNote": "עובד דרך האינטרנט. כשהמכשירים לא יכולים להגיע זה לזה ישירות, ההעברה המוצפנת עוברת דרך שרת הממסר, שאינו יכול לקרוא אותה.",
@@ -61,7 +58,6 @@
   "keepGoing": "המשך",
   "stop": "עצירה",
   "moreInfo": "פרטים",
-
   "errorWrongCode": "הקוד לא תאם. הוא הוקלד בטעות, או שמישהו ניסה ליירט את ההעברה. דבר לא נשלח. יש להתחיל מחדש עם קוד חדש.",
   "errorPeerLeft": "הצד השני עזב לפני שההעברה הסתיימה.",
   "errorDeclined": "הנמען דחה את הקבצים.",
@@ -88,7 +84,6 @@
   "causeReadOnly": "התיקייה נמצאת בדיסק שאי אפשר לכתוב אליו.",
   "causeFileChanged": "קובץ השתנה בזמן השליחה. יש לשלוח אותו שוב אחרי שיישמר.",
   "technicalDetail": "הודעה טכנית באנגלית, לצירוף כשמדווחים על בעיה:",
-
   "settingsServer": "שרת מפגש",
   "settingsServerHelp": "עוזר לשני מכשירים עם אותו קוד למצוא זה את זה. הוא לעולם לא רואה את הקבצים או המפתחות שלך.",
   "settingsServerReset": "שימוש בברירת המחדל",
@@ -104,7 +99,6 @@
   "privacyModeConfirmBody": "ההעברות יהיו איטיות יותר, כי שום דבר לא עובר ישירות בין המכשירים. שרת המפגש ושרת הממסר עדיין רואים את כתובת ה־IP שלך; הם לעולם לא רואים את הקבצים או המפתחות שלך.",
   "privacyModeTurnOn": "הפעלה",
   "settingsVersion": "גרסה {version}",
-
   "sizeBytes": "{value} B",
   "sizeKB": "{value} kB",
   "sizeMB": "{value} MB",
@@ -113,7 +107,6 @@
   "sizePB": "{value} PB",
   "draftTranslation": "התרגום הזה נמצא בבדיקה. אפשר לעזור לשפר אותו ב־GitHub.",
   "settingsWordsEnglish": "קודים ומילות אימות נשארים באנגלית בכל שפה, כדי ששני מכשירים בשפות שונות יציגו את אותן מילים.",
-
   "sendDropHere": "אפשר לשחרר כאן קבצים",
   "sendDropHint": "אפשר גם לגרור קבצים אל החלון הזה.",
   "keepAwakeReason": "TotalDrop שולח או מקבל קבצים",
@@ -127,7 +120,6 @@
   "back": "חזרה",
   "codeSuggestions": "הצעות",
   "progressPercent": "{percent}%",
-
   "editUndo": "ביטול",
   "editRedo": "ביצוע חוזר",
   "editCut": "גזירה",
@@ -135,7 +127,6 @@
   "editPaste": "הדבקה",
   "editDelete": "מחיקה",
   "editSelectAll": "בחירת הכול",
-
   "transferNoticeChannel": "העברות",
   "transferNoticeSending": "שליחה באמצעות TotalDrop",
   "transferNoticeReceiving": "קבלה באמצעות TotalDrop",
@@ -209,5 +200,18 @@
   "settingsShortcutChange": "שינוי קיצור",
   "settingsShortcutManual": "שולחן עבודה זה אינו מגדיר מכאן קיצורי יישומים. יש לשייך מקש בהגדרות שולחן העבודה או מנהל החלונות לפקודה:",
   "settingsShortcutSet": "הגדרת קיצור",
-  "settingsShortcutUnset": "לא הוגדר"
+  "settingsShortcutUnset": "לא הוגדר",
+  "quitTotalDrop": "יציאה מ־TotalDrop",
+  "chooseFolder": "בחירת תיקייה",
+  "settingsRelayServer": "שרת ממסר",
+  "settingsStunServer": "שרת STUN",
+  "launchAtLogin": "הפעלה בהתחברות",
+  "launchAtLoginHint": "פתיחת TotalDrop באופן אוטומטי בעת ההתחברות.",
+  "launchAtLoginNeedsApproval": "יש לאפשר את TotalDrop בהגדרות המערכת > פריטי התחברות כדי שייפתח בעת ההתחברות.",
+  "openLoginItemsSettings": "פתיחת פריטי התחברות",
+  "sendSharedTextKept": "הטקסט שכבר הוקלד נשמר; הטקסט המשותף לא שימש.",
+  "macosServiceSendText": "שליחת טקסט עם TotalDrop",
+  "macosLocalNetworkUsage": "TotalDrop משתמש ברשת המקומית שלך כדי לשלוח קבצים מוצפנים ישירות בין מכשירים קרובים בלי לעבור דרך ממסר.",
+  "quitCleanupPendingTitle": "הניקוי עדיין פועל",
+  "quitCleanupPendingBody": "TotalDrop עדיין מסיים את הניקוי של העברה שהופסקה. המתינו רגע או צאו עכשיו."
 }

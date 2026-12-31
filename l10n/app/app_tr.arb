@@ -7,7 +7,6 @@
   "homeReceiveBody": "Kodu gir, dosyaları kaydet",
   "homeFooter": "Uçtan uca şifreli. Hesap, e-posta, telefon numarası yok.",
   "settings": "Ayarlar",
-
   "sendTitle": "Dosya gönder",
   "sendAddFiles": "Dosya ekle",
   "sendEmpty": "Henüz bir şey seçilmedi",
@@ -31,7 +30,6 @@
   "sendDoneBody": "{count, plural, =1{Dosya eksiksiz ulaştı.} other{{count} dosyanın hepsi eksiksiz ulaştı.}}",
   "sendSomeFailed": "{count, plural, =1{Bir dosya eksiksiz ulaşmadı ve silindi.} other{{count} dosya eksiksiz ulaşmadı ve silindi.}}",
   "itemsAndSize": "{count} öğe · {size}",
-
   "receiveTitle": "Dosya al",
   "receiveCodeLabel": "Kod",
   "receiveCodeHint": "7-harbor-rocket",
@@ -49,7 +47,6 @@
   "receiveDeclined": "Dosyaları reddettiniz.",
   "receiveReceiving": "Alınıyor",
   "receiveDone": "Alındı ve doğrulandı",
-
   "verificationTitle": "Doğrulama kelimeleri",
   "verificationHint": "Karşı taraf da aynı dört kelimeyi görür. Farklıysa durun.",
   "sameNetworkNote": "İnternet üzerinden çalışır. Cihazlar birbirine doğrudan ulaşamazsa şifreli aktarım, içeriği okuyamayan aktarma sunucusundan geçer.",
@@ -61,7 +58,6 @@
   "keepGoing": "Devam et",
   "stop": "Durdur",
   "moreInfo": "Ayrıntılar",
-
   "errorWrongCode": "Kod eşleşmedi. Ya yanlış yazıldı ya da biri gönderimi ele geçirmeye çalıştı. Hiçbir şey gönderilmedi. Yeni bir kodla yeniden başlayın.",
   "errorPeerLeft": "Karşı taraf gönderim bitmeden ayrıldı.",
   "errorDeclined": "Alıcı dosyaları reddetti.",
@@ -88,7 +84,6 @@
   "causeReadOnly": "Klasör, yazılamayan bir diskte.",
   "causeFileChanged": "Bir dosya gönderilirken değişti. Kaydettikten sonra yeniden gönderin.",
   "technicalDetail": "Sorun bildirirken eklemeniz için İngilizce teknik ileti:",
-
   "settingsServer": "Buluşma sunucusu",
   "settingsServerHelp": "Aynı kodu bilen iki cihazın birbirini bulmasını sağlar. Dosyalarınızı ve anahtarlarınızı asla görmez.",
   "settingsServerReset": "Varsayılanı kullan",
@@ -104,7 +99,6 @@
   "privacyModeConfirmBody": "Aktarımlar yavaşlar, çünkü cihazlar arasında doğrudan hiçbir şey geçmez. Buluşma sunucusu ve aktarma sunucusu IP adresinizi yine görür; dosyalarınızı ya da anahtarlarınızı hiç görmez.",
   "privacyModeTurnOn": "Aç",
   "settingsVersion": "Sürüm {version}",
-
   "sizeBytes": "{value} B",
   "sizeKB": "{value} kB",
   "sizeMB": "{value} MB",
@@ -113,7 +107,6 @@
   "sizePB": "{value} PB",
   "draftTranslation": "Bu çeviri gözden geçiriliyor. GitHub'da iyileştirmeye yardım edin.",
   "settingsWordsEnglish": "Kodlar ve doğrulama kelimeleri her dilde İngilizcedir; böylece farklı dillere ayarlı iki cihaz aynı kelimeleri gösterir.",
-
   "sendDropHere": "Dosyaları buraya bırakın",
   "sendDropHint": "Dosyaları bu pencereye sürükleyip de ekleyebilirsiniz.",
   "keepAwakeReason": "TotalDrop dosya gönderiyor ya da alıyor",
@@ -127,7 +120,6 @@
   "back": "Geri",
   "codeSuggestions": "Öneriler",
   "progressPercent": "%{percent}",
-
   "editUndo": "Geri al",
   "editRedo": "Yinele",
   "editCut": "Kes",
@@ -135,7 +127,6 @@
   "editPaste": "Yapıştır",
   "editDelete": "Sil",
   "editSelectAll": "Tümünü seç",
-
   "transferNoticeChannel": "Aktarımlar",
   "transferNoticeSending": "TotalDrop ile gönderiliyor",
   "transferNoticeReceiving": "TotalDrop ile alınıyor",
@@ -209,5 +200,18 @@
   "settingsShortcutChange": "Kısayolu değiştir",
   "settingsShortcutManual": "Bu masaüstü uygulama kısayollarını buradan ayarlamaz. Masaüstü veya pencere yöneticisi ayarlarınızda bir tuşu şu komuta bağlayın:",
   "settingsShortcutSet": "Kısayol ayarla",
-  "settingsShortcutUnset": "Ayarlanmadı"
+  "settingsShortcutUnset": "Ayarlanmadı",
+  "quitTotalDrop": "TotalDrop'tan çık",
+  "chooseFolder": "Klasör seç",
+  "settingsRelayServer": "Aktarma sunucusu",
+  "settingsStunServer": "STUN sunucusu",
+  "launchAtLogin": "Oturum açıldığında başlat",
+  "launchAtLoginHint": "Oturum açtığınızda TotalDrop otomatik olarak açılır.",
+  "launchAtLoginNeedsApproval": "Oturum açıldığında başlatmak için Sistem Ayarları > Oturum Açma Öğeleri'nden TotalDrop'a izin verin.",
+  "openLoginItemsSettings": "Oturum Açma Öğelerini aç",
+  "sendSharedTextKept": "Yazılmış metin korundu; paylaşılan metin kullanılmadı.",
+  "macosServiceSendText": "TotalDrop ile metin gönder",
+  "macosLocalNetworkUsage": "TotalDrop, şifrelenmiş dosyaları aktarma sunucusu kullanmadan yakındaki cihazlar arasında doğrudan göndermek için yerel ağınızı kullanır.",
+  "quitCleanupPendingTitle": "Temizlik hâlâ sürüyor",
+  "quitCleanupPendingBody": "TotalDrop durdurulan bir aktarımın temizliğini hâlâ tamamlıyor. Biraz bekleyin veya şimdi çıkın."
 }

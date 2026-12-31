@@ -7,7 +7,6 @@
   "homeReceiveBody": "Saisissez un code et enregistrez les fichiers",
   "homeFooter": "Chiffré de bout en bout. Pas de compte, pas d'e-mail, pas de numéro de téléphone.",
   "settings": "Paramètres",
-
   "sendTitle": "Envoyer des fichiers",
   "sendAddFiles": "Ajouter des fichiers",
   "sendEmpty": "Rien n'est encore sélectionné",
@@ -31,7 +30,6 @@
   "sendDoneBody": "{count, plural, one{{count} fichier est arrivé intact.} many{Les {count} de fichiers sont arrivés intacts.} other{Les {count} fichiers sont arrivés intacts.}}",
   "sendSomeFailed": "{count, plural, one{{count} fichier n'est pas arrivé intact et a été supprimé.} many{{count} de fichiers ne sont pas arrivés intacts et ont été supprimés.} other{{count} fichiers ne sont pas arrivés intacts et ont été supprimés.}}",
   "itemsAndSize": "{count, plural, one{{count} élément} many{{count} d'éléments} other{{count} éléments}} · {size}",
-
   "receiveTitle": "Recevoir des fichiers",
   "receiveCodeLabel": "Code",
   "receiveCodeHint": "7-harbor-rocket",
@@ -49,7 +47,6 @@
   "receiveDeclined": "Vous avez refusé les fichiers.",
   "receiveReceiving": "Réception en cours",
   "receiveDone": "Reçu et vérifié",
-
   "verificationTitle": "Mots de vérification",
   "verificationHint": "L'autre personne voit les quatre mêmes mots. S'ils diffèrent, arrêtez.",
   "sameNetworkNote": "Fonctionne via Internet. Quand les appareils ne peuvent pas se joindre directement, le transfert chiffré passe par le serveur relais, qui ne peut pas le lire.",
@@ -61,7 +58,6 @@
   "keepGoing": "Continuer",
   "stop": "Arrêter",
   "moreInfo": "Détails",
-
   "errorWrongCode": "Le code ne correspondait pas. Il a été mal saisi, ou quelqu'un a tenté d'intercepter le transfert. Rien n'a été envoyé. Recommencez avec un nouveau code.",
   "errorPeerLeft": "L'autre appareil s'est déconnecté avant la fin du transfert.",
   "errorDeclined": "Le destinataire a refusé les fichiers.",
@@ -88,7 +84,6 @@
   "causeReadOnly": "Le dossier se trouve sur un disque où l'on ne peut pas écrire.",
   "causeFileChanged": "Un fichier a changé pendant son envoi. Renvoyez-le une fois enregistré.",
   "technicalDetail": "Message technique en anglais, à joindre quand vous signalez un problème :",
-
   "settingsServer": "Serveur de rendez-vous",
   "settingsServerHelp": "Aide deux appareils ayant le même code à se trouver. Il ne voit jamais vos fichiers ni vos clés.",
   "settingsServerReset": "Utiliser le serveur par défaut",
@@ -104,7 +99,6 @@
   "privacyModeConfirmBody": "Les transferts seront plus lents, car rien ne passe directement entre les appareils. Le serveur de rendez-vous et le serveur relais voient toujours votre adresse IP ; ils ne voient jamais vos fichiers ni vos clés.",
   "privacyModeTurnOn": "Activer",
   "settingsVersion": "Version {version}",
-
   "sizeBytes": "{value} o",
   "sizeKB": "{value} ko",
   "sizeMB": "{value} Mo",
@@ -113,7 +107,6 @@
   "sizePB": "{value} Po",
   "draftTranslation": "Cette traduction est en cours de relecture. Aidez à l'améliorer sur GitHub.",
   "settingsWordsEnglish": "Les codes et les mots de vérification restent en anglais dans toutes les langues, pour que deux appareils réglés dans des langues différentes affichent les mêmes mots.",
-
   "sendDropHere": "Déposez les fichiers ici",
   "sendDropHint": "Vous pouvez aussi faire glisser des fichiers sur cette fenêtre.",
   "keepAwakeReason": "TotalDrop envoie ou reçoit des fichiers",
@@ -127,7 +120,6 @@
   "back": "Retour",
   "codeSuggestions": "Suggestions",
   "progressPercent": "{percent} %",
-
   "editUndo": "Annuler",
   "editRedo": "Rétablir",
   "editCut": "Couper",
@@ -135,7 +127,6 @@
   "editPaste": "Coller",
   "editDelete": "Supprimer",
   "editSelectAll": "Tout sélectionner",
-
   "transferNoticeChannel": "Transferts",
   "transferNoticeSending": "Envoi avec TotalDrop",
   "transferNoticeReceiving": "Réception avec TotalDrop",
@@ -209,5 +200,18 @@
   "settingsShortcutChange": "Modifier le raccourci",
   "settingsShortcutManual": "Ce bureau ne configure pas les raccourcis d'application d'ici. Associez une touche dans les paramètres de votre bureau ou gestionnaire de fenêtres à :",
   "settingsShortcutSet": "Définir un raccourci",
-  "settingsShortcutUnset": "Non défini"
+  "settingsShortcutUnset": "Non défini",
+  "quitTotalDrop": "Quitter TotalDrop",
+  "chooseFolder": "Choisir un dossier",
+  "settingsRelayServer": "Serveur relais",
+  "settingsStunServer": "Serveur STUN",
+  "launchAtLogin": "Ouvrir à la connexion",
+  "launchAtLoginHint": "Ouvrir automatiquement TotalDrop à l'ouverture de session.",
+  "launchAtLoginNeedsApproval": "Autorisez TotalDrop dans Réglages Système > Ouverture pour qu'il démarre à la connexion.",
+  "openLoginItemsSettings": "Ouvrir Ouverture",
+  "sendSharedTextKept": "Le texte déjà saisi est conservé ; le texte partagé n’a pas été utilisé.",
+  "macosServiceSendText": "Envoyer du texte avec TotalDrop",
+  "macosLocalNetworkUsage": "TotalDrop utilise votre réseau local pour envoyer des fichiers chiffrés directement entre appareils proches sans passer par un relais.",
+  "quitCleanupPendingTitle": "Nettoyage encore en cours",
+  "quitCleanupPendingBody": "TotalDrop termine encore le nettoyage d’un transfert arrêté. Patientez un instant ou quittez maintenant."
 }

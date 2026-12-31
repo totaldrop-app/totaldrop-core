@@ -7,7 +7,6 @@
   "homeReceiveBody": "Ange en kod och spara filerna",
   "homeFooter": "End-to-end-krypterat. Inget konto, ingen e-post, inget telefonnummer.",
   "settings": "Inställningar",
-
   "sendTitle": "Skicka filer",
   "sendAddFiles": "Lägg till filer",
   "sendEmpty": "Inget valt ännu",
@@ -31,7 +30,6 @@
   "sendDoneBody": "{count, plural, =1{Filen kom fram oskadd.} other{Alla {count} filer kom fram oskadda.}}",
   "sendSomeFailed": "{count, plural, =1{En fil kom inte fram oskadd och kastades.} other{{count} filer kom inte fram oskadda och kastades.}}",
   "itemsAndSize": "{count, plural, one{{count} objekt} other{{count} objekt}} · {size}",
-
   "receiveTitle": "Ta emot filer",
   "receiveCodeLabel": "Kod",
   "receiveCodeHint": "7-harbor-rocket",
@@ -49,7 +47,6 @@
   "receiveDeclined": "Du avböjde filerna.",
   "receiveReceiving": "Tar emot",
   "receiveDone": "Mottaget och verifierat",
-
   "verificationTitle": "Verifieringsord",
   "verificationHint": "Den andra personen ser samma fyra ord. Om de skiljer sig åt, avbryt.",
   "sameNetworkNote": "Fungerar över internet. När enheterna inte når varandra direkt går den krypterade överföringen via reläservern, som inte kan läsa den.",
@@ -61,7 +58,6 @@
   "keepGoing": "Fortsätt",
   "stop": "Stoppa",
   "moreInfo": "Detaljer",
-
   "errorWrongCode": "Koden stämde inte. Den skrevs fel, eller så försökte någon fånga upp överföringen. Inget skickades. Börja om med en ny kod.",
   "errorPeerLeft": "Den andra sidan lämnade innan överföringen var klar.",
   "errorDeclined": "Mottagaren avböjde filerna.",
@@ -88,7 +84,6 @@
   "causeReadOnly": "Mappen ligger på en disk som inte går att skriva till.",
   "causeFileChanged": "En fil ändrades medan den skickades. Skicka den igen när den är sparad.",
   "technicalDetail": "Tekniskt meddelande på engelska, att bifoga när du rapporterar ett problem:",
-
   "settingsServer": "Mötesserver",
   "settingsServerHelp": "Hjälper två enheter med samma kod att hitta varandra. Den ser aldrig dina filer eller nycklar.",
   "settingsServerReset": "Använd standard",
@@ -104,7 +99,6 @@
   "privacyModeConfirmBody": "Överföringar blir långsammare eftersom inget går direkt mellan enheterna. Mötesservern och reläservern ser fortfarande din IP-adress; de ser aldrig dina filer eller nycklar.",
   "privacyModeTurnOn": "Slå på",
   "settingsVersion": "Version {version}",
-
   "sizeBytes": "{value} B",
   "sizeKB": "{value} kB",
   "sizeMB": "{value} MB",
@@ -113,7 +107,6 @@
   "sizePB": "{value} PB",
   "draftTranslation": "Den här översättningen granskas. Hjälp till att förbättra den på GitHub.",
   "settingsWordsEnglish": "Koder och verifieringsord är alltid på engelska, så att två enheter med olika språk visar samma ord.",
-
   "sendDropHere": "Släpp filer här",
   "sendDropHint": "Du kan också dra filer till det här fönstret.",
   "keepAwakeReason": "TotalDrop skickar eller tar emot filer",
@@ -127,7 +120,6 @@
   "back": "Tillbaka",
   "codeSuggestions": "Förslag",
   "progressPercent": "{percent} %",
-
   "editUndo": "Ångra",
   "editRedo": "Gör om",
   "editCut": "Klipp ut",
@@ -135,7 +127,6 @@
   "editPaste": "Klistra in",
   "editDelete": "Ta bort",
   "editSelectAll": "Markera allt",
-
   "transferNoticeChannel": "Överföringar",
   "transferNoticeSending": "Skickar med TotalDrop",
   "transferNoticeReceiving": "Tar emot med TotalDrop",
@@ -209,5 +200,18 @@
   "settingsShortcutChange": "Ändra kortkommando",
   "settingsShortcutManual": "Det här skrivbordet ställer inte in programgenvägar härifrån. Knyt en tangent i inställningarna för ditt skrivbord eller din fönsterhanterare till:",
   "settingsShortcutSet": "Ange kortkommando",
-  "settingsShortcutUnset": "Inte inställt"
+  "settingsShortcutUnset": "Inte inställt",
+  "quitTotalDrop": "Avsluta TotalDrop",
+  "chooseFolder": "Välj mapp",
+  "settingsRelayServer": "Reläserver",
+  "settingsStunServer": "STUN-server",
+  "launchAtLogin": "Öppna vid inloggning",
+  "launchAtLoginHint": "Öppna TotalDrop automatiskt när du loggar in.",
+  "launchAtLoginNeedsApproval": "Tillåt TotalDrop i Systeminställningar > Startobjekt för att starta vid inloggning.",
+  "openLoginItemsSettings": "Öppna Startobjekt",
+  "sendSharedTextKept": "Texten som redan har skrivits behålls; den delade texten användes inte.",
+  "macosServiceSendText": "Skicka text med TotalDrop",
+  "macosLocalNetworkUsage": "TotalDrop använder ditt lokala nätverk för att skicka krypterade filer direkt mellan enheter i närheten utan ett relä.",
+  "quitCleanupPendingTitle": "Rensning pågår fortfarande",
+  "quitCleanupPendingBody": "TotalDrop slutför fortfarande rensningen efter en stoppad överföring. Vänta en stund eller avsluta nu."
 }

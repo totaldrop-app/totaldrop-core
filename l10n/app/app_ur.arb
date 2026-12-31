@@ -7,7 +7,6 @@
   "homeReceiveBody": "کوڈ درج کریں اور فائلیں محفوظ کریں",
   "homeFooter": "اینڈ ٹو اینڈ انکرپٹڈ۔ نہ اکاؤنٹ، نہ ای میل، نہ فون نمبر۔",
   "settings": "ترتیبات",
-
   "sendTitle": "فائلیں بھیجیں",
   "sendAddFiles": "فائلیں شامل کریں",
   "sendEmpty": "ابھی کچھ منتخب نہیں کیا گیا",
@@ -31,7 +30,6 @@
   "sendDoneBody": "{count, plural, one{فائل صحیح سلامت پہنچ گئی۔} other{تمام {count} فائلیں صحیح سلامت پہنچ گئیں۔}}",
   "sendSomeFailed": "{count, plural, one{ایک فائل صحیح سلامت نہیں پہنچی اور اسے مسترد کر دیا گیا۔} other{{count} فائلیں صحیح سلامت نہیں پہنچیں اور انہیں مسترد کر دیا گیا۔}}",
   "itemsAndSize": "{count, plural, one{{count} آئٹم} other{{count} آئٹمز}} · {size}",
-
   "receiveTitle": "فائلیں وصول کریں",
   "receiveCodeLabel": "کوڈ",
   "receiveCodeHint": "7-harbor-rocket",
@@ -49,7 +47,6 @@
   "receiveDeclined": "آپ نے فائلیں مسترد کر دیں۔",
   "receiveReceiving": "وصول ہو رہا ہے",
   "receiveDone": "وصول ہو گیا اور تصدیق ہو گئی",
-
   "verificationTitle": "تصدیقی الفاظ",
   "verificationHint": "دوسرا شخص بھی یہی چار الفاظ دیکھتا ہے۔ اگر الفاظ مختلف ہوں تو رک جائیں۔",
   "sameNetworkNote": "انٹرنیٹ پر کام کرتا ہے۔ جب آلات ایک دوسرے تک براہ راست نہ پہنچ سکیں تو انکرپٹڈ منتقلی ریلے سے گزرتی ہے، جو اسے پڑھ نہیں سکتا۔",
@@ -61,7 +58,6 @@
   "keepGoing": "جاری رکھیں",
   "stop": "روکیں",
   "moreInfo": "تفصیلات",
-
   "errorWrongCode": "کوڈ میل نہیں کھایا۔ یا تو یہ غلط ٹائپ ہوا، یا کسی نے منتقلی میں مداخلت کی کوشش کی۔ کچھ نہیں بھیجا گیا۔ نئے کوڈ کے ساتھ دوبارہ شروع کریں۔",
   "errorPeerLeft": "منتقلی مکمل ہونے سے پہلے دوسری طرف چلی گئی۔",
   "errorDeclined": "وصول کنندہ نے فائلیں مسترد کر دیں۔",
@@ -88,7 +84,6 @@
   "causeReadOnly": "فولڈر ایسی ڈسک پر ہے جس پر لکھا نہیں جا سکتا۔",
   "causeFileChanged": "بھیجتے وقت ایک فائل بدل گئی۔ محفوظ کرنے کے بعد اسے دوبارہ بھیجیں۔",
   "technicalDetail": "انگریزی میں تکنیکی پیغام، مسئلے کی اطلاع دیتے وقت شامل کرنے کے لیے:",
-
   "settingsServer": "رابطہ سرور",
   "settingsServerHelp": "ایک ہی کوڈ والے دو آلات کو ایک دوسرے کو ڈھونڈنے میں مدد دیتا ہے۔ یہ کبھی آپ کی فائلیں یا کلیدیں نہیں دیکھتا۔",
   "settingsServerReset": "ڈیفالٹ استعمال کریں",
@@ -104,7 +99,6 @@
   "privacyModeConfirmBody": "منتقلیاں سست ہو جائیں گی، کیونکہ کچھ بھی براہ راست آلات کے درمیان نہیں جاتا۔ رابطہ سرور اور ریلے پھر بھی آپ کا IP پتہ دیکھتے ہیں؛ وہ کبھی آپ کی فائلیں یا کلیدیں نہیں دیکھتے۔",
   "privacyModeTurnOn": "آن کریں",
   "settingsVersion": "ورژن {version}",
-
   "sizeBytes": "{value} B",
   "sizeKB": "{value} kB",
   "sizeMB": "{value} MB",
@@ -113,7 +107,6 @@
   "sizePB": "{value} PB",
   "draftTranslation": "اس ترجمے کا جائزہ لیا جا رہا ہے۔ GitHub پر اسے بہتر بنانے میں مدد کریں۔",
   "settingsWordsEnglish": "کوڈ اور تصدیقی الفاظ ہر زبان میں انگریزی میں رہتے ہیں، تاکہ مختلف زبانوں والے دو آلات ایک جیسے الفاظ دکھائیں۔",
-
   "sendDropHere": "فائلیں یہاں چھوڑیں",
   "sendDropHint": "آپ فائلیں اس ونڈو پر گھسیٹ کر بھی لا سکتے ہیں۔",
   "keepAwakeReason": "TotalDrop فائلیں بھیج یا وصول کر رہا ہے",
@@ -127,7 +120,6 @@
   "back": "واپس",
   "codeSuggestions": "تجاویز",
   "progressPercent": "{percent}%",
-
   "editUndo": "کالعدم کریں",
   "editRedo": "دوبارہ کریں",
   "editCut": "کاٹیں",
@@ -135,7 +127,6 @@
   "editPaste": "چسپاں کریں",
   "editDelete": "حذف کریں",
   "editSelectAll": "سب منتخب کریں",
-
   "transferNoticeChannel": "منتقلیاں",
   "transferNoticeSending": "TotalDrop سے بھیجا جا رہا ہے",
   "transferNoticeReceiving": "TotalDrop سے وصول کیا جا رہا ہے",
@@ -209,5 +200,18 @@
   "settingsShortcutChange": "شارٹ کٹ بدلیں",
   "settingsShortcutManual": "یہ ڈیسک ٹاپ یہاں سے ایپ شارٹ کٹ مقرر نہیں کرتا۔ اپنے ڈیسک ٹاپ یا ونڈو مینیجر کی ترتیبات میں کوئی کلید اس کمانڈ سے جوڑیں:",
   "settingsShortcutSet": "شارٹ کٹ مقرر کریں",
-  "settingsShortcutUnset": "مقرر نہیں"
+  "settingsShortcutUnset": "مقرر نہیں",
+  "quitTotalDrop": "TotalDrop بند کریں",
+  "chooseFolder": "فولڈر منتخب کریں",
+  "settingsRelayServer": "ریلے سرور",
+  "settingsStunServer": "STUN سرور",
+  "launchAtLogin": "لاگ ان پر شروع کریں",
+  "launchAtLoginHint": "سائن ان کرتے وقت TotalDrop کو خودکار طور پر کھولیں۔",
+  "launchAtLoginNeedsApproval": "سائن ان پر شروع کرنے کے لیے سسٹم سیٹنگز > لاگ اِن آئٹمز میں TotalDrop کی اجازت دیں۔",
+  "openLoginItemsSettings": "لاگ اِن آئٹمز کھولیں",
+  "sendSharedTextKept": "پہلے سے لکھا گیا متن برقرار رکھا گیا؛ شیئر کردہ متن استعمال نہیں کیا گیا۔",
+  "macosServiceSendText": "TotalDrop کے ساتھ متن بھیجیں",
+  "macosLocalNetworkUsage": "TotalDrop ریلے کے بغیر قریبی آلات کے درمیان براہِ راست انکرپٹڈ فائلیں بھیجنے کے لیے آپ کا مقامی نیٹ ورک استعمال کرتا ہے۔",
+  "quitCleanupPendingTitle": "صفائی ابھی جاری ہے",
+  "quitCleanupPendingBody": "TotalDrop ابھی رکی ہوئی منتقلی کی صفائی مکمل کر رہا ہے۔ ایک لمحہ انتظار کریں یا ابھی بند کریں۔"
 }
