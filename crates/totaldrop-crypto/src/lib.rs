@@ -168,6 +168,13 @@ pub struct EntryCipher {
     entry: u64,
 }
 
+impl Drop for EntryCipher {
+    fn drop(&mut self) {
+        self.prefix.zeroize();
+        self.transfer_id.zeroize();
+    }
+}
+
 impl EntryCipher {
     /// Set up the cipher for entry `entry` of the transfer `transfer_id`.
     ///
