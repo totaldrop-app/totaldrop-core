@@ -9076,8 +9076,10 @@ mod tests {
         ads_link.push(":Zone.Identifier");
         match std::fs::read(Path::new(&ads_link)) {
             Ok(bytes) => assert_eq!(bytes, MOTW_ZONE_IDENTIFIER_PAYLOAD),
-            Err(e) if is_non_ads_motw_error(e.raw_os_error()) => {}
-            Err(e) => panic!("unexpected ADS read error on placed file: {e}"),
+            Err(e) => assert!(
+                is_non_ads_motw_error(e.raw_os_error()),
+                "unexpected ADS read error on placed file: {e}"
+            ),
         }
 
         // Direct `persist_no_clobber` fallback path preserves `:Zone.Identifier`.
@@ -9090,8 +9092,10 @@ mod tests {
         ads_ren.push(":Zone.Identifier");
         match std::fs::read(Path::new(&ads_ren)) {
             Ok(bytes) => assert_eq!(bytes, MOTW_ZONE_IDENTIFIER_PAYLOAD),
-            Err(e) if is_non_ads_motw_error(e.raw_os_error()) => {}
-            Err(e) => panic!("unexpected ADS read error on renamed file: {e}"),
+            Err(e) => assert!(
+                is_non_ads_motw_error(e.raw_os_error()),
+                "unexpected ADS read error on renamed file: {e}"
+            ),
         }
 
         // Tagging failure fails closed, creates no ghost base file, and publishes nothing.
