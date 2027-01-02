@@ -8,6 +8,8 @@ use std::collections::{HashMap, HashSet, VecDeque};
 use std::io::Read;
 #[cfg(unix)]
 use std::os::unix::fs::MetadataExt as _;
+#[cfg(windows)]
+use std::os::windows::fs::MetadataExt as _;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicU64, Ordering};
@@ -841,6 +843,7 @@ impl PlacementGate {
                         return Err(Error::Stopped);
                     }
                 }
+                tag_windows_motw(&part.path)?;
                 Ok(())
             });
             let res = pre.and_then(|()| {
@@ -907,6 +910,12 @@ pub struct ScannedFile {
     /// Unix `(st_dev, st_ino)` captured from `fstat` during `scan`.
     #[cfg(unix)]
     pub identity: Option<(u64, u64)>,
+    /// Windows NTFS creation time (100-ns ticks since 1601-01-01) captured
+    /// during `scan`. Creation time is a weak identity because NTFS tunnelling
+    /// can preserve it across rapid delete/recreate; per-chunk BLAKE3 checks
+    /// protect content integrity.
+    #[cfg(windows)]
+    pub creation_time: Option<u64>,
 }
 
 /// Where a file's bytes come from.
@@ -1078,6 +1087,21 @@ fn scan_file(
         }
         Some(f_id)
     };
+    #[cfg(windows)]
+    let creation_time = {
+        const FILE_ATTRIBUTE_REPARSE_POINT: u32 = 0x0400;
+        // Creation time is a weak identity (NTFS tunnelling can reuse it);
+        // per-chunk BLAKE3 checks are what protect content integrity.
+        if lmeta.file_type().is_symlink()
+            || fmeta.file_type().is_symlink()
+            || (lmeta.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT)
+                != (fmeta.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT)
+            || lmeta.creation_time() != fmeta.creation_time()
+        {
+            return Err(changed_after_scan(path));
+        }
+        Some(fmeta.creation_time())
+    };
 
     let mut whole_hasher = blake3::Hasher::new();
     let mut chunk_hashes = Vec::new();
@@ -1122,6 +1146,10 @@ fn scan_file(
     if Some((end_meta.dev(), end_meta.ino())) != identity {
         return Err(changed_after_scan(path));
     }
+    #[cfg(windows)]
+    if end_meta.file_type().is_symlink() || Some(end_meta.creation_time()) != creation_time {
+        return Err(changed_after_scan(path));
+    }
 
     Ok((
         total_bytes,
@@ -1132,6 +1160,8 @@ fn scan_file(
             chunk_hashes: Arc::from(chunk_hashes),
             #[cfg(unix)]
             identity,
+            #[cfg(windows)]
+            creation_time,
         },
     ))
 }
@@ -1301,6 +1331,7 @@ async fn open_verified_regular_file(
     path: &Path,
     expected_size: u64,
     #[cfg(unix)] expected_identity: Option<(u64, u64)>,
+    #[cfg(windows)] expected_creation_time: Option<u64>,
 ) -> Result<tokio::fs::File> {
     let lmeta = tokio::fs::symlink_metadata(path).await?;
     if !lmeta.file_type().is_file() {
@@ -1316,6 +1347,23 @@ async fn open_verified_regular_file(
         let l_id = (lmeta.dev(), lmeta.ino());
         let f_id = (fmeta.dev(), fmeta.ino());
         if f_id != l_id || expected_identity.is_some_and(|id| f_id != id) {
+            return Err(changed_after_scan(path));
+        }
+    }
+    #[cfg(windows)]
+    {
+        const FILE_ATTRIBUTE_REPARSE_POINT: u32 = 0x0400;
+        let l_ct = lmeta.creation_time();
+        let f_ct = fmeta.creation_time();
+        // Creation time is a weak identity (NTFS tunnelling can reuse it);
+        // per-chunk BLAKE3 checks are what protect content integrity.
+        if lmeta.file_type().is_symlink()
+            || fmeta.file_type().is_symlink()
+            || (lmeta.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT)
+                != (fmeta.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT)
+            || f_ct != l_ct
+            || expected_creation_time.is_some_and(|ct| f_ct != ct)
+        {
             return Err(changed_after_scan(path));
         }
     }
@@ -1345,6 +1393,8 @@ async fn send_entry(
                 entry.size,
                 #[cfg(unix)]
                 scanned.identity,
+                #[cfg(windows)]
+                scanned.creation_time,
             )
             .await?;
             chunk_hashes = Some(scanned.chunk_hashes);
@@ -1356,6 +1406,8 @@ async fn send_entry(
                 &path,
                 entry.size,
                 #[cfg(unix)]
+                None,
+                #[cfg(windows)]
                 None,
             )
             .await?;
@@ -2022,11 +2074,141 @@ fn free_name(dir: &Path, name: &str, taken: &HashSet<String>) -> Result<String> 
     Err(Error::Io(std::io::Error::other("no free name")))
 }
 
+/// Mark-of-the-Web payload written to `<tmp_path>:Zone.Identifier` on Windows
+/// (`URLZONE_INTERNET = 3`).
+#[cfg(any(windows, test))]
+const MOTW_ZONE_IDENTIFIER_PAYLOAD: &[u8] = b"[ZoneTransfer]\r\nZoneId=3\r\n";
+
+/// Returns `true` when a Win32 error code opening `:Zone.Identifier` indicates
+/// a filesystem that does not support NTFS alternate data streams (FAT32,
+/// exFAT, or non-ADS network shares). All other errors fail closed.
+#[cfg(any(windows, test))]
+fn is_non_ads_motw_error(raw_os_error: Option<i32>) -> bool {
+    matches!(raw_os_error, Some(1 | 50 | 87 | 123))
+}
+
+/// Returns `true` when a `std::fs::hard_link` error means the target
+/// filesystem does not support hard links or denies link creation (rather than
+/// a transient lock or out-of-space failure). Note: on Windows
+/// `ERROR_ACCESS_DENIED` also falls back to `persist_noclobber`, which still
+/// enforces ACLs without overwriting.
+fn is_hard_link_unsupported_error(err: &std::io::Error) -> bool {
+    if matches!(
+        err.kind(),
+        std::io::ErrorKind::Unsupported
+            | std::io::ErrorKind::CrossesDevices
+            // Linux returns EPERM on vfat and Android SELinux denies link() with EACCES.
+            | std::io::ErrorKind::PermissionDenied
+    ) {
+        return true;
+    }
+    #[cfg(windows)]
+    if matches!(err.raw_os_error(), Some(1 | 17 | 50 | 87 | 1142)) {
+        // ERROR_INVALID_FUNCTION (1), ERROR_NOT_SAME_DEVICE (17),
+        // ERROR_NOT_SUPPORTED (50), ERROR_INVALID_PARAMETER (87),
+        // ERROR_TOO_MANY_LINKS (1142).
+        return true;
+    }
+    false
+}
+
+#[cfg(windows)]
+fn tag_windows_motw(path: &Path) -> Result<()> {
+    use std::io::Write as _;
+    const FILE_ATTRIBUTE_REPARSE_POINT: u32 = 0x0400;
+    // Fail closed if `path` is missing or non-regular so `CREATE_ALWAYS` on
+    // `<path>:Zone.Identifier` can never create a 0-byte ghost base file or
+    // follow a symlink/reparse point.
+    let meta = std::fs::symlink_metadata(path).map_err(Error::Io)?;
+    if !meta.file_type().is_file() || (meta.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT) != 0 {
+        return Err(Error::Io(std::io::Error::new(
+            std::io::ErrorKind::InvalidInput,
+            "cannot tag non-regular file with Mark-of-the-Web",
+        )));
+    }
+    let prev_mtime = meta.modified().ok();
+    let mut ads = path.as_os_str().to_os_string();
+    ads.push(":Zone.Identifier");
+    let ads_path = Path::new(&ads);
+    let mut stream = None;
+    for attempt in 0..6u32 {
+        match std::fs::OpenOptions::new()
+            .write(true)
+            .create(true)
+            .truncate(true)
+            .open(ads_path)
+        {
+            Ok(s) => {
+                stream = Some(s);
+                break;
+            }
+            Err(e) if is_non_ads_motw_error(e.raw_os_error()) => return Ok(()),
+            Err(e) if matches!(e.raw_os_error(), Some(32 | 33)) && attempt < 5 => {
+                // Retry briefly on ERROR_SHARING_VIOLATION (32) / ERROR_LOCK_VIOLATION (33)
+                // when AV or the search indexer inspects a freshly written .part file.
+                std::thread::sleep(Duration::from_millis(20u64.saturating_mul(1u64 << attempt)));
+            }
+            Err(e) => return Err(Error::Io(e)),
+        }
+    }
+    let Some(mut stream) = stream else {
+        return Err(Error::Io(std::io::Error::other(
+            "failed to open Zone.Identifier stream",
+        )));
+    };
+    stream.write_all(MOTW_ZONE_IDENTIFIER_PAYLOAD)?;
+    stream.sync_all()?;
+    drop(stream);
+    if let Some(t) = prev_mtime
+        && let Ok(f) = std::fs::OpenOptions::new().write(true).open(path)
+    {
+        let _ = f.set_modified(t);
+    }
+    Ok(())
+}
+
+#[cfg(not(windows))]
+fn tag_windows_motw(_path: &Path) -> Result<()> {
+    Ok(())
+}
+
+fn release_temp_path(path: tempfile::TempPath) {
+    // On Windows `keep()` calls `SetFileAttributesW` and can fail with
+    // `disable_cleanup` still `false`; always disable cleanup so `TempPath::drop`
+    // can never unlink `tmp` out from under `PartFile`.
+    if let Err(keep_err) = path.keep() {
+        let mut p = keep_err.path;
+        p.disable_cleanup(true);
+    }
+}
+
+/// Rename a verified staging file to `candidate` without ever overwriting an
+/// existing target. Uses `tempfile::TempPath::persist_noclobber` (which calls
+/// `MoveFileExW` without `MOVEFILE_REPLACE_EXISTING` on Windows, keeping
+/// `unsafe_code = "forbid"` and preserving `:Zone.Identifier` MotW tags).
+/// Returns `Ok(false)` when `candidate` already exists so the caller can try
+/// the next free name.
+fn persist_no_clobber(tmp: &Path, candidate: &Path) -> Result<bool> {
+    let temp = tempfile::TempPath::try_from_path(tmp).map_err(Error::Io)?;
+    match temp.persist_noclobber(candidate) {
+        Ok(()) => Ok(true),
+        Err(e) if e.error.kind() == std::io::ErrorKind::AlreadyExists => {
+            release_temp_path(e.path);
+            Ok(false)
+        }
+        Err(e) => {
+            release_temp_path(e.path);
+            Err(Error::Io(e.error))
+        }
+    }
+}
+
 /// Move a verified temporary file to `name` in `dir` without ever replacing
 /// an existing file. A hard link fails atomically if the name exists, so a
 /// file that appears at the last moment is never overwritten; then the
-/// temporary name is removed. Filesystems without hard links fall back to a
-/// checked rename.
+/// temporary name is removed. Filesystems without hard links fall back to
+/// `tempfile::TempPath::persist_noclobber` (atomic no-clobber rename; never
+/// `std::fs::rename`, which replaces existing targets on Windows).
 fn place_no_clobber(tmp: &Path, dir: &Path, name: &str) -> Result<PathBuf> {
     let mut taken = HashSet::new();
     for _ in 0..10_000 {
@@ -2041,16 +2223,15 @@ fn place_no_clobber(tmp: &Path, dir: &Path, name: &str) -> Result<PathBuf> {
                     taken.insert(n.to_lowercase());
                 }
             }
-            Err(_) => {
-                if std::fs::symlink_metadata(&candidate).is_ok() {
-                    if let Some(n) = candidate.file_name().and_then(|n| n.to_str()) {
-                        taken.insert(n.to_lowercase());
-                    }
-                    continue;
+            Err(e) if is_hard_link_unsupported_error(&e) => {
+                if persist_no_clobber(tmp, &candidate)? {
+                    return Ok(candidate);
                 }
-                std::fs::rename(tmp, &candidate)?;
-                return Ok(candidate);
+                if let Some(n) = candidate.file_name().and_then(|n| n.to_str()) {
+                    taken.insert(n.to_lowercase());
+                }
             }
+            Err(e) => return Err(Error::Io(e)),
         }
     }
     Err(Error::Io(std::io::Error::other("no free name")))
@@ -8828,5 +9009,108 @@ mod tests {
     #[tokio::test]
     async fn stop_wait_cleanup_waits_for_blocked_writer_on_abort() {
         run_blocked_writer_wait_cleanup_case(true).await;
+    }
+
+    #[test]
+    fn motw_payload_and_error_classification() {
+        assert_eq!(
+            MOTW_ZONE_IDENTIFIER_PAYLOAD,
+            b"[ZoneTransfer]\r\nZoneId=3\r\n"
+        );
+        for non_ads in [1, 50, 87, 123] {
+            assert!(is_non_ads_motw_error(Some(non_ads)), "code {non_ads}");
+        }
+        for fail_closed in [None, Some(5), Some(32), Some(112), Some(183)] {
+            assert!(!is_non_ads_motw_error(fail_closed), "code {fail_closed:?}");
+        }
+        assert!(is_hard_link_unsupported_error(&std::io::Error::from(
+            std::io::ErrorKind::Unsupported
+        )));
+        assert!(is_hard_link_unsupported_error(&std::io::Error::from(
+            std::io::ErrorKind::CrossesDevices
+        )));
+        assert!(is_hard_link_unsupported_error(&std::io::Error::from(
+            std::io::ErrorKind::PermissionDenied
+        )));
+        assert!(!is_hard_link_unsupported_error(&std::io::Error::from(
+            std::io::ErrorKind::StorageFull
+        )));
+    }
+
+    #[test]
+    fn persist_no_clobber_refuses_overwrite_and_moves_tmp() {
+        let dir = tempfile::tempdir().unwrap();
+        let tmp = dir.path().join(".totaldrop-test.part");
+        let existing = dir.path().join("report.txt");
+        let fresh = dir.path().join("report (1).txt");
+        std::fs::write(&tmp, b"incoming payload").unwrap();
+        std::fs::write(&existing, b"original content").unwrap();
+
+        assert!(!persist_no_clobber(&tmp, &existing).unwrap());
+        assert_eq!(std::fs::read(&existing).unwrap(), b"original content");
+        assert!(tmp.exists());
+
+        let missing_parent = dir.path().join("no-such-dir").join("report.txt");
+        assert!(matches!(
+            persist_no_clobber(&tmp, &missing_parent),
+            Err(Error::Io(_))
+        ));
+        assert!(tmp.exists());
+
+        assert!(persist_no_clobber(&tmp, &fresh).unwrap());
+        assert_eq!(std::fs::read(&fresh).unwrap(), b"incoming payload");
+        assert!(!tmp.exists());
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn windows_motw_roundtrip_and_failure_publishes_nothing() {
+        let dir = tempfile::tempdir().unwrap();
+
+        // Hard-link placement path preserves `:Zone.Identifier`.
+        let tmp_link = dir.path().join(".totaldrop-link.part");
+        std::fs::write(&tmp_link, b"linked payload").unwrap();
+        tag_windows_motw(&tmp_link).unwrap();
+        let placed = place_no_clobber(&tmp_link, dir.path(), "linked.bin").unwrap();
+        let mut ads_link = placed.as_os_str().to_os_string();
+        ads_link.push(":Zone.Identifier");
+        match std::fs::read(Path::new(&ads_link)) {
+            Ok(bytes) => assert_eq!(bytes, MOTW_ZONE_IDENTIFIER_PAYLOAD),
+            Err(e) => assert!(
+                is_non_ads_motw_error(e.raw_os_error()),
+                "unexpected ADS read error on placed file: {e}"
+            ),
+        }
+
+        // Direct `persist_no_clobber` fallback path preserves `:Zone.Identifier`.
+        let tmp_ren = dir.path().join(".totaldrop-ren.part");
+        std::fs::write(&tmp_ren, b"renamed payload").unwrap();
+        tag_windows_motw(&tmp_ren).unwrap();
+        let renamed = dir.path().join("renamed.bin");
+        assert!(persist_no_clobber(&tmp_ren, &renamed).unwrap());
+        let mut ads_ren = renamed.as_os_str().to_os_string();
+        ads_ren.push(":Zone.Identifier");
+        match std::fs::read(Path::new(&ads_ren)) {
+            Ok(bytes) => assert_eq!(bytes, MOTW_ZONE_IDENTIFIER_PAYLOAD),
+            Err(e) => assert!(
+                is_non_ads_motw_error(e.raw_os_error()),
+                "unexpected ADS read error on renamed file: {e}"
+            ),
+        }
+
+        // Tagging failure fails closed, creates no ghost base file, and publishes nothing.
+        let missing = dir.path().join(".missing.part");
+        let dest_target = dir.path().join("must-not-exist.bin");
+        assert!(tag_windows_motw(&missing).is_err());
+        assert!(
+            !missing.exists(),
+            "failed MotW tagging must not create a ghost base file"
+        );
+        assert!(tag_windows_motw(dir.path()).is_err());
+        let res = tag_windows_motw(&missing)
+            .and_then(|()| place_no_clobber(&missing, dir.path(), "must-not-exist.bin"));
+        assert!(res.is_err());
+        assert!(!missing.exists());
+        assert!(!dest_target.exists());
     }
 }
