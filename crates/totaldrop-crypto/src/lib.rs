@@ -49,6 +49,12 @@ pub enum Purpose {
     Inbox,
     /// Sync blob key for accounts (spec section 10).
     Sync,
+    /// Protocol v1 (`TD1`) session key, initiator to responder (`ADR 0033`).
+    Td1SessionI2R,
+    /// Protocol v1 (`TD1`) session key, responder to initiator (`ADR 0033`).
+    Td1SessionR2I,
+    /// Protocol v1 (`TD1`) verification words (`ADR 0033`).
+    Td1Sas,
 }
 
 impl Purpose {
@@ -67,6 +73,9 @@ impl Purpose {
             Purpose::LinkManifest => "totaldrop TD0 link manifest",
             Purpose::Inbox => "totaldrop TD0 inbox",
             Purpose::Sync => "totaldrop TD0 sync",
+            Purpose::Td1SessionI2R => "totaldrop TD1 session i2r",
+            Purpose::Td1SessionR2I => "totaldrop TD1 session r2i",
+            Purpose::Td1Sas => "totaldrop TD1 sas",
         }
     }
 }

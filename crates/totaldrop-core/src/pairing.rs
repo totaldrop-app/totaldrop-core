@@ -99,6 +99,63 @@ pub fn negotiate_version(local: &[u64], peer: &[u64]) -> Option<u64> {
     local.iter().copied().filter(|v| peer.contains(v)).max()
 }
 
+/// Pick the highest common protocol version that is at least `min_version`
+/// (`ADR 0033`). Used by Saved Contacts and Ghost Ring devices to reject
+/// silent downgrades below `v1`.
+pub fn negotiate_version_min(local: &[u64], peer: &[u64], min_version: u64) -> Option<u64> {
+    negotiate_version(local, peer).filter(|&v| v >= min_version)
+}
+
+/// Authenticated post-negotiation anti-downgrade check (`ADR 0033` `(a4)`).
+///
+/// Ad-hoc transfers repeat each peer's real `versions` list inside the
+/// CPace-sealed `hints` payload. Both peers MUST call this check — even when
+/// `negotiated == 0` — and abort with `Mood::Scary` / `Error::WrongCode` if
+/// the highest common version inside sealed `hints` differs from the version
+/// negotiated before `"confirm"`. Legacy `v0` peers send `[0]`, so `[1, 0]` vs
+/// `[0]` agrees on `0` and stays compatible.
+pub fn verify_hints_versions(
+    negotiated: u64,
+    local_versions: &[u64],
+    hints_versions: &[u64],
+) -> Result<()> {
+    match negotiate_version(local_versions, hints_versions) {
+        Some(common) if common == negotiated => Ok(()),
+        _ => Err(Error::WrongCode),
+    }
+}
+
+/// Per-transfer `X25519` static public key embedded in a `TD1` certificate
+/// (`ADR 0033`). The matching secret is strictly per-transfer (never persisted
+/// in [`IdentityKeys`]) and is dropped after the Noise `XXpsk3` handshake.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct EphemeralStaticPublic(pub [u8; 32]);
+
+/// Issue a `CERT_VERSION_V1` hybrid certificate binding long-term
+/// [`IdentityKeys`] to a per-transfer [`EphemeralStaticPublic`] and a
+/// single-use [`EphemeralKem`] public key using hedged FIPS 204 `ML-DSA-65`
+/// signing (`ADR 0033`).
+pub fn issue_ephemeral_v1_certificate(
+    identity: &IdentityKeys,
+    static_public: EphemeralStaticPublic,
+    ephemeral_kem: &EphemeralKem,
+) -> Result<Certificate> {
+    let mut cert = Certificate {
+        version: CERT_VERSION_V1,
+        signing_key: identity.signing_public(),
+        static_key: static_public.0,
+        kem_key: ephemeral_kem.public(),
+        created: now_unix_secs(),
+        signature: [0u8; 64],
+        pq_signing_key: Some(identity.pq_signing_public()),
+        pq_signature: None,
+    };
+    let (ed_sig, pq_sig) = identity.sign_hybrid_hedged(&cert.signed_bytes())?;
+    cert.signature = ed_sig;
+    cert.pq_signature = Some(pq_sig);
+    Ok(cert)
+}
+
 /// Check a peer's certificate signature(s) over its own fields.
 ///
 /// For v0 certificates, verifies the Ed25519 signature and rejects any
@@ -257,7 +314,7 @@ async fn run(
     })
 }
 
-pub use totaldrop_crypto::identity::DeviceKeys;
+pub use totaldrop_crypto::identity::{DeviceKeys, EphemeralKem, IdentityKeys};
 
 #[cfg(test)]
 #[allow(clippy::unwrap_used, clippy::indexing_slicing)]
@@ -475,5 +532,53 @@ mod tests {
         let decoded = Certificate::decode(&enc).unwrap();
         assert_eq!(decoded, a);
         verify_certificate_for_version(&decoded, CERT_VERSION_V1).unwrap();
+    }
+
+    #[test]
+    fn negotiate_version_min_and_a4_hints_check_block_downgrade() {
+        assert_eq!(VERSIONS, [0]);
+        assert_eq!(negotiate_version_min(&[1, 0], &[0], 1), None);
+        assert_eq!(negotiate_version_min(&[1, 0], &[1, 0], 1), Some(1));
+        assert_eq!(negotiate_version_min(&[1, 0], &[0], 0), Some(0));
+        assert_eq!(negotiate_version_min(&[2, 1, 0], &[1, 0], 1), Some(1));
+
+        // Legacy v0 peer ([0]) talking to a v1 peer ([1, 0]) agrees on 0 both pre-confirm and in hints.
+        assert!(verify_hints_versions(0, &[1, 0], &[0]).is_ok());
+        assert!(verify_hints_versions(1, &[1, 0], &[1, 0]).is_ok());
+
+        // Active mailbox stripping `1` from the pre-confirm offer between two v1 peers
+        // causes negotiated == 0, which fails when real `[1, 0]` is revealed in sealed hints.
+        let stripped_pre_confirm = negotiate_version(&[1, 0], &[0]).unwrap();
+        assert_eq!(stripped_pre_confirm, 0);
+        assert!(matches!(
+            verify_hints_versions(stripped_pre_confirm, &[1, 0], &[1, 0]),
+            Err(Error::WrongCode)
+        ));
+        // Empty / disjoint hints version list also aborts.
+        assert!(matches!(
+            verify_hints_versions(0, &[1, 0], &[]),
+            Err(Error::WrongCode)
+        ));
+    }
+
+    #[test]
+    fn issue_ephemeral_v1_certificate_round_trips_and_consumes_kem() {
+        let identity = IdentityKeys::generate().unwrap();
+        let eph = EphemeralKem::generate().unwrap();
+        let mut static_pub = [0u8; 32];
+        getrandom::fill(&mut static_pub).unwrap();
+
+        let cert =
+            issue_ephemeral_v1_certificate(&identity, EphemeralStaticPublic(static_pub), &eph)
+                .unwrap();
+        assert_eq!(cert.version, CERT_VERSION_V1);
+        let enc = cert.encode();
+        assert!(enc.len() + 16 <= MAX_MAILBOX_BODY);
+        let decoded = Certificate::decode(&enc).unwrap();
+        verify_certificate_for_version(&decoded, CERT_VERSION_V1).unwrap();
+
+        let (ct, ss_enc) = totaldrop_crypto::identity::kem_encapsulate(&decoded.kem_key).unwrap();
+        let ss_dec = eph.decapsulate(&ct).unwrap();
+        assert_eq!(ss_enc, *ss_dec);
     }
 }
